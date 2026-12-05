@@ -1,0 +1,449 @@
+{
+  "run_id": "20261204-1249-oxdrum",
+  "business": "OxDrum",
+  "questions": [
+    {
+      "id": "q-01",
+      "question": "What is the lowest price you would quote for the Gear and crew package, and does the 15% fee apply to it?",
+      "why": "Buyers comparing small-party packages expect a concrete starting price, and the gear-and-crew page has none. Competitor excerpts such as W Square state what the package includes and how it runs, while OxDrum's page states neither.",
+      "why_urls": [
+        "https://oxdrum.com/services/gear-and-crew",
+        "https://wseventproduction.com/av-rental/"
+      ],
+      "query_ids": [
+        "O04",
+        "O08",
+        "O14"
+      ],
+      "action_ids": [
+        "act-02"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://wseventproduction.com/av-rental/",
+          "fetched_at": null,
+          "quote": "Delivery and setup A technician on site Teardown after the event",
+          "verified": true
+        }
+      ],
+      "answer_kind": "number",
+      "unblocks_facts": [
+        "act-03#3"
+      ],
+      "blocks_draft": true
+    },
+    {
+      "id": "q-02",
+      "question": "What is the smallest total event budget you take on for Organize it all?",
+      "why": "Full-service buyers want to know whether they qualify before they ask for a quote. The organize-it-all page states no minimum, and /pricing cannot ship without one.",
+      "why_urls": [
+        "https://oxdrum.com/services/organize-it-all",
+        "https://www.eventsolutions-sf.com/event-planning-san-francisco/"
+      ],
+      "query_ids": [
+        "O10",
+        "O03",
+        "O06"
+      ],
+      "action_ids": [
+        "act-06",
+        "act-01"
+      ],
+      "provenance": [],
+      "answer_kind": "number",
+      "unblocks_facts": [
+        "act-06#2"
+      ],
+      "blocks_draft": true,
+      "provenance_note": "asks for the expert's own knowledge; no external claim is made, so there is nothing to quote"
+    },
+    {
+      "id": "q-03",
+      "question": "For Production only, how do you set the price: a flat quote for the job, a day rate, or a percentage?",
+      "why": "The 15% fee is stated only for Organize it all, and the other modes have no stated pricing basis. Gear-and-crew and production pages show buyers neither a price nor how it is built.",
+      "why_urls": [
+        "https://oxdrum.com/services/event-production",
+        "https://www.soundandvideorentals.com/"
+      ],
+      "query_ids": [
+        "O05",
+        "O08",
+        "O14"
+      ],
+      "action_ids": [
+        "act-05",
+        "act-02"
+      ],
+      "provenance": [],
+      "answer_kind": "fact",
+      "unblocks_facts": [
+        "act-11#1",
+        "act-12#3"
+      ],
+      "blocks_draft": true,
+      "provenance_note": "asks for the expert's own knowledge; no external claim is made, so there is nothing to quote"
+    },
+    {
+      "id": "q-04",
+      "question": "What exactly is in the Gear and crew package: which sound, lighting and stage items, and how many crew come?",
+      "why": "Competitor pages list equipment and say a technician stays on site. OxDrum's gear-and-crew page has no gear list or crew size, so engines have nothing specific to cite.",
+      "why_urls": [
+        "https://oxdrum.com/services/gear-and-crew",
+        "https://wseventproduction.com/av-rental/"
+      ],
+      "query_ids": [
+        "O04",
+        "O08",
+        "O14"
+      ],
+      "action_ids": [
+        "act-02"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://wseventproduction.com/av-rental/",
+          "fetched_at": null,
+          "quote": "Delivery and setup A technician on site Teardown after the event",
+          "verified": true
+        }
+      ],
+      "answer_kind": "fact",
+      "unblocks_facts": [
+        "act-03#2"
+      ],
+      "blocks_draft": true
+    },
+    {
+      "id": "q-05",
+      "question": "How many weeks before the event should a buyer contact you for a corporate event, a festival and a Gear and crew job?",
+      "why": "Cited pages and planner roundups state a response time or lead time. None of OxDrum's job pages gives one.",
+      "why_urls": [
+        "https://www.offsiteio.com/best/corporate-event-planners-san-francisco",
+        "https://geoevents.com/locations/san-francisco/",
+        "https://oxdrum.com/events/corporate"
+      ],
+      "query_ids": [
+        "O01",
+        "O02",
+        "O03",
+        "O07",
+        "O12"
+      ],
+      "action_ids": [
+        "act-01",
+        "act-04",
+        "act-02"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.offsiteio.com/best/corporate-event-planners-san-francisco",
+          "fetched_at": null,
+          "quote": "Free proposal in days.",
+          "verified": true
+        }
+      ],
+      "answer_kind": "number",
+      "unblocks_facts": [
+        "act-03#1",
+        "act-06#1"
+      ],
+      "blocks_draft": true
+    },
+    {
+      "id": "q-06",
+      "question": "What group sizes do you take on for corporate events and for festivals, from smallest to largest?",
+      "why": "Buyers ask whether a company fits their headcount, and planner pages frame offerings by size. OxDrum's corporate and festival pages state no group size range.",
+      "why_urls": [
+        "https://oxdrum.com/events/corporate",
+        "https://oxdrum.com/events/festivals",
+        "https://getvantly.com/best/corporate-event-planners/san-francisco"
+      ],
+      "query_ids": [
+        "O01",
+        "O03",
+        "O07",
+        "O02"
+      ],
+      "action_ids": [
+        "act-01",
+        "act-04"
+      ],
+      "provenance": [],
+      "answer_kind": "number",
+      "unblocks_facts": [
+        "act-01#1",
+        "act-05#1"
+      ],
+      "blocks_draft": true,
+      "provenance_note": "asks for the expert's own knowledge; no external claim is made, so there is nothing to quote"
+    },
+    {
+      "id": "q-07",
+      "question": "For a California festival, which permits does OxDrum or its production team handle, and which stay with the client or the venue?",
+      "why": "Buyers ask this directly. A community report from r/SanDiegan shows a planner unsure which approvals an outdoor music event needs, and the festivals page says nothing on permits.",
+      "why_urls": [
+        "https://oxdrum.com/events/festivals",
+        "https://reddit.com/r/SanDiegan/comments/1sirg8w/need_some_wisdom_from_the_community"
+      ],
+      "query_ids": [
+        "O11",
+        "O02"
+      ],
+      "action_ids": [
+        "act-04"
+      ],
+      "provenance": [
+        {
+          "source_kind": "forum",
+          "url": "https://reddit.com/r/SanDiegan/comments/1sirg8w/need_some_wisdom_from_the_community",
+          "fetched_at": "2026-12-04T21:20:31Z",
+          "quote": "Permits & approvals you'll likely need for a live music + food truck event at a San Diego park",
+          "verified": true,
+          "label": "community report"
+        }
+      ],
+      "answer_kind": "fact",
+      "unblocks_facts": [
+        "act-05#2",
+        "act-04#3"
+      ],
+      "blocks_draft": true
+    },
+    {
+      "id": "q-08",
+      "question": "Is there a phone number you want listed on the site and in directory listings, or should buyers use only the quote form and email?",
+      "why": "Competitors such as Eden USA show a phone and text line next to the quote button, while OxDrum's pages show only the form and email.",
+      "why_urls": [
+        "https://www.edenusa.com/aboutus/eden-usa-event-production-company",
+        "https://oxdrum.com/quote"
+      ],
+      "query_ids": [
+        "O02",
+        "O08",
+        "O04"
+      ],
+      "action_ids": [
+        "act-02",
+        "act-04"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.edenusa.com/aboutus/eden-usa-event-production-company",
+          "fetched_at": null,
+          "quote": "Toll Free (415) 555-0100",
+          "verified": true
+        }
+      ],
+      "answer_kind": "yes_no",
+      "unblocks_facts": [
+        "act-01#2",
+        "act-05#3",
+        "act-06#3",
+        "act-09#1",
+        "act-12#2"
+      ],
+      "blocks_draft": true
+    },
+    {
+      "id": "q-09",
+      "question": "For an outdoor stage, what do you bring for power, and what must the client or venue provide on site?",
+      "why": "Outdoor stage competitors spell out stage power as part of the package. OxDrum states only that it brings generators, with no detail on who provides what.",
+      "why_urls": [
+        "https://www.stagelightsandsound.com/stage_rental",
+        "https://oxdrum.com/services/event-production"
+      ],
+      "query_ids": [
+        "O05",
+        "O11"
+      ],
+      "action_ids": [
+        "act-05",
+        "act-04"
+      ],
+      "provenance": [],
+      "answer_kind": "process",
+      "unblocks_facts": [
+        "act-04#2"
+      ],
+      "blocks_draft": false,
+      "provenance_note": "asks for the expert's own knowledge; no external claim is made, so there is nothing to quote"
+    },
+    {
+      "id": "q-10",
+      "question": "What are the smallest and largest stages you build, in feet, and how tall can they be?",
+      "why": "The cited stage-rental page gives heights and sizes by band, and OxDrum's page gives no stage dimensions at all.",
+      "why_urls": [
+        "https://www.stagelightsandsound.com/stage_rental",
+        "https://oxdrum.com/services/event-production"
+      ],
+      "query_ids": [
+        "O05",
+        "O02"
+      ],
+      "action_ids": [
+        "act-05",
+        "act-04"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.stagelightsandsound.com/stage_rental",
+          "fetched_at": null,
+          "quote": "Offering stage heights from 4 inches - 120 inches.",
+          "verified": true
+        }
+      ],
+      "answer_kind": "number",
+      "unblocks_facts": [
+        "act-04#2",
+        "act-05#1"
+      ],
+      "blocks_draft": false
+    },
+    {
+      "id": "q-11",
+      "question": "Tell us about one job where something went wrong, such as a power cut, weather or a late venue, and how your lead handled it on the day.",
+      "why": "Competitor pages show projects and claim a crew is ready, but none says how problems are handled. A real story from the on-site lead is something an engine cannot generate.",
+      "why_urls": [
+        "https://harmonyeventproductions.com/",
+        "https://oxdrum.com/events/festivals"
+      ],
+      "query_ids": [
+        "O02",
+        "O05",
+        "O11"
+      ],
+      "action_ids": [
+        "act-04",
+        "act-05"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://harmonyeventproductions.com/",
+          "fetched_at": null,
+          "quote": "Crew Ready · 24/7",
+          "verified": true
+        }
+      ],
+      "answer_kind": "story",
+      "unblocks_facts": [],
+      "blocks_draft": false
+    },
+    {
+      "id": "q-12",
+      "question": "What venue rules have caught you out, such as load-in windows, power limits or noise cut-offs, and how do you plan around them?",
+      "why": "Buyers and planners need to know about venue constraints before booking. OxDrum's venue pages cover venues but not the rules learned on the job.",
+      "why_urls": [
+        "https://oxdrum.com/venues",
+        "https://reddit.com/r/livesound/comments/11cz2ir/looking_for_rentals_in_sf_bay_area_stage_boxes"
+      ],
+      "query_ids": [
+        "O01",
+        "O07",
+        "O05"
+      ],
+      "action_ids": [
+        "act-01",
+        "act-05"
+      ],
+      "provenance": [],
+      "answer_kind": "process",
+      "unblocks_facts": [
+        "act-14#1",
+        "act-05#4"
+      ],
+      "blocks_draft": false,
+      "provenance_note": "asks for the expert's own knowledge; no external claim is made, so there is nothing to quote"
+    },
+    {
+      "id": "q-13",
+      "question": "How do you cover the Bay Area, Sacramento and Los Angeles: where do the crew and gear travel from, and do you charge extra for travel?",
+      "why": "Competitors state their base and how far they travel. For example, LIV Technical says it serves the whole state, while OxDrum's /areas page lists the regions without a travel model.",
+      "why_urls": [
+        "https://oxdrum.com/areas",
+        "https://livtechnical.com/event-production/rentals-sacramento-ca/"
+      ],
+      "query_ids": [
+        "O06",
+        "O13",
+        "O15"
+      ],
+      "action_ids": [
+        "act-03"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://livtechnical.com/event-production/rentals-sacramento-ca/",
+          "fetched_at": null,
+          "quote": "serving the entire state of California and surrounding states",
+          "verified": true
+        }
+      ],
+      "answer_kind": "process",
+      "unblocks_facts": [
+        "act-07#1",
+        "act-13#1",
+        "act-04#1"
+      ],
+      "blocks_draft": false
+    },
+    {
+      "id": "q-14",
+      "question": "When a client sends the quote form, what happens in the first week, step by step, up to the signed quote?",
+      "why": "Offsite and planner pages promise a fast, itemized proposal. OxDrum's pages do not say what happens after the form is sent.",
+      "why_urls": [
+        "https://www.offsiteio.com/best/corporate-event-planners-san-francisco",
+        "https://oxdrum.com/how-it-works"
+      ],
+      "query_ids": [
+        "O03",
+        "O06",
+        "O10"
+      ],
+      "action_ids": [
+        "act-01",
+        "act-06"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.offsiteio.com/best/corporate-event-planners-san-francisco",
+          "fetched_at": null,
+          "quote": "Done-for-you team offsites with one itemized price per person and 24/7 remote support.",
+          "verified": true
+        }
+      ],
+      "answer_kind": "process",
+      "unblocks_facts": [
+        "act-06#4"
+      ],
+      "blocks_draft": false
+    },
+    {
+      "id": "q-15",
+      "question": "When you source a caterer for a client, does the client pay the caterer directly or through your quote?",
+      "why": "Buyers looking for venue, catering and AV in one company want to know how catering is handled and billed. OxDrum's organize-it-all page has no catering scope.",
+      "why_urls": [
+        "https://oxdrum.com/services/organize-it-all",
+        "https://www.eria.co/services/corporate-events"
+      ],
+      "query_ids": [
+        "O10"
+      ],
+      "action_ids": [
+        "act-06"
+      ],
+      "provenance": [],
+      "answer_kind": "fact",
+      "unblocks_facts": [],
+      "blocks_draft": false,
+      "provenance_note": "asks for the expert's own knowledge; no external claim is made, so there is nothing to quote"
+    }
+  ]
+}

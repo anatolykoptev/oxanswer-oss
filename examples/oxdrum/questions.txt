@@ -1,0 +1,18 @@
+# OxDrum (oxdrum.com) buyer questions, 2026-12-04. Source: ~/src/oxdrum-site docs/IA.md query lists
+# (hypothesis list, US phrasing) rewritten as questions a buyer would type. oxdrum.com is a new site, so
+# few or no mentions are expected; the point is the gap list.
+O01	Corporate event production company in the Bay Area
+O02	Who can produce a festival stage with sound and lighting in California?
+O03	Event planner in San Francisco for a corporate offsite
+O04	AV production and equipment rental with crew in San Jose
+O05	Outdoor event generators and stage rental in the Bay Area
+O06	Full-service event planning company that covers Los Angeles to San Francisco
+O07	Product launch event production company in San Francisco
+O08	Sound and lighting rental with a technician in the Bay Area
+O09	How much does corporate event production cost in the Bay Area?
+O10	Event management company that handles venue, catering and AV in the Bay Area
+O11	Who handles power and permits for a music festival in California?
+O12	Company holiday party production company in the Bay Area
+O13	Event production company in Sacramento
+O14	Stage, sound and lighting package for a small company party in San Francisco
+O15	Event company that serves both the Bay Area and Southern California

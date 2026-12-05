@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+*.pyc
+.pytest_cache/
+.measure.lock
+# panel sign-in: operators (password hashes) and the session key are data, never committed
+/operators.json
+/operators.key
+/.operators-*

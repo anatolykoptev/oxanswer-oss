@@ -1,0 +1,74 @@
+package main
+
+// Shared CSS: the header, the page frame and the go-panel default overrides (each marked upstream: go-panel).
+templ Styles() {
+	<style>
+/* upstream: go-panel - shell main is overflow:auto but never scrolls (the page does), which pins position:sticky to a box that does not move */
+main.main{overflow:clip}
+/* upstream: go-panel - small labels ship uppercase, letter-spaced and mono (sidebar group, table head, KPI/stat/dl labels, badges); plain sentence-case sans reads better and keeps Cyrillic and names intact */
+.sidebar-group-label,.crm-table thead th,.crm-table[data-stack] td[data-label]::before,.detail-item-label,.stat-label,.dl-compact dt,.kpi-label,.fit-card-header,.fit-col-label,.market-card-label{font-family:var(--font-sans);text-transform:none;letter-spacing:0;font-size:.8125rem;font-weight:600}
+.badge,.sidebar-count,.sidebar-profile-role,.timeline-meta,.delta,.stat-value,.kpi-value,.funnel-count,.funnel-pct{font-family:var(--font-sans);letter-spacing:0;font-variant-numeric:tabular-nums}
+/* upstream: go-panel - .queue-secondary is nowrap + ellipsis; the line is content the reader needs */
+.queue-secondary{white-space:normal;overflow:visible;text-overflow:clip}
+.oxa-head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:16px;min-height:56px}
+.oxa-head h2{margin:0}
+.oxa-tools{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.oxa-tools form{display:flex;gap:8px}
+.oxa-panel{display:flex;flex-direction:column;gap:16px;min-width:0}
+.oxa-panel h3{margin:0}
+.oxa-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.oxa-meta{font-size:13px;color:var(--text-secondary)}
+.oxa-neg{font-size:13px;color:var(--negative)}
+.oxa-title{font-weight:600}
+.oxa-src{white-space:nowrap}
+details>summary{cursor:pointer;color:var(--accent-text);font-size:13px}
+.oxa-list{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--text-secondary)}
+.oxa-list li{margin:2px 0}
+.oxa-panel{max-width:1100px}
+.oxa-cos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+.oxa-co{padding:24px;display:flex;flex-direction:column;gap:20px;text-decoration:none;color:inherit;min-width:0}
+.oxa-co:hover{border-color:var(--accent)}
+.oxa-co:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+.oxa-co-name{font-size:20px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.oxa-co-fig{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.oxa-co-num{font-size:56px;line-height:1;font-weight:650;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.oxa-co-of{font-size:15px;color:var(--text-secondary);overflow-wrap:anywhere}
+/* upstream: go-panel - .kpi-strip draws its own border and fill: inside a .pm7-card that is a doubled frame; add .kpi-strip to go-panel's card-nesting selector list */
+.pm7-card .kpi-strip{border:0;background:none}
+.oxa-co .stepper{margin:0}
+.oxa-co .kpi-value{font-size:16px;white-space:nowrap}
+.oxa-co .kpi-cell{padding:10px 12px}
+.oxa-co .funnel{margin-top:14px}
+@media (max-width:480px){.oxa-co{padding:20px}.oxa-co-num{font-size:48px}}
+.oxa-ic{width:1em;height:1em;vertical-align:-.125em;flex:none}
+.oxa-ic-spin{animation:oxa-spin 1s linear infinite}
+@keyframes oxa-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.oxa-ic-spin{animation:none}}
+.oxa-mark{font:600 11px var(--font-mono);letter-spacing:0}
+.oxa-facts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px;color:var(--text-secondary);padding:0 1rem .75rem}
+.oxa-facts .oxa-ic{font-size:15px}
+.oxa-rows .queue-row:has(.queue-marker:empty){grid-template-columns:minmax(0,1fr) auto}
+.oxa-rows .queue-marker:empty{display:none}
+.oxa-iw{display:inline-flex;align-items:center;gap:.35em}
+@media (max-width:767px){.oxa-iw-w{display:none}}
+.oxa-gapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;margin-top:16px}
+.oxa-gap{padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.oxa-gap-title{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.oxa-gap-h{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--text-secondary)}
+.oxa-gap-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.oxa-gap-cols{grid-template-columns:1fr}}
+.oxa-link{font-size:13px;color:var(--accent-text);overflow-wrap:anywhere}
+.oxa-chart-fig{margin:0;display:flex;flex-direction:column;gap:6px;max-width:520px}
+.oxa-chart{width:100%;height:auto;display:block}
+.oxa-chart-grid{stroke:var(--border);stroke-width:1}
+.oxa-chart-bar{fill:var(--accent)}
+.oxa-chart-bar:hover{fill:var(--accent-text)}
+.oxa-chart text{font:11px var(--font-sans)}
+.oxa-chart-axis{fill:var(--text-secondary)}
+.oxa-chart-val{fill:var(--text-primary);font-weight:600}
+.oxa-ai-now{font-size:28px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.oxa-ai-now code{font-size:inherit;color:var(--accent-text)}
+.oxa-ai-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:900px){.oxa-ai-grid{grid-template-columns:minmax(0,1fr)}}
+	</style>
+}

@@ -1,0 +1,4 @@
+{"ts":"2026-12-04T20:49:54Z","stage":"measure","step":"start","decision":"measure","cost_usd":0}
+{"ts":"2026-12-04T21:20:00Z","stage":"diagnose","step":"start","decision":"diagnose","cost_usd":0}
+{"ts":"2026-12-04T21:21:00Z","stage":"diagnose","step":"complete","decision":"14 actions","cost_usd":0.4}
+{"ts":"2026-12-04T21:26:59Z","stage":"fix","step":"complete","decision":"14 drafts","cost_usd":5.27}

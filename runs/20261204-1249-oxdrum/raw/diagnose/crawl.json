@@ -1,0 +1,226 @@
+{
+  "robots_ai_bots": {
+    "OAI-SearchBot": "allowed",
+    "ChatGPT-User": "allowed",
+    "GPTBot": "allowed",
+    "Claude-SearchBot": "allowed",
+    "Claude-User": "allowed",
+    "ClaudeBot": "allowed",
+    "PerplexityBot": "allowed",
+    "Perplexity-User": "allowed",
+    "Google-Extended": "allowed",
+    "Bingbot": "allowed"
+  },
+  "llms_txt": true,
+  "sitemap": true,
+  "bing_indexed": null,
+  "schema_types": [
+    "EventVenue",
+    "PostalAddress",
+    "GeoCoordinates",
+    "LocationFeatureSpecification",
+    "FAQPage",
+    "Question",
+    "Answer"
+  ],
+  "details": {
+    "robots_txt": {
+      "status": 200,
+      "bytes": 149,
+      "bots": {
+        "OAI-SearchBot": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "ChatGPT search index"
+        },
+        "ChatGPT-User": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "ChatGPT live fetch for a user question"
+        },
+        "GPTBot": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "OpenAI training crawler"
+        },
+        "Claude-SearchBot": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Claude search index"
+        },
+        "Claude-User": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Claude live fetch for a user question"
+        },
+        "ClaudeBot": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Anthropic training crawler"
+        },
+        "PerplexityBot": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Perplexity search index"
+        },
+        "Perplexity-User": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Perplexity live fetch for a user question"
+        },
+        "Google-Extended": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Gemini/Vertex training + grounding opt-out token"
+        },
+        "Bingbot": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Bing index (ChatGPT search leans on Bing)"
+        }
+      }
+    },
+    "llms_txt": {
+      "status": 200,
+      "bytes": 3807,
+      "links": 41
+    },
+    "llms_full_txt": {
+      "present": false,
+      "status": 404
+    },
+    "sitemap": {
+      "url": "https://oxdrum.com/sitemap.xml",
+      "declared_in_robots": true,
+      "urls": 43
+    },
+    "bing": {
+      "bing_indexed": null,
+      "note": "not checked"
+    },
+    "bot_reachability_home": {
+      "OAI-SearchBot": {
+        "status": 200,
+        "bytes": 107029
+      },
+      "ChatGPT-User": {
+        "status": 200,
+        "bytes": 106986
+      },
+      "ClaudeBot": {
+        "status": 200,
+        "bytes": 107029
+      },
+      "PerplexityBot": {
+        "status": 200,
+        "bytes": 106986
+      },
+      "Bingbot": {
+        "status": 200,
+        "bytes": 106986
+      }
+    },
+    "render_without_js": {
+      "pages_sampled": 11,
+      "pages_with_main_text_and_h1": 11,
+      "js_only_suspects": [],
+      "verdict": "main text present in raw HTML"
+    },
+    "page_speed": {
+      "median_ttfb_ms": 765,
+      "compressed": true,
+      "html_over_400kb": []
+    },
+    "schema_by_page": [
+      {
+        "url": "https://oxdrum.com/",
+        "types": [],
+        "words": 505,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/venues",
+        "types": [],
+        "words": 596,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/venues/asian-art-museum",
+        "types": [
+          "EventVenue",
+          "PostalAddress",
+          "GeoCoordinates",
+          "LocationFeatureSpecification"
+        ],
+        "words": 474,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/quote",
+        "types": [],
+        "words": 341,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/areas",
+        "types": [],
+        "words": 243,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/faq",
+        "types": [
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "words": 434,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/how-it-works",
+        "types": [
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "words": 448,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/events/festivals",
+        "types": [],
+        "words": 282,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/events/corporate",
+        "types": [],
+        "words": 283,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/services/gear-and-crew",
+        "types": [
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "words": 356,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/services/event-production",
+        "types": [
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "words": 442,
+        "jsonld_unparsable": 0
+      }
+    ],
+    "pages_failed": [],
+    "sampled_urls": 11
+  }
+}

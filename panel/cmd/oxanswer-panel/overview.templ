@@ -1,0 +1,157 @@
+package main
+
+import (
+	"fmt"
+	"github.com/anatolykoptev/go-panel/components"
+	"net/url"
+)
+
+// Overview is built from go-panel's own primitives (Group, ListRows, Ring, BarList); only the page
+// composition and the step line live here.
+// upstream: go-panel (the step line with a status line per step and a vertical layout at <=640px, spec U5)
+templ Overview(vm VM) {
+	<style>
+.oxa-ov{display:grid;gap:16px;min-width:0;max-width:1120px}
+.oxa-ov .group{margin:0;min-width:0}
+.oxa-ov-head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.oxa-ov-head h1{margin:0;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.015em;color:var(--text-primary)}
+.oxa-ov-sub{margin:6px 0 0;font-size:15px;color:var(--text-muted)}
+.oxa-ov-top{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:stretch}
+.oxa-ov-low{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.oxa-hero{display:flex;gap:28px;align-items:center}
+.oxa-hero .gp-ring{flex:none}
+.oxa-hero h2{margin:0;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.015em;color:var(--text-primary);text-wrap:balance}
+.oxa-delta{margin:8px 0 0;font-size:13px;color:var(--text-muted)}
+.oxa-engs{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.oxa-eng{display:flex;gap:10px;align-items:center;min-width:0;color:inherit;text-decoration:none}
+.oxa-eng b{display:block;font-size:15px;font-weight:600;color:var(--text-primary);white-space:nowrap}
+.oxa-eng span{font-size:13px;color:var(--text-muted)}
+.oxa-nh{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.oxa-nh .group-subtitle{margin-bottom:0}
+.oxa-nh .btn{flex:none;white-space:nowrap}
+.oxa-steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.oxa-steps:before{content:"";position:absolute;left:8.333%;right:8.333%;top:17px;height:2px;background:var(--track)}
+.oxa-steps li{position:relative;text-align:center;font-size:13px;padding:0 4px}
+.oxa-steps a{display:block;color:inherit;text-decoration:none}
+.oxa-steps .nd{display:block;margin:0 auto 8px;width:36px;height:36px}
+.oxa-steps .nd-done{display:block;color:var(--text-primary);background:var(--bg-raised);border-radius:50%}
+.oxa-steps .nd-done .oxa-mark{display:block}
+.oxa-steps svg.nd path{fill:var(--track)}
+.oxa-steps svg.nd-now path{fill:var(--accent)}
+.oxa-steps b{display:block;font-weight:600;color:var(--text-primary)}
+.oxa-steps span.st{display:block;margin-top:2px;color:var(--text-muted)}
+.oxa-steps svg.nd{background:var(--bg-raised);border-radius:50%}
+.oxa-more{display:inline-block;margin-top:12px;font-size:14px;font-weight:500;color:var(--accent-text);text-decoration:none}
+.oxa-note{margin:0 0 12px}
+.oxa-ov .gp-barlist{margin-top:20px}
+.oxa-ov .list-rows{margin-top:8px}
+@media (max-width:640px){
+.oxa-ov-top,.oxa-ov-low{grid-template-columns:1fr}
+.oxa-hero{gap:18px}.oxa-hero .gp-ring{width:112px;height:112px}.oxa-hero h2{font-size:22px}
+.oxa-nh{flex-direction:column;align-items:stretch}.oxa-nh .btn{justify-content:center;text-align:center}
+.oxa-steps{grid-template-columns:1fr;gap:12px}
+.oxa-steps:before{left:17px;right:auto;top:18px;bottom:18px;width:2px;height:auto}
+.oxa-steps li{text-align:left}
+.oxa-steps a{display:grid;grid-template-columns:48px 1fr;align-items:center}
+.oxa-steps .nd,.oxa-steps .nd-done{margin:0;grid-row:span 2}
+.oxa-steps span.st{grid-column:2;margin-top:0}
+}
+	</style>
+	{{ r := vm.Run }}
+	<div class="oxa-ov">
+		<div class="oxa-ov-head">
+			<div>
+				<h1>Overview</h1>
+				if s := ovSubtitle(r); s != "" {
+					<p class="oxa-ov-sub">{ s }</p>
+				}
+			</div>
+			@headTools(vm)
+		</div>
+		if r.HasVis {
+			<div class="oxa-ov-top">
+				<section class="group">
+					<div class="oxa-hero">
+						@components.RingView(components.Ring{Value: r.Vis.Overall.Named, Total: r.Vis.Overall.Total, Size: 184, Tone: components.RingToneYou, Center: true})
+						<div>
+							<h2>{ ovHeroSentence(r) }</h2>
+							if d := deltaLine(vm); d != "" {
+								<p class="oxa-delta">{ d }</p>
+							}
+						</div>
+					</div>
+					<div class="oxa-engs">
+						for _, e := range ovEngineRings(r) {
+							<a class="oxa-eng" href={ templ.URL(vm.CBase + "/queries/?engine=" + url.QueryEscape(e.Name)) }>
+								@components.RingView(components.Ring{Value: e.R.Named, Total: e.R.Total, Size: 40, Tone: components.RingToneYou})
+								<div><b>{ namedOf(e.R) }</b><span>{ ovEngine(e.Name) }</span></div>
+							</a>
+						}
+					</div>
+				</section>
+				@components.Group(ovRivalTitle(r), fmt.Sprintf("Answers that name each business, out of %d", r.Vis.Overall.Total)) {
+					@components.BarListView(ovBarList(r, 5))
+				}
+			</div>
+		} else {
+			@components.Group(headline(r), "Run a check to see which assistants name this business.") {
+			}
+		}
+		@Loop(vm, false)
+		<div class="oxa-ov-low">
+			if !r.HasDiag {
+				@components.Group("Diagnosis has not run", "") {
+				}
+			} else if len(r.Diag.Gaps) == 0 {
+				@components.Group("No gaps found", "") {
+				}
+			} else {
+				@components.Group("Competitors win "+plural(len(r.Diag.Gaps), "topic", "topics"), "") {
+					if f := crawlFailure(r.Diag); f != "" {
+						<div class="oxa-note">
+							@components.NoticeView(components.Notice{Level: components.NoticeDanger, Text: f})
+						</div>
+					}
+					@components.ListRows(gapRows(vm, 2))
+					<a class="oxa-more" href={ templ.URL(withRun(vm, vm.CBase+"/why/")) }>{ fmt.Sprintf("All %d gaps", len(r.Diag.Gaps)) }</a>
+				}
+			}
+			{{ c := countsOf(r) }}
+			if c.Claims+c.Removed > 0 {
+				@components.Group(fmt.Sprintf("%d claims confirmed, %d removed", c.Claims, c.Removed), "Each claim in the drafts was checked against a source before you see it.") {
+					<a class="oxa-more" href={ templ.URL(withRun(vm, vm.CBase+"/trace/")) }>See how the agents worked</a>
+				}
+			}
+		</div>
+	</div>
+}
+
+// Loop is the "next step" card: what waits on you, the one button, and the six-step line. It polls and
+// action responses swap it out of band.
+templ Loop(vm VM, oob bool) {
+	{{ steps, mv := overviewModel(vm) }}
+	<section id="oxa-strip" class="group" hx-get={ vm.Base + "/frag/strip/?run=" + url.QueryEscape(vm.Run.ID) } hx-trigger="every 3s" hx-swap="outerHTML" { oobAttrs(oob)... }>
+		<div class="oxa-nh">
+			<div>
+				<h3 class="group-title">{ mv.Sentence }</h3>
+				if mv.Sub != "" {
+					<p class="group-subtitle">{ mv.Sub }</p>
+				}
+			</div>
+			if mv.Button != "" {
+				<a class={ "btn", templ.KV("btn-primary", mv.Primary), templ.KV("btn-secondary", !mv.Primary) } href={ templ.URL(mv.Href) }>{ mv.Button }</a>
+			}
+		</div>
+		<ol class="oxa-steps" aria-label="Loop">
+			for _, st := range steps {
+				<li { stepAttrs(st, mv)... }>
+					<a href={ templ.URL(st.Href) }>
+						@stepNode(st.Key, st.State)
+						<b>{ st.Label }</b>
+						<span class="st">{ st.Value }</span>
+					</a>
+				</li>
+			}
+		</ol>
+	</section>
+}

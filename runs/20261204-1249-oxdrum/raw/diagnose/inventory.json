@@ -1,0 +1,1493 @@
+[
+  {
+    "url": "https://oxdrum.com/",
+    "status": 200,
+    "bytes": 106986,
+    "ttfb_ms": 250,
+    "total_ms": 250,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Event Planning and AV Production, Bay Area to LA | OxDrum",
+    "h1": [
+      "We carry the load. You keep the beat."
+    ],
+    "h2": [
+      "Pick the part you want us to carry",
+      "Three kinds of event",
+      "Tell us the brief, then a person quotes",
+      "Tell us the date and the size of your event."
+    ],
+    "meta_description": "Corporate events, festivals and private celebrations, organized and produced by one team. AV production, Bay Area to LA, with an OxDrum lead on site.",
+    "canonical": "https://oxdrum.com",
+    "words": 505,
+    "schema_types": [],
+    "jsonld_blocks": 0,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 50,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues",
+    "status": 200,
+    "bytes": 35990,
+    "ttfb_ms": 1182,
+    "total_ms": 1182,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Venues",
+    "h1": [
+      "Venues and what they require of production"
+    ],
+    "h2": [],
+    "meta_description": "What each venue's published guidelines say about sound, power, load-in and hours, with the document every fact comes from.",
+    "canonical": "https://oxdrum.com/venues",
+    "words": 596,
+    "schema_types": [],
+    "jsonld_blocks": 0,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 75,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/quote",
+    "status": 200,
+    "bytes": 33457,
+    "ttfb_ms": 1207,
+    "total_ms": 1207,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Get an Event Planning or Production Quote | OxDrum",
+    "h1": [
+      "Get your quote"
+    ],
+    "h2": [],
+    "meta_description": "Tell us the date, place and size. See a price range and get a quote from OxDrum for your corporate event or festival.",
+    "canonical": "https://oxdrum.com/quote",
+    "words": 341,
+    "schema_types": [],
+    "jsonld_blocks": 0,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 33,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/areas",
+    "status": 200,
+    "bytes": 26645,
+    "ttfb_ms": 1160,
+    "total_ms": 1160,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Event Planning and Production Across California | OxDrum",
+    "h1": [
+      "From the Bay Area down to Los Angeles"
+    ],
+    "h2": [
+      "The same everywhere",
+      "Not sure we reach your venue?",
+      "Tell us where the event is."
+    ],
+    "meta_description": "OxDrum works across the Bay Area, in Sacramento and down to Los Angeles, with one OxDrum lead on site at every event.",
+    "canonical": "https://oxdrum.com/areas",
+    "words": 243,
+    "schema_types": [],
+    "jsonld_blocks": 0,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 45,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/faq",
+    "status": 200,
+    "bytes": 39036,
+    "ttfb_ms": 1196,
+    "total_ms": 1196,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Event Planning and Production FAQ | OxDrum",
+    "h1": [
+      "Questions we get first"
+    ],
+    "h2": [
+      "Have a date in mind?"
+    ],
+    "meta_description": "Answers on event pricing, booking, insurance, load-in and power. How OxDrum plans and produces events from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/faq",
+    "words": 434,
+    "schema_types": [
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": true,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 45,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/how-it-works",
+    "status": 200,
+    "bytes": 33476,
+    "ttfb_ms": 1168,
+    "total_ms": 1169,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "How Our Event Planning and Production Works | OxDrum",
+    "h1": [
+      "From your date to the last cable"
+    ],
+    "h2": [
+      "What happens, in order",
+      "Who does what",
+      "Four things we need from you",
+      "Tell us the date and the size of your event."
+    ],
+    "meta_description": "From quote to teardown: what OxDrum does at each step, what vendors do and what we need from you.",
+    "canonical": "https://oxdrum.com/how-it-works",
+    "words": 448,
+    "schema_types": [
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": true,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 45,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/events/festivals",
+    "status": 200,
+    "bytes": 27640,
+    "ttfb_ms": 1216,
+    "total_ms": 1217,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Festival Production Company: Stages, Sound, Power | OxDrum",
+    "h1": [
+      "Stages, sound, light and power, ready for the gate"
+    ],
+    "h2": [
+      "The list we plan around",
+      "What goes through vendors",
+      "Bring your team, or bring us the whole job",
+      "Send the site, the dates and the stages you plan."
+    ],
+    "meta_description": "Festival production for outdoor and indoor festivals: stages, sound, lighting and power, with an OxDrum lead on site. Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/events/festivals",
+    "words": 282,
+    "schema_types": [],
+    "jsonld_blocks": 0,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 46,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/events/corporate",
+    "status": 200,
+    "bytes": 28150,
+    "ttfb_ms": 1214,
+    "total_ms": 1214,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Corporate Event Planning and Production | OxDrum",
+    "h1": [
+      "Walk into a room that's already working"
+    ],
+    "h2": [
+      "Two things to get right",
+      "What we set up",
+      "Match the mode to what you already have",
+      "Send the date and the size."
+    ],
+    "meta_description": "Corporate event planning and production for launches, team events, exhibitions and company parties. Bay Area, Sacramento and Los Angeles.",
+    "canonical": "https://oxdrum.com/events/corporate",
+    "words": 283,
+    "schema_types": [],
+    "jsonld_blocks": 0,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 46,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/services/gear-and-crew",
+    "status": 200,
+    "bytes": 31868,
+    "ttfb_ms": 910,
+    "total_ms": 910,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Sound and Lighting Rental With Operator | OxDrum",
+    "h1": [
+      "Sound and lighting, with someone to run it"
+    ],
+    "h2": [
+      "What comes with it",
+      "What you do, what we do",
+      "When the event is bigger",
+      "Tell us the room and the date."
+    ],
+    "meta_description": "Sound and lighting rental with an operator for one room and a simple program, delivered, set up and cleared by OxDrum. Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/services/gear-and-crew",
+    "words": 356,
+    "schema_types": [
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": true,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 46,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/services/event-production",
+    "status": 200,
+    "bytes": 35571,
+    "ttfb_ms": 772,
+    "total_ms": 773,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Event AV Production: Sound, Lighting, Stage | OxDrum",
+    "h1": [
+      "Sound, lighting, stage and power for your event"
+    ],
+    "h2": [
+      "The production scope",
+      "Plan around the venue",
+      "For planners and producers who bring their own plan",
+      "Is this the right mode?",
+      "Tell us the venue and the date."
+    ],
+    "meta_description": "AV production for events: sound, lighting, stage and power, with our crew and an OxDrum lead on site. For planners and festival producers with a venue.",
+    "canonical": "https://oxdrum.com/services/event-production",
+    "words": 442,
+    "schema_types": [
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": true,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 46,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/services/organize-it-all",
+    "status": 200,
+    "bytes": 34183,
+    "ttfb_ms": 771,
+    "total_ms": 773,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Event Planning and Management, Bay Area to LA | OxDrum",
+    "h1": [
+      "One team plans the event and produces it"
+    ],
+    "h2": [
+      "Which side each piece is on",
+      "From brief to teardown",
+      "Pick by what you already have",
+      "Tell us the date and the budget."
+    ],
+    "meta_description": "Event planning and management for corporate events, festivals and private celebrations: venue, vendors, run of show and production, with an OxDrum lead on site.",
+    "canonical": "https://oxdrum.com/services/organize-it-all",
+    "words": 438,
+    "schema_types": [
+      "FAQPage",
+      "Question",
+      "Answer"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": true,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 46,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/asian-art-museum",
+    "status": 200,
+    "bytes": 42121,
+    "ttfb_ms": 766,
+    "total_ms": 767,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Asian Art Museum · OxDrum",
+    "h1": [
+      "Asian Art Museum"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/asian-art-museum",
+    "words": 474,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "GeoCoordinates",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 59,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/bill-graham-civic-auditorium",
+    "status": 200,
+    "bytes": 26937,
+    "ttfb_ms": 748,
+    "total_ms": 748,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Bill Graham Civic Auditorium · OxDrum",
+    "h1": [
+      "Bill Graham Civic Auditorium"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/bill-graham-civic-auditorium",
+    "words": 228,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 48,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/california-academy-of-sciences",
+    "status": 200,
+    "bytes": 51189,
+    "ttfb_ms": 742,
+    "total_ms": 744,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "California Academy of Sciences · OxDrum",
+    "h1": [
+      "California Academy of Sciences"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/california-academy-of-sciences",
+    "words": 602,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [
+      "$750"
+    ],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 61,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/chase-center",
+    "status": 200,
+    "bytes": 46973,
+    "ttfb_ms": 730,
+    "total_ms": 731,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Chase Center · OxDrum",
+    "h1": [
+      "Chase Center"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/chase-center",
+    "words": 617,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 58,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/computer-history-museum",
+    "status": 200,
+    "bytes": 27269,
+    "ttfb_ms": 718,
+    "total_ms": 718,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Computer History Museum · OxDrum",
+    "h1": [
+      "Computer History Museum"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/computer-history-museum",
+    "words": 240,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 48,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/craneway-pavilion",
+    "status": 200,
+    "bytes": 28470,
+    "ttfb_ms": 718,
+    "total_ms": 720,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Craneway Pavilion · OxDrum",
+    "h1": [
+      "Craneway Pavilion"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/craneway-pavilion",
+    "words": 279,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 49,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/fairmont-san-francisco",
+    "status": 200,
+    "bytes": 37827,
+    "ttfb_ms": 649,
+    "total_ms": 653,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Fairmont San Francisco · OxDrum",
+    "h1": [
+      "Fairmont San Francisco"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/fairmont-san-francisco",
+    "words": 403,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 53,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/fort-mason-festival-pavilion",
+    "status": 200,
+    "bytes": 57679,
+    "ttfb_ms": 650,
+    "total_ms": 653,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Festival Pavilion at Fort Mason Center for Arts & Culture · OxDrum",
+    "h1": [
+      "Festival Pavilion at Fort Mason Center for Arts & Culture"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/fort-mason-festival-pavilion",
+    "words": 805,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [
+      "$2"
+    ],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 64,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/fox-theater-oakland",
+    "status": 200,
+    "bytes": 28894,
+    "ttfb_ms": 639,
+    "total_ms": 639,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Fox Theater Oakland · OxDrum",
+    "h1": [
+      "Fox Theater Oakland"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/fox-theater-oakland",
+    "words": 270,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 49,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/presidio-golden-gate-club",
+    "status": 200,
+    "bytes": 33399,
+    "ttfb_ms": 638,
+    "total_ms": 640,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Golden Gate Club (The Presidio) · OxDrum",
+    "h1": [
+      "Golden Gate Club (The Presidio)"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/presidio-golden-gate-club",
+    "words": 332,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 51,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/hyatt-regency-san-francisco",
+    "status": 200,
+    "bytes": 27813,
+    "ttfb_ms": 640,
+    "total_ms": 640,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Hyatt Regency San Francisco · OxDrum",
+    "h1": [
+      "Hyatt Regency San Francisco"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/hyatt-regency-san-francisco",
+    "words": 243,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 48,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/legion-of-honor",
+    "status": 200,
+    "bytes": 40610,
+    "ttfb_ms": 641,
+    "total_ms": 643,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Legion of Honor (Fine Arts Museums of San Francisco) · OxDrum",
+    "h1": [
+      "Legion of Honor (Fine Arts Museums of San Francisco)"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/legion-of-honor",
+    "words": 448,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 57,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/levis-stadium",
+    "status": 200,
+    "bytes": 27794,
+    "ttfb_ms": 639,
+    "total_ms": 640,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Levi’s Stadium · OxDrum",
+    "h1": [
+      "Levi’s Stadium"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/levis-stadium",
+    "words": 257,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 48,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/napa-valley-expo",
+    "status": 200,
+    "bytes": 32514,
+    "ttfb_ms": 638,
+    "total_ms": 641,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Napa Valley Expo · OxDrum",
+    "h1": [
+      "Napa Valley Expo"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/napa-valley-expo",
+    "words": 325,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [
+      "$300"
+    ],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 52,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/oakland-marriott-convention-center",
+    "status": 200,
+    "bytes": 29888,
+    "ttfb_ms": 749,
+    "total_ms": 749,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Oakland Marriott City Center and Oakland Convention Center · OxDrum",
+    "h1": [
+      "Oakland Marriott City Center and Oakland Convention Center"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/oakland-marriott-convention-center",
+    "words": 289,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 49,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/scottish-rite-center-oakland",
+    "status": 200,
+    "bytes": 28596,
+    "ttfb_ms": 745,
+    "total_ms": 745,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Oakland Scottish Rite Center (now Art of Living Bay Area Center) · OxDrum",
+    "h1": [
+      "Oakland Scottish Rite Center (now Art of Living Bay Area Center)"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/scottish-rite-center-oakland",
+    "words": 256,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 49,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/palace-hotel-san-francisco",
+    "status": 200,
+    "bytes": 26645,
+    "ttfb_ms": 746,
+    "total_ms": 747,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Palace Hotel, a Luxury Collection Hotel, San Francisco · OxDrum",
+    "h1": [
+      "Palace Hotel, a Luxury Collection Hotel, San Francisco"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/palace-hotel-san-francisco",
+    "words": 226,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 47,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/palace-of-fine-arts-exhibition-center",
+    "status": 200,
+    "bytes": 31970,
+    "ttfb_ms": 743,
+    "total_ms": 746,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Palace of Fine Arts Exhibition Center · OxDrum",
+    "h1": [
+      "Palace of Fine Arts Exhibition Center"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/palace-of-fine-arts-exhibition-center",
+    "words": 306,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 51,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/palace-of-fine-arts-theatre",
+    "status": 200,
+    "bytes": 46475,
+    "ttfb_ms": 747,
+    "total_ms": 747,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Palace of Fine Arts Theatre · OxDrum",
+    "h1": [
+      "Palace of Fine Arts Theatre"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/palace-of-fine-arts-theatre",
+    "words": 502,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [
+      "$7,000"
+    ],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 59,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/pier-27",
+    "status": 200,
+    "bytes": 33923,
+    "ttfb_ms": 743,
+    "total_ms": 744,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Pier 27 (James R. Herman Cruise Terminal) · OxDrum",
+    "h1": [
+      "Pier 27 (James R. Herman Cruise Terminal)"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/pier-27",
+    "words": 338,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 52,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/pier-48",
+    "status": 200,
+    "bytes": 30793,
+    "ttfb_ms": 738,
+    "total_ms": 741,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Pier 48 (Giants Enterprises, Mission Rock) · OxDrum",
+    "h1": [
+      "Pier 48 (Giants Enterprises, Mission Rock)"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/pier-48",
+    "words": 292,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 51,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/pier-70",
+    "status": 200,
+    "bytes": 28673,
+    "ttfb_ms": 751,
+    "total_ms": 751,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Pier 70 (Building 12) · OxDrum",
+    "h1": [
+      "Pier 70 (Building 12)"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/pier-70",
+    "words": 326,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 49,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/presidio-officers-club",
+    "status": 200,
+    "bytes": 32474,
+    "ttfb_ms": 640,
+    "total_ms": 641,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Presidio Officers' Club · OxDrum",
+    "h1": [
+      "Presidio Officers' Club"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/presidio-officers-club",
+    "words": 308,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "GeoCoordinates",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 51,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/sf-city-hall",
+    "status": 200,
+    "bytes": 47869,
+    "ttfb_ms": 638,
+    "total_ms": 642,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "San Francisco City Hall · OxDrum",
+    "h1": [
+      "San Francisco City Hall"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/sf-city-hall",
+    "words": 622,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [
+      "$1",
+      "$10,000",
+      "$12,000",
+      "$15,000",
+      "$30,000",
+      "$400",
+      "$5,000",
+      "$7,000"
+    ],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 59,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/sf-marriott-marquis",
+    "status": 200,
+    "bytes": 26550,
+    "ttfb_ms": 628,
+    "total_ms": 628,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "San Francisco Marriott Marquis · OxDrum",
+    "h1": [
+      "San Francisco Marriott Marquis"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/sf-marriott-marquis",
+    "words": 216,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 47,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/san-jose-mcenery-convention-center",
+    "status": 200,
+    "bytes": 45240,
+    "ttfb_ms": 630,
+    "total_ms": 630,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "San Jose McEnery Convention Center · OxDrum",
+    "h1": [
+      "San Jose McEnery Convention Center"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/san-jose-mcenery-convention-center",
+    "words": 591,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "GeoCoordinates",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 60,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/santa-clara-convention-center",
+    "status": 200,
+    "bytes": 51822,
+    "ttfb_ms": 633,
+    "total_ms": 633,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Santa Clara Convention Center · OxDrum",
+    "h1": [
+      "Santa Clara Convention Center"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/santa-clara-convention-center",
+    "words": 640,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [
+      "$1",
+      "$175",
+      "$2",
+      "$260"
+    ],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": true,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 62,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/sonoma-county-event-center",
+    "status": 200,
+    "bytes": 31837,
+    "ttfb_ms": 633,
+    "total_ms": 634,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Sonoma County Event Center at the Fairgrounds · OxDrum",
+    "h1": [
+      "Sonoma County Event Center at the Fairgrounds"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/sonoma-county-event-center",
+    "words": 335,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [
+      "$1,000",
+      "$5,000"
+    ],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 50,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/the-midway",
+    "status": 200,
+    "bytes": 36830,
+    "ttfb_ms": 632,
+    "total_ms": 635,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "The Midway · OxDrum",
+    "h1": [
+      "The Midway"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/the-midway",
+    "words": 441,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 53,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/moscone-center",
+    "status": 200,
+    "bytes": 53109,
+    "ttfb_ms": 625,
+    "total_ms": 629,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "The Moscone Center · OxDrum",
+    "h1": [
+      "The Moscone Center"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/moscone-center",
+    "words": 733,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [
+      "$3,000,000"
+    ],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": true,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 63,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/treasure-island-tida-special-events",
+    "status": 200,
+    "bytes": 40119,
+    "ttfb_ms": 211,
+    "total_ms": 211,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "Treasure Island special event venues (Treasure Island Development Authority) · OxDrum",
+    "h1": [
+      "Treasure Island special event venues (Treasure Island Development Authority)"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/treasure-island-tida-special-events",
+    "words": 495,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [
+      "$1",
+      "$2"
+    ],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 54,
+    "js_only_suspect": false
+  },
+  {
+    "url": "https://oxdrum.com/venues/de-young-museum",
+    "status": 200,
+    "bytes": 39381,
+    "ttfb_ms": 204,
+    "total_ms": 205,
+    "content_encoding": "gzip",
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "title": "de Young Museum (Fine Arts Museums of San Francisco) · OxDrum",
+    "h1": [
+      "de Young Museum (Fine Arts Museums of San Francisco)"
+    ],
+    "h2": [
+      "Per the venue's published guidelines"
+    ],
+    "meta_description": "OxDrum plans events and delivers their sound, lighting and stage, from the Bay Area to Los Angeles.",
+    "canonical": "https://oxdrum.com/venues/de-young-museum",
+    "words": 425,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "LocationFeatureSpecification"
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_unparsable": 0,
+    "prices": [],
+    "has_phone": false,
+    "has_faq_schema": false,
+    "mentions_reviews": false,
+    "mentions_warranty": false,
+    "mentions_lead_time": true,
+    "internal_links": 56,
+    "js_only_suspect": false
+  }
+]

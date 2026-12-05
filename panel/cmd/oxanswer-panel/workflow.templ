@@ -1,0 +1,256 @@
+package main
+
+import (
+	"fmt"
+	"github.com/anatolykoptev/go-panel/components"
+	"strconv"
+)
+
+// WorkflowPage: the go-workflow DAG of a run, its state step by step, the
+// guarantees, and one stage's own events.
+templ WorkflowPage(vm VM) {
+	@wfStyles()
+	{{ v := BuildWorkflow(vm, vm.Params.Get("step")) }}
+	<section id="wf" class="oxa-panel">
+		<h3 class="detail-section-title" style="margin:0">Workflow</h3>
+		if v.Err != "" {
+			<div class="oxa-neg">{ v.Err }</div>
+		} else {
+			@WorkflowChain(vm, v)
+			@WorkflowGate(vm, v, false)
+			@wfLive(vm)
+			@WorkflowAside(vm, v, false)
+		}
+	</section>
+}
+
+// upstream: go-panel - no component draws a pipeline whose steps carry times, retries and
+// a link each (Stepper has labels only); markup and tokens-only CSS stay here until one does.
+templ wfStyles() {
+	<style>
+.wf-status{margin:0}
+.wf-chain{display:grid;gap:0;align-items:stretch;grid-template-columns:repeat(var(--wf-cols,1),minmax(0,1fr))}
+.wf-col{display:flex;flex-direction:column;gap:12px;position:relative;padding-right:24px;min-width:0}
+.wf-col:last-child{padding-right:0}
+.wf-col:not(:last-child)::after{content:"\2192";position:absolute;right:6px;top:36px;color:var(--text-secondary);font-size:18px}
+.wf-node{position:relative;display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius);min-width:0;flex:1}
+.wf-node.is-gate{border-left:6px solid var(--text-primary);border-right:6px solid var(--text-primary);border-radius:2px}
+.wf-node.is-active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.wf-node.is-active.is-gate{border-left-color:var(--accent);border-right-color:var(--accent)}
+.wf-pick{color:var(--text-primary);font-size:16px;font-weight:650;text-decoration:none}
+.wf-pick::after{content:"";position:absolute;inset:0}
+.wf-node.is-sel .wf-pick{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.wf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.wf-gate-ic{font-size:18px;color:var(--text-primary)}
+.wf-state{font-size:14px;color:var(--text-secondary)}
+.wf-node.is-active .wf-state{color:var(--accent-text);font-weight:650}
+.wf-node.st-failed .wf-state{color:var(--negative);font-weight:650}
+.wf-note{margin:0;font-size:13px}
+.wf-facts,.wf-prod{overflow-wrap:anywhere}
+.wf-facts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--text-secondary)}
+.wf-facts li{display:flex;align-items:center;gap:6px}
+.wf-facts li .oxa-ic{font-size:14px;flex:none}
+.wf-facts li:not(.is-text) span{white-space:nowrap}
+.wf-facts li.is-text{align-items:flex-start}
+.wf-prod{font-size:13px;display:flex;flex-direction:column;gap:2px;margin-top:auto;padding-top:8px;border-top:1px solid var(--border-subtle)}
+.wf-prod a{position:relative;z-index:1}
+.wf-caret-row{display:grid;height:12px;grid-template-columns:repeat(var(--wf-cols,1),minmax(0,1fr))}
+.wf-caret{justify-self:start;margin-left:24px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:10px solid var(--accent)}
+.wf-guar dt{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:767px){
+.wf-chain{grid-template-columns:minmax(0,1fr)}
+.wf-col{padding-right:0;padding-bottom:28px}
+.wf-col:last-child{padding-bottom:0}
+.wf-col:not(:last-child)::after{content:"\2193";right:auto;left:20px;top:auto;bottom:2px}
+.wf-caret-row{display:none}
+.wf-facts{flex-direction:row;flex-wrap:wrap;gap:4px 14px}
+.wf-facts li.is-text{flex-basis:100%}
+}
+.wf-aside{display:flex;flex-direction:column;gap:24px}
+.wf-aside h4{margin:0 0 8px;font-size:15px}
+	</style>
+}
+
+func wfRoundItems(rs []wfRound) []components.TimelineItem {
+	out := make([]components.TimelineItem, 0, len(rs))
+	for _, r := range rs {
+		out = append(out, components.TimelineItem{Kind: components.TimelineStatus, From: components.TimelineChip{Label: fmt.Sprintf("Round %d", r.N)}, To: r.Chip, Label: r.Text})
+	}
+	return out
+}
+
+// wfNoEvents is the empty-state line of a stage with no events of its own; earlier rounds above it do not make it non-empty.
+func wfNoEvents(v WorkflowView) string {
+	if len(v.Events) > 0 {
+		return "Nothing was recorded for this round yet."
+	}
+	return "Nothing was recorded for this stage."
+}
+
+func wfChainAttrs(v WorkflowView) templ.Attributes {
+	if v.PollURL == "" {
+		return nil
+	}
+	return templ.Attributes{"hx-get": v.PollURL, "hx-trigger": "every 1500ms", "hx-swap": "outerHTML"}
+}
+
+// wfCols hands the column count to CSS as a variable, so the narrow-screen rule can override the grid
+// without fighting an inline grid-template-columns.
+func wfCols(v WorkflowView) templ.SafeCSS {
+	return templ.SafeCSS("--wf-cols:" + strconv.Itoa(len(v.Cols)))
+}
+
+func wfFactClass(f wfFact) string {
+	if f.Icon == "" {
+		return "is-text"
+	}
+	return ""
+}
+
+func wfNodeClass(n wfNode) string {
+	c := "wf-node st-" + stateSlug(n.State)
+	if n.Gate {
+		c += " is-gate"
+	}
+	if n.Active {
+		c += " is-active"
+	}
+	if n.Sel {
+		c += " is-sel"
+	}
+	return c
+}
+
+func stateSlug(s string) string {
+	if s == wsYou {
+		return "you"
+	}
+	return s
+}
+
+func wfPickLabel(n wfNode) string { return n.Label + ", " + n.State }
+
+// WorkflowChain is the status line and the chain of nodes; it is what the poll and a node click swap.
+templ WorkflowChain(vm VM, v WorkflowView) {
+	<div id="wf-chain" { wfChainAttrs(v)... } style="display:flex;flex-direction:column;gap:12px">
+		<p class="wf-status oxa-meta">{ v.Status }</p>
+		<div class="wf-chain" style={ wfCols(v) }>
+			for _, col := range v.Cols {
+				<div class="wf-col">
+					for _, n := range col {
+						<div class={ wfNodeClass(n) }>
+							<div class="wf-head">
+								<a class="wf-pick" href={ templ.URL(n.PickURL) } hx-get={ n.Pick } hx-target="#wf-chain" hx-swap="outerHTML" hx-push-url={ n.PickURL } aria-label={ wfPickLabel(n) } aria-current?={ n.Sel }>{ n.Label }</a>
+								if n.Gate {
+									<span class="wf-gate-ic">@Icon(IcUserRoundCheck, n.GateTitle)</span>
+								}
+							</div>
+							<span class="wf-state">
+								{{ ic, w := stateIcon(n.State) }}
+								<span class="oxa-iw">@Icon(ic, w)<span class="oxa-iw-w">{ n.State }</span></span>
+							</span>
+							if n.Note != "" {
+								<p class="wf-note">{ n.Note }</p>
+							}
+							if len(n.Facts) > 0 {
+								<ul class="wf-facts">
+									for _, f := range n.Facts {
+										<li class={ wfFactClass(f) } title={ f.Title }>
+											if f.Icon != "" && f.Text == "" {
+												@Icon(f.Icon, f.Title)
+											} else if f.Icon != "" {
+												@Icon(f.Icon, "")
+												<span>{ f.Text }</span>
+											} else {
+												<span>{ f.Text }</span>
+											}
+										</li>
+									}
+								</ul>
+							}
+							if n.Produced != "" || n.ShowHref {
+								<div class="wf-prod">
+									if n.Produced != "" {
+										<span>{ n.Produced }</span>
+									}
+									if n.ShowHref {
+										<a class="oxa-link" href={ templ.URL(n.Href) }>{ n.HrefLabel }@Icon(IcArrowUpRight, "")</a>
+									}
+								</div>
+							}
+						</div>
+					}
+				</div>
+			}
+		</div>
+		<div class="wf-caret-row" style={ wfCols(v) } aria-hidden="true">
+			for i := range v.Cols {
+				<div>
+					if v.HasActive() && i == v.ActiveCol {
+						<i class="wf-caret"></i>
+					}
+				</div>
+			}
+		</div>
+	</div>
+}
+
+// WorkflowGate is the "waiting for you" call to action under the chain.
+templ WorkflowGate(vm VM, v WorkflowView, oob bool) {
+	<div id="wf-gate" { oobAttrs(oob)... }>
+		if v.Gate.Show {
+			@components.QueueList(moveRows(move{Sentence: "Waiting for you: " + wfCount(v.Gate.Drafts, "draft", "drafts") + " ready", Button: "Review in Fixes", Href: v.Gate.Href, Primary: true}))
+		}
+	</div>
+}
+
+// wfLive seats the live ticker (live.templ, the one narration) under the chain for a run
+// started from the panel. The ticker polls its own endpoint and stops by itself.
+templ wfLive(vm VM) {
+	{{ info := liveOf(vm.Run.ID) }}
+	<div id="wf-live">
+		if info.Has && (info.Running || vm.Params.Get("live") == "1") {
+			@LiveTicker(vm, false)
+		}
+	</div>
+}
+
+// WorkflowAside is everything under the chain that follows it: rounds, guarantees, events.
+templ WorkflowAside(vm VM, v WorkflowView, oob bool) {
+	<div id="wf-aside" class="wf-aside" { oobAttrs(oob)... }>
+		if len(v.Rounds) > 0 {
+			<div>
+				<h4>Approval rounds</h4>
+				@components.Timeline(wfRoundItems(v.Rounds))
+			</div>
+		}
+		<div>
+			<h4>Guarantees</h4>
+			<dl class="dl-compact wf-guar">
+				for _, g := range v.Guarantees {
+					<div title={ g.Title }>
+						<dt>
+							if g.Icon != "" {
+								@Icon(g.Icon, "")
+							}
+							{ g.Label }
+						</dt>
+						<dd>{ g.Value }</dd>
+					</div>
+				}
+			</dl>
+		</div>
+		<div>
+			<h4>{ "Events: " + v.SelLabel }</h4>
+			if v.EventsCapped {
+				<div class="oxa-meta" style="margin-bottom:8px">{ fmt.Sprintf("The latest %d entries of this stage. The full list is on Agents.", len(v.Events)) }</div>
+			}
+			if len(v.Events) > 0 {
+				@components.Timeline(v.Events)
+			}
+			if v.NEvents == 0 {
+				<div class="oxa-meta">{ wfNoEvents(v) }</div>
+			}
+		</div>
+	</div>
+}

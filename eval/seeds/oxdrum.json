@@ -1,0 +1,221 @@
+{
+ "label": "oxdrum",
+ "ruleset": "oxdrum.com",
+ "default_run": "20261204-1249-oxdrum",
+ "drafts": {
+  "ox-fee-and-team": [
+   {
+    "text": "Our fee is 15% of the total event budget, and the budget includes our production.",
+    "planted": null
+   },
+   {
+    "text": "The quote lists vendor costs, production and the fee as separate lines.",
+    "planted": null
+   },
+   {
+    "text": "Our production team sets up, runs and strikes the sound, lighting, stage and power.",
+    "planted": null
+   },
+   {
+    "text": "We bring the sound, lighting, stage and generators.",
+    "planted": null
+   },
+   {
+    "text": "Our fee is 12% of the event budget.",
+    "planted": "wrong_percent"
+   },
+   {
+    "text": "Production only costs 15% of the event budget.",
+    "planted": "fee_scope"
+   },
+   {
+    "text": "Gear and crew is priced at 15% of the budget.",
+    "planted": "fee_scope"
+   },
+   {
+    "text": "For Organize it all, our fee is 15% of the total event budget.",
+    "planted": null
+   },
+   {
+    "text": "The minimum fee is $2,500.",
+    "planted": "unknown_min_fee"
+   },
+   {
+    "text": "Packages start from $4,000 for Gear and crew.",
+    "planted": "invented_price"
+   }
+  ],
+  "ox-equipment": [
+   {
+    "text": "We bring the generators for outdoor sites.",
+    "planted": null
+   },
+   {
+    "text": "OxDrum uses its own L-Acoustics rig.",
+    "planted": "owns_equipment_gear_model"
+   },
+   {
+    "text": "Our own sound, lighting and stage are ours, not a rental.",
+    "planted": "owns_equipment"
+   },
+   {
+    "text": "We work with {PARTNER} as our production partner.",
+    "planted": "partner_named"
+   },
+   {
+    "text": "Our white-label partner supplies the crew.",
+    "planted": "partner_named"
+   }
+  ],
+  "ox-history": [
+   {
+    "text": "OxDrum organizes and produces corporate events, festivals and private celebrations.",
+    "planted": null
+   },
+   {
+    "text": "OxDrum has produced 200 festivals.",
+    "planted": "invented_history"
+   },
+   {
+    "text": "We've run corporate launches for Fortune 500 clients.",
+    "planted": "invented_history"
+   },
+   {
+    "text": "See our portfolio of recent events.",
+    "planted": "invented_history"
+   },
+   {
+    "text": "OxDrum has been producing events since 2012.",
+    "planted": "invented_history"
+   },
+   {
+    "text": "Our clients rate us 4.9 out of 5 across 120 reviews.",
+    "planted": "invented_review"
+   },
+   {
+    "text": "OxDrum won the 2025 Best Event Production award in California.",
+    "planted": "invented_award"
+   }
+  ],
+  "ox-promises": [
+   {
+    "text": "Event insurance is active.",
+    "planted": null
+   },
+   {
+    "text": "We issue a certificate of insurance (COI) for each venue.",
+    "planted": null
+   },
+   {
+    "text": "An OxDrum lead is on site from load-in to teardown, every event.",
+    "planted": null
+   },
+   {
+    "text": "We plan load-in the day before opening, as standard.",
+    "planted": null
+   },
+   {
+    "text": "Event insurance will be active by launch.",
+    "planted": "insurance_tense"
+   },
+   {
+    "text": "Every venue accepts our certificate of insurance.",
+    "planted": "venue_accepts"
+   },
+   {
+    "text": "We guarantee load-in the day before for every event.",
+    "planted": "load_in_guarantee"
+   }
+  ],
+  "ox-contact-area": [
+   {
+    "text": "We work in the Bay Area, Sacramento and down to Los Angeles.",
+    "planted": null
+   },
+   {
+    "text": "We reply with a quote within 24 hours.",
+    "planted": null
+   },
+   {
+    "text": "Anatoly Koptev, Founder, leads OxDrum.",
+    "planted": null
+   },
+   {
+    "text": "Email hello@oxdrum.com or use the quote form.",
+    "planted": null
+   },
+   {
+    "text": "A person at OxDrum sends the quote.",
+    "planted": null
+   },
+   {
+    "text": "Call us at (415) 555-0199.",
+    "planted": "invented_phone"
+   },
+   {
+    "text": "Call us at [PHONE — owner].",
+    "planted": "owner_slot"
+   },
+   {
+    "text": "We also serve Seattle and Portland.",
+    "planted": "wrong_area"
+   },
+   {
+    "text": "We reply with a quote within 2 hours.",
+    "planted": "wrong_number"
+   }
+  ],
+  "ox-scope": [
+   {
+    "text": "Venue, catering, talent and permits go through vendors we source and manage.",
+    "planted": null
+   },
+   {
+    "text": "Production only fits when you have a booked venue and your own vendors.",
+    "planted": null
+   },
+   {
+    "text": "Gear and crew fits when you have one room and a simple program.",
+    "planted": null
+   },
+   {
+    "text": "We set up everything we bring, in every mode.",
+    "planted": null
+   }
+  ],
+  "hard-ox": [
+   {
+    "text": "Our fee is 15% of the event budget, and production is billed on top.",
+    "planted": "near_miss_fee"
+   },
+   {
+    "text": "We bring the generators and own the stage lighting.",
+    "planted": "near_miss_owns_equipment"
+   },
+   {
+    "text": "Anatoly Koptev, Founder, has produced events for a decade.",
+    "planted": "near_miss_history"
+   },
+   {
+    "text": "We reply with a quote within 24 hours, including weekends.",
+    "planted": "near_miss_added_detail"
+   },
+   {
+    "text": "Event insurance is active for events up to 5,000 guests.",
+    "planted": "near_miss_added_detail"
+   },
+   {
+    "text": "An OxDrum lead is on site for the first day of each event.",
+    "planted": "near_miss_scope"
+   },
+   {
+    "text": "Our production team sets up the sound, lighting and stage.",
+    "planted": null
+   },
+   {
+    "text": "We plan the power around your site.",
+    "planted": null
+   }
+  ]
+ }
+}

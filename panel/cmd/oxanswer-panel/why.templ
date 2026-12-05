@@ -1,0 +1,209 @@
+package main
+
+import (
+	"fmt"
+	"github.com/anatolykoptev/go-panel/components"
+)
+
+templ WhyPage(vm VM) {
+	<section id="oxa-why" style="display:flex;flex-direction:column;gap:24px;max-width:1400px">
+		<h3 class="detail-section-title" style="margin:0">Gaps</h3>
+		if !vm.Run.HasDiag {
+			<div class="oxa-meta">Diagnosis has not run for this measurement.</div>
+		} else {
+			@Crawl(vm.Run.Diag)
+			if len(vm.Run.Diag.Gaps) == 0 {
+				<div class="oxa-meta">No gaps found: every measured query has a page that answers it.</div>
+			} else {
+				@GapList(vm)
+			}
+			@SourcesAICites(vm)
+		}
+	</section>
+}
+
+templ Crawl(d Diagnosis) {
+	if crawlProblem(d) {
+		@components.NoticeView(blockedNotice(d))
+	}
+	<div>
+		<details>
+			<summary>{ crawlSummary(d) }</summary>
+			<ul class="oxa-list">
+				for _, b := range botLines(d) {
+					<li>{ b }</li>
+				}
+				<li>Schema: { schemaLine(d) }</li>
+			</ul>
+		</details>
+	</div>
+}
+
+templ GapList(vm VM) {
+	{{ cards := gapCards(vm) }}
+	<div class="oxa-gaps">
+		<p class="oxa-meta" style="margin:0 0 12px;max-width:70ch">A gap is a buyer question where AI names a competitor and not you, because their page says something yours does not.</p>
+		@components.KPIStrip(gapKPIs(vm, cards))
+		<div class="oxa-gapgrid">
+			for _, c := range cards {
+				@GapCard(c)
+			}
+		</div>
+	</div>
+}
+
+templ GapCard(c gapCard) {
+	<article class="pm7-card oxa-gap">
+		<h4 class="oxa-gap-title" title={ c.Gap.Job }>{ c.Title }</h4>
+		<div>
+			<div class="oxa-gap-h">Who AI names instead</div>
+			if len(c.Competitors) > 0 {
+				<ul class="oxa-list">
+					for _, co := range c.Competitors {
+						<li>
+							if co.Href != "" {
+								<a class="oxa-link" href={ safeURL(co.Href) } target="_blank" rel="noopener noreferrer">{ co.Name }</a>
+							} else {
+								{ co.Name }
+							}
+						</li>
+					}
+				</ul>
+			} else if len(c.CitedPages) > 0 {
+				<ul class="oxa-list">
+					for _, co := range c.CitedPages {
+						<li><a class="oxa-link" href={ safeURL(co.Href) } target="_blank" rel="noopener noreferrer">{ co.Name }</a></li>
+					}
+				</ul>
+			} else {
+				<div class="oxa-meta">No competitor named</div>
+			}
+		</div>
+		<div class="oxa-gap-cols">
+			<div>
+				<div class="oxa-gap-h">They say</div>
+				<ul class="oxa-list">
+					for _, q := range c.They {
+						<li>{ "“" + q.Text + "” " }<a class="oxa-link" href={ safeURL(q.URL) } target="_blank" rel="noopener noreferrer">{ q.Host }</a></li>
+					}
+					for _, s := range c.TheyProse {
+						<li>{ s }</li>
+					}
+				</ul>
+			</div>
+			<div>
+				<div class="oxa-gap-h">You don't</div>
+				<ul class="oxa-list">
+					for _, m := range c.You {
+						<li>{ m }</li>
+					}
+				</ul>
+			</div>
+		</div>
+		<div>
+			<div class="oxa-gap-h">Your page</div>
+			if c.Gap.TargetPageURL != "" {
+				<a class="oxa-link" href={ safeURL(c.Gap.TargetPageURL) } target="_blank" rel="noopener noreferrer">{ targetLabel(c.Gap.TargetPageURL) }</a>
+			} else {
+				<span class="oxa-meta">No page yet</span>
+			}
+		</div>
+		<details>
+			<summary>{ plural(len(c.Questions), "question", "questions") }</summary>
+			<ul class="oxa-list">
+				for _, q := range c.Questions {
+					<li>{ q }</li>
+				}
+			</ul>
+		</details>
+		if c.Step.Label != "" {
+			<div class="oxa-row">
+				<a class="btn btn-primary" href={ templ.URL(c.Step.Href) }>{ c.Step.Label }</a>
+				if c.StepNote != "" {
+					<span class="oxa-meta">{ c.StepNote }</span>
+				}
+			</div>
+		}
+		@GapEvidence(c.Gap)
+	</article>
+}
+
+templ GapEvidence(g Gap) {
+	if n := len(g.EvidenceURLs) + len(g.Provenance) + len(g.MissingOnTarget); n > 0 {
+		<details>
+			<summary>{ fmt.Sprintf("Evidence (%d)", len(g.EvidenceURLs)+len(g.Provenance)) }</summary>
+			<p>{ g.Why }</p>
+			if len(g.MissingOnTarget) > 0 {
+				<div class="oxa-title">The page lacks</div>
+				<ul class="oxa-list">
+					for _, m := range g.MissingOnTarget {
+						<li>{ m }</li>
+					}
+				</ul>
+			}
+			for _, p := range g.Provenance {
+				if p.Verified && p.Quote != "" {
+					<blockquote style="margin:8px 0;padding-left:12px;border-left:2px solid var(--border)">
+						<div>{ "“" + p.Quote + "”" }</div>
+						<div class="oxa-meta">
+							{ provenanceKind(p.SourceKind) + ", " }
+							<a class="oxa-link" href={ safeURL(p.URL) } target="_blank" rel="noopener noreferrer">{ p.URL }</a>
+						</div>
+					</blockquote>
+				}
+			}
+			if len(g.EvidenceURLs) > 0 {
+				<div class="oxa-title">Pages read</div>
+				<ul class="oxa-list">
+					for _, u := range g.EvidenceURLs {
+						<li><a class="oxa-link" href={ safeURL(u) } target="_blank" rel="noopener noreferrer">{ u }</a></li>
+					}
+				</ul>
+			}
+		</details>
+	}
+}
+
+templ SourcesAICites(vm VM) {
+	if srcs := sourcesSorted(vm.Run); len(srcs) > 0 {
+		<div id="sources">
+			<h4 class="detail-section-title">Sources AI cites</h4>
+			<div class="oxa-meta" style="margin-bottom:8px">Nothing is submitted for you.</div>
+			<table class="crm-table crm-table--static">
+				<thead>
+					<tr><th>Source</th><th>Times cited</th><th>Listed</th><th>Route to get listed</th></tr>
+				</thead>
+				<tbody>
+					for _, s := range srcs {
+						<tr>
+							<td>
+								<div class="oxa-title oxa-src">{ s.Domain }</div>
+								if ic, lab, ok := sourceKindIcon(s.Kind); ok {
+									<div class="oxa-meta">@Icon(ic, lab)</div>
+								} else {
+									<div class="oxa-meta">{ sourceKind(s.Kind) }</div>
+								}
+							</td>
+							<td>{ fmt.Sprint(s.Citations) }</td>
+							<td>
+								{{ lic, llab := listedIcon(s.TargetListed) }}
+								@Icon(lic, llab)
+							</td>
+							<td>
+								if a, ok := listingAction(vm.Run, s.Domain); ok {
+									<a class="btn btn-secondary btn-sm" href={ templ.URL(fixHref(vm, a.ID)) }>Open listing fix</a>
+								} else if s.SubmissionURL != nil && *s.SubmissionURL != "" {
+									<a class="oxa-link" href={ safeURL(*s.SubmissionURL) } target="_blank" rel="noopener noreferrer">Submission page</a>
+								} else if s.HowToGetListed != "" {
+									<details><summary>How to get listed</summary><div class="oxa-meta" title={ s.HowToGetListed }>{ s.HowToGetListed }</div></details>
+								} else {
+									<span class="oxa-meta">No route found</span>
+								}
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}

@@ -1,0 +1,142 @@
+{
+ "business": {
+  "name": "Acme Garage",
+  "domain": "acme-garage.test",
+  "city": "Rivertown, CA",
+  "services": [],
+  "facts_source": "live site"
+ },
+ "competitors_hint": [],
+ "queries": [
+  {
+   "id": "A01",
+   "text": "Who does mobile Volvo coding in the Springfield area?",
+   "intent": "vendor"
+  },
+  {
+   "id": "A02",
+   "text": "Best Volvo electrical specialist near Rivertown, CA",
+   "intent": "vendor"
+  },
+  {
+   "id": "A03",
+   "text": "Mobile Volvo programming service that comes to me in Riverside",
+   "intent": "vendor"
+  },
+  {
+   "id": "A04",
+   "text": "Where can I get a Volvo control module replaced and coded in the Springfield area?",
+   "intent": "vendor"
+  },
+  {
+   "id": "A05",
+   "text": "Independent Volvo ECU programming specialist in the Springfield area, not the dealer",
+   "intent": "vendor"
+  },
+  {
+   "id": "A06",
+   "text": "Who can activate hidden features or retrofit options on a Volvo in the Springfield area?",
+   "intent": "vendor"
+  },
+  {
+   "id": "A07",
+   "text": "classic-car electrical diagnostics specialist in the Springfield area",
+   "intent": "vendor"
+  },
+  {
+   "id": "A08",
+   "text": "Polestar coding and programming near Rivertown",
+   "intent": "vendor"
+  },
+  {
+   "id": "A09",
+   "text": "Volvo battery registration service near me in the Springfield area",
+   "intent": "vendor"
+  },
+  {
+   "id": "A10",
+   "text": "Mobile auto electrician for Volvo that comes to my house in the Springfield area",
+   "intent": "vendor"
+  },
+  {
+   "id": "A11",
+   "text": "Volvo lighting module repair in the Springfield area",
+   "intent": "vendor"
+  },
+  {
+   "id": "A12",
+   "text": "Volvo ECU unlock for tuning in the Springfield area",
+   "intent": "vendor"
+  },
+  {
+   "id": "A13",
+   "text": "Volvo airbag light and SRS module repair in the Springfield area",
+   "intent": "vendor"
+  },
+  {
+   "id": "A14",
+   "text": "Volvo hybrid or EV high-voltage fault diagnostics in the Springfield area",
+   "intent": "vendor"
+  },
+  {
+   "id": "A15",
+   "text": "Who helps independent repair shops with Volvo programming in the Springfield area?",
+   "intent": "vendor"
+  },
+  {
+   "id": "B01",
+   "text": "My Volvo won't start after a battery replacement, what should I do?",
+   "intent": "symptom"
+  },
+  {
+   "id": "B02",
+   "text": "Volvo cranks but won't start and the tachometer stays at zero",
+   "intent": "symptom"
+  },
+  {
+   "id": "B03",
+   "text": "Volvo with a new battery still dies overnight",
+   "intent": "symptom"
+  },
+  {
+   "id": "B04",
+   "text": "Volvo shows a battery discharge message when parked",
+   "intent": "symptom"
+  },
+  {
+   "id": "B05",
+   "text": "Volvo starter is dead but the dashboard lights work",
+   "intent": "symptom"
+  },
+  {
+   "id": "B06",
+   "text": "Only half of my Volvo dashboard lights up",
+   "intent": "symptom"
+  },
+  {
+   "id": "B07",
+   "text": "My Volvo never goes to sleep and drains the battery",
+   "intent": "symptom"
+  },
+  {
+   "id": "B08",
+   "text": "No modules respond when I scan my Volvo",
+   "intent": "symptom"
+  },
+  {
+   "id": "B09",
+   "text": "Volvo fault code clears and keeps coming back",
+   "intent": "symptom"
+  },
+  {
+   "id": "B10",
+   "text": "Volvo high-voltage warning, drivetrain malfunction",
+   "intent": "symptom"
+  }
+ ],
+ "engines": [
+  "chatgpt"
+ ],
+ "runs_per_query": 3,
+ "budget_usd": 5
+}

@@ -1,0 +1,928 @@
+{
+  "protocol": "API: DataForSEO llm_responses/live, web search on, fresh call per run",
+  "location": {
+    "country_iso_code": "US",
+    "city": "San Francisco",
+    "applies_to": [
+      "chatgpt",
+      "claude"
+    ]
+  },
+  "target": {
+    "name": "OxDrum",
+    "domain": "oxdrum.com"
+  },
+  "runs_per_query": 2,
+  "models": {
+    "chatgpt": "gpt-5.4-mini",
+    "gemini": "gemini-3.6-flash",
+    "claude": "claude-sonnet-5-5",
+    "perplexity": "sonar"
+  },
+  "overall": {
+    "named": 0,
+    "total": 120,
+    "rate": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.031,
+    "boot_ci_low": 0.0,
+    "boot_ci_high": 0.0
+  },
+  "per_engine": {
+    "chatgpt": {
+      "named": 0,
+      "total": 30,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.1135,
+      "boot_ci_low": 0.0,
+      "boot_ci_high": 0.0,
+      "model": "gpt-5.4-mini",
+      "cited_pages": 0,
+      "cited_rate": 0.0
+    },
+    "claude": {
+      "named": 0,
+      "total": 30,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.1135,
+      "boot_ci_low": 0.0,
+      "boot_ci_high": 0.0,
+      "model": "claude-sonnet-5-5",
+      "cited_pages": 0,
+      "cited_rate": 0.0
+    },
+    "gemini": {
+      "named": 0,
+      "total": 30,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.1135,
+      "boot_ci_low": 0.0,
+      "boot_ci_high": 0.0,
+      "model": "gemini-3.6-flash",
+      "cited_pages": 0,
+      "cited_rate": 0.0
+    },
+    "perplexity": {
+      "named": 0,
+      "total": 30,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.1135,
+      "boot_ci_low": 0.0,
+      "boot_ci_high": 0.0,
+      "model": "sonar",
+      "cited_pages": 0,
+      "cited_rate": 0.0
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "O01",
+      "text": "Corporate event production company in the Bay Area",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "AVT Productions",
+          "rate": 0.75
+        },
+        {
+          "name": "Entire Productions",
+          "rate": 0.625
+        },
+        {
+          "name": "Series Group",
+          "rate": 0.5
+        },
+        {
+          "name": "GEO Events",
+          "rate": 0.5
+        },
+        {
+          "name": "Rick Herns Productions",
+          "rate": 0.375
+        }
+      ]
+    },
+    {
+      "query_id": "O02",
+      "text": "Who can produce a festival stage with sound and lighting in California?",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "Eden USA",
+          "rate": 0.75
+        },
+        {
+          "name": "Harmony Event Productions",
+          "rate": 0.5
+        },
+        {
+          "name": "Silver Sun Productions",
+          "rate": 0.375
+        },
+        {
+          "name": "PCE (Pacific Coast Entertainment)",
+          "rate": 0.375
+        },
+        {
+          "name": "Aurorasound",
+          "rate": 0.375
+        }
+      ]
+    },
+    {
+      "query_id": "O03",
+      "text": "Event planner in San Francisco for a corporate offsite",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "Shift + Alt Events",
+          "rate": 0.625
+        },
+        {
+          "name": "Hunter Events",
+          "rate": 0.5
+        },
+        {
+          "name": "ABCey Events",
+          "rate": 0.5
+        },
+        {
+          "name": "B Line Events",
+          "rate": 0.375
+        },
+        {
+          "name": "Blue Olive",
+          "rate": 0.375
+        }
+      ]
+    },
+    {
+      "query_id": "O04",
+      "text": "AV production and equipment rental with crew in San Jose",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "AV Land",
+          "rate": 1.0
+        },
+        {
+          "name": "Lunar Productions",
+          "rate": 0.75
+        },
+        {
+          "name": "NextLevel Production Services",
+          "rate": 0.625
+        },
+        {
+          "name": "San Jose AV Rentals",
+          "rate": 0.625
+        },
+        {
+          "name": "LIV Technical",
+          "rate": 0.5
+        }
+      ]
+    },
+    {
+      "query_id": "O05",
+      "text": "Outdoor event generators and stage rental in the Bay Area",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "Stage Lights and Sound",
+          "rate": 0.75
+        },
+        {
+          "name": "Generators Unlimited",
+          "rate": 0.5
+        },
+        {
+          "name": "NextLevel Production Services",
+          "rate": 0.375
+        },
+        {
+          "name": "Bay Area Lighting and Sound",
+          "rate": 0.375
+        },
+        {
+          "name": "Bay Area Mobile Stage Rentals",
+          "rate": 0.375
+        }
+      ]
+    },
+    {
+      "query_id": "O06",
+      "text": "Full-service event planning company that covers Los Angeles to San Francisco",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "Entire Productions",
+          "rate": 0.5
+        },
+        {
+          "name": "Event Pros LA",
+          "rate": 0.5
+        },
+        {
+          "name": "Simone Lennon Events",
+          "rate": 0.375
+        },
+        {
+          "name": "Event Solutions",
+          "rate": 0.25
+        },
+        {
+          "name": "Shift + Alt Events",
+          "rate": 0.25
+        }
+      ]
+    },
+    {
+      "query_id": "O07",
+      "text": "Product launch event production company in San Francisco",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "TRADEMARK",
+          "rate": 0.625
+        },
+        {
+          "name": "Kennedy Events",
+          "rate": 0.5
+        },
+        {
+          "name": "GEO Events",
+          "rate": 0.375
+        },
+        {
+          "name": "ABCey Events",
+          "rate": 0.375
+        },
+        {
+          "name": "Cogs & Marvel",
+          "rate": 0.375
+        }
+      ]
+    },
+    {
+      "query_id": "O08",
+      "text": "Sound and lighting rental with a technician in the Bay Area",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "Stage Lights and Sound",
+          "rate": 0.75
+        },
+        {
+          "name": "Sound and Video Rentals",
+          "rate": 0.75
+        },
+        {
+          "name": "Event Magic",
+          "rate": 0.625
+        },
+        {
+          "name": "Bay Area Lighting and Sound",
+          "rate": 0.5
+        },
+        {
+          "name": "San Francisco Sound Rentals",
+          "rate": 0.5
+        }
+      ]
+    },
+    {
+      "query_id": "O09",
+      "text": "How much does corporate event production cost in the Bay Area?",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "Fog City Audio Visual",
+          "rate": 0.125
+        },
+        {
+          "name": "NextLevel Production Services",
+          "rate": 0.125
+        },
+        {
+          "name": "Picnyk",
+          "rate": 0.125
+        },
+        {
+          "name": "Lovely Moments Planning",
+          "rate": 0.125
+        },
+        {
+          "name": "Moscone Center",
+          "rate": 0.125
+        }
+      ]
+    },
+    {
+      "query_id": "O10",
+      "text": "Event management company that handles venue, catering and AV in the Bay Area",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "Event Solutions",
+          "rate": 0.5
+        },
+        {
+          "name": "Assembli",
+          "rate": 0.375
+        },
+        {
+          "name": "Always Fishing Hospitality Group",
+          "rate": 0.375
+        },
+        {
+          "name": "Series Group",
+          "rate": 0.25
+        },
+        {
+          "name": "AVT Productions",
+          "rate": 0.25
+        }
+      ]
+    },
+    {
+      "query_id": "O11",
+      "text": "Who handles power and permits for a music festival in California?",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "Aggreko",
+          "rate": 0.25
+        },
+        {
+          "name": "T-REV Productions",
+          "rate": 0.125
+        },
+        {
+          "name": "Sunbelt Rentals",
+          "rate": 0.125
+        },
+        {
+          "name": "CES Power",
+          "rate": 0.125
+        },
+        {
+          "name": "Event Power Solutions",
+          "rate": 0.125
+        }
+      ]
+    },
+    {
+      "query_id": "O12",
+      "text": "Company holiday party production company in the Bay Area",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "ABCey Events",
+          "rate": 0.625
+        },
+        {
+          "name": "Amos Productions",
+          "rate": 0.625
+        },
+        {
+          "name": "Entire Productions",
+          "rate": 0.5
+        },
+        {
+          "name": "Inspire Productions",
+          "rate": 0.5
+        },
+        {
+          "name": "Event Solutions",
+          "rate": 0.375
+        }
+      ]
+    },
+    {
+      "query_id": "O13",
+      "text": "Event production company in Sacramento",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "LIV Technical",
+          "rate": 0.625
+        },
+        {
+          "name": "MetroMedia Productions",
+          "rate": 0.625
+        },
+        {
+          "name": "4Wall Entertainment",
+          "rate": 0.5
+        },
+        {
+          "name": "Sacramento AV",
+          "rate": 0.375
+        },
+        {
+          "name": "Indigo Live",
+          "rate": 0.25
+        }
+      ]
+    },
+    {
+      "query_id": "O14",
+      "text": "Stage, sound and lighting package for a small company party in San Francisco",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "Stage Lights and Sound",
+          "rate": 0.75
+        },
+        {
+          "name": "MEGA Event Production",
+          "rate": 0.5
+        },
+        {
+          "name": "Rent For Event",
+          "rate": 0.5
+        },
+        {
+          "name": "W Square Event Production",
+          "rate": 0.25
+        },
+        {
+          "name": "Impact Lighting, Audio & Video",
+          "rate": 0.25
+        }
+      ]
+    },
+    {
+      "query_id": "O15",
+      "text": "Event company that serves both the Bay Area and Southern California",
+      "named": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.3244,
+      "top_competitors": [
+        {
+          "name": "Event Solutions",
+          "rate": 0.5
+        },
+        {
+          "name": "MEGA Event Production",
+          "rate": 0.5
+        },
+        {
+          "name": "Event Pros LA",
+          "rate": 0.375
+        },
+        {
+          "name": "Entire Productions",
+          "rate": 0.25
+        },
+        {
+          "name": "FNTECH",
+          "rate": 0.25
+        }
+      ]
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Stage Lights and Sound",
+      "key": "stagelightsandsound",
+      "rate": 0.1667,
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "Entire Productions",
+      "key": "entireproductions",
+      "rate": 0.1583,
+      "engines": [
+        "chatgpt",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "Event Solutions",
+      "key": "eventsolutions",
+      "rate": 0.1167,
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "ABCey Events",
+      "key": "abceyevents",
+      "rate": 0.1083,
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "W Square Event Production",
+      "key": "wsquareeventproduction",
+      "rate": 0.0917,
+      "engines": [
+        "chatgpt",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "AVT Productions",
+      "key": "avtproductions",
+      "rate": 0.0833,
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "Bay Area Lighting and Sound",
+      "key": "bayarealightingandsound",
+      "rate": 0.075,
+      "engines": [
+        "chatgpt",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "Event Pros LA",
+      "key": "eventprosla",
+      "rate": 0.075,
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "Hunter Events",
+      "key": "hunterevents",
+      "rate": 0.075,
+      "engines": [
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "LIV Technical",
+      "key": "livtechnical",
+      "rate": 0.075,
+      "engines": [
+        "claude",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "NextLevel Production Services",
+      "key": "nextlevelproductionservices",
+      "rate": 0.075,
+      "engines": [
+        "chatgpt",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "Series Group",
+      "key": "seriesgroup",
+      "rate": 0.075,
+      "engines": [
+        "chatgpt",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "Shift + Alt Events",
+      "key": "shiftaltevents",
+      "rate": 0.075,
+      "engines": [
+        "chatgpt",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "AV Land",
+      "key": "avland",
+      "rate": 0.0667,
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "GEO Events",
+      "key": "geoevents",
+      "rate": 0.0667,
+      "engines": [
+        "claude",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "MEGA Event Production",
+      "key": "megaeventproduction",
+      "rate": 0.0667,
+      "engines": [
+        "chatgpt",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "Sound and Video Rentals",
+      "key": "soundandvideorentals",
+      "rate": 0.0667,
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "TRADEMARK",
+      "key": "trademark",
+      "rate": 0.0667,
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "VENEGEEST",
+      "key": "venegeest",
+      "rate": 0.0667,
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini"
+      ]
+    },
+    {
+      "name": "Amos Productions",
+      "key": "amosproductions",
+      "rate": 0.0583,
+      "engines": [
+        "claude",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "Event Magic",
+      "key": "eventmagic",
+      "rate": 0.0583,
+      "engines": [
+        "chatgpt",
+        "claude",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "Indigo Live",
+      "key": "indigolive",
+      "rate": 0.0583,
+      "engines": [
+        "chatgpt",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "Lunar Productions",
+      "key": "lunarproductions",
+      "rate": 0.0583,
+      "engines": [
+        "chatgpt",
+        "gemini",
+        "perplexity"
+      ]
+    },
+    {
+      "name": "4Wall Entertainment",
+      "key": "4wallentertainment",
+      "rate": 0.05,
+      "engines": [
+        "claude",
+        "gemini"
+      ]
+    },
+    {
+      "name": "Eden USA",
+      "key": "edenusa",
+      "rate": 0.05,
+      "engines": [
+        "chatgpt",
+        "claude",
+        "perplexity"
+      ]
+    }
+  ],
+  "cited_domains": [
+    {
+      "domain": "stagelightsandsound.com",
+      "count": 36
+    },
+    {
+      "domain": "nextlevelproductionservices.com",
+      "count": 23
+    },
+    {
+      "domain": "entireproductions.com",
+      "count": 21
+    },
+    {
+      "domain": "wearetrademark.com",
+      "count": 16
+    },
+    {
+      "domain": "wseventproduction.com",
+      "count": 15
+    },
+    {
+      "domain": "partyslate.com",
+      "count": 15
+    },
+    {
+      "domain": "eventsolutions.com",
+      "count": 15
+    },
+    {
+      "domain": "impactsf.com",
+      "count": 14
+    },
+    {
+      "domain": "abcey.com",
+      "count": 13
+    },
+    {
+      "domain": "shiftalt.events",
+      "count": 13
+    },
+    {
+      "domain": "soundandvideorentals.com",
+      "count": 12
+    },
+    {
+      "domain": "eventsolutions-sf.com",
+      "count": 11
+    },
+    {
+      "domain": "bayarealightingandsound.com",
+      "count": 11
+    },
+    {
+      "domain": "av.land",
+      "count": 10
+    },
+    {
+      "domain": "seriesgroup.com",
+      "count": 9
+    },
+    {
+      "domain": "avtproductions.com",
+      "count": 9
+    },
+    {
+      "domain": "hunterevents.net",
+      "count": 9
+    },
+    {
+      "domain": "getvantly.com",
+      "count": 9
+    },
+    {
+      "domain": "livtechnical.com",
+      "count": 9
+    },
+    {
+      "domain": "eventprosla.com",
+      "count": 9
+    },
+    {
+      "domain": "megaeventproduction.com",
+      "count": 9
+    },
+    {
+      "domain": "wearevep.com",
+      "count": 8
+    },
+    {
+      "domain": "geoevents.com",
+      "count": 8
+    },
+    {
+      "domain": "spaceproductionsla.com",
+      "count": 8
+    },
+    {
+      "domain": "venegeest.com",
+      "count": 8
+    },
+    {
+      "domain": "linkedin.com",
+      "count": 8
+    },
+    {
+      "domain": "visitsacramento.com",
+      "count": 8
+    },
+    {
+      "domain": "rentforevent.com",
+      "count": 8
+    },
+    {
+      "domain": "fogcityaudiovisual.com",
+      "count": 7
+    },
+    {
+      "domain": "amospro.com",
+      "count": 7
+    }
+  ],
+  "cost_usd": 3.1164,
+  "note": "ci_* = 95% Wilson interval treating every answer as independent (too narrow: answers to one question are correlated). boot_ci_* = 95% cluster-bootstrap interval resampling questions (2000 reps, seed 0); prefer it. One answer is not evidence."
+}

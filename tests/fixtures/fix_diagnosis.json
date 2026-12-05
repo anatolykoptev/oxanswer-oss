@@ -1,0 +1,22 @@
+{
+  "crawlability": {"robots_ai_bots": {"GPTBot": "allowed", "OAI-SearchBot": "allowed", "ChatGPT-User": "allowed"},
+                   "llms_txt": true, "sitemap": true, "bing_indexed": null, "schema_types": ["AutoRepair"]},
+  "gaps": [
+    {"query_ids": ["A09"], "job": "Volvo battery registration", "why_competitor_wins": "competitors name the Springfield area and a price on the page",
+     "evidence_urls": [], "target_page_url": "https://acme-garage.test/services/battery-registration", "coverage": "PARTIAL"},
+    {"query_ids": ["A07"], "job": "classic-car electrical diagnostics", "why_competitor_wins": "a dedicated classic-car page",
+     "evidence_urls": [], "target_page_url": null, "coverage": "PARTIAL"},
+    {"query_ids": ["A08"], "job": "Polestar coding and programming", "why_competitor_wins": "no dedicated Polestar coding page",
+     "evidence_urls": [], "target_page_url": null, "coverage": "PARTIAL"},
+    {"query_ids": ["A12"], "job": "Volvo ECU unlock for tuning", "why_competitor_wins": "competitors rank for tuning unlocks",
+     "evidence_urls": [], "target_page_url": null, "coverage": "NONE"}
+  ],
+  "actions": [
+    {"id": "act-01-battery-registration", "kind": "extend", "title": "Volvo battery registration in the Springfield area", "job": "Volvo battery registration", "priority": 1, "expected_effect": "named for battery registration queries"},
+    {"id": "act-02-classic-car-electrical", "kind": "page", "title": "classic-car electrical diagnostics in the Springfield area", "job": "classic-car electrical diagnostics", "priority": 2, "expected_effect": "named for classic-car electrical queries"},
+    {"id": "act-03-polestar-coding", "kind": "page", "title": "Polestar coding and programming near Rivertown", "job": "Polestar coding and programming", "priority": 3, "expected_effect": "named for Polestar coding queries"},
+    {"id": "act-04-dme-unlock-tuning", "kind": "page", "title": "Volvo ECU unlock for tuning", "job": "Volvo ECU unlock for tuning", "priority": 4, "expected_effect": "capture tuning-unlock queries"},
+    {"id": "act-05-schema", "kind": "schema", "title": "LocalBusiness structured data", "job": "entity", "priority": 5, "expected_effect": "entity link"},
+    {"id": "act-06-llms-txt", "kind": "llms_txt", "title": "llms.txt with the new pages", "job": "entity", "priority": 6, "expected_effect": "hygiene"}
+  ]
+}

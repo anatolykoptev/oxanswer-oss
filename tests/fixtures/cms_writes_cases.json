@@ -1,0 +1,12 @@
+[
+  {"url": "http://127.0.0.1:8799", "env": "", "expected": true},
+  {"url": "http://localhost:3000", "env": "", "expected": true},
+  {"url": "http://[::1]:8799", "env": "", "expected": true},
+  {"url": "https://acme-garage.test", "env": "", "expected": false},
+  {"url": "https://127.0.0.1.example.test", "env": "", "expected": false},
+  {"url": "", "env": "", "expected": false},
+  {"url": "https://acme-garage.test", "env": "on", "expected": true},
+  {"url": "https://acme-garage.test", "env": "ON", "expected": true},
+  {"url": "https://acme-garage.test", "env": "off", "expected": false},
+  {"url": "https://acme-garage.test", "env": "1", "expected": false}
+]

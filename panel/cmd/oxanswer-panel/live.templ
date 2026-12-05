@@ -1,0 +1,131 @@
+package main
+
+import (
+	"fmt"
+	"github.com/anatolykoptev/go-panel/components"
+	"net/url"
+)
+
+func liveFragURL(vm VM, after int) string {
+	return fmt.Sprintf("%s/frag/live/?run=%s&after=%d", vm.Base, url.QueryEscape(vm.Run.ID), after)
+}
+
+// livePageURL is the current page, for the body poll.
+func livePageURL(vm VM) string {
+	return withRun(vm, vm.CBase+"/"+vm.Page+"/") + "&live=1"
+}
+
+// LiveFrame is part of the page frame: the compact ticker for a run that was
+// started from the panel (while it runs, and just after it stopped when
+// ?live=1), with the page body re-rendered while it runs. The Workflow page
+// embeds LiveTicker itself, so the frame stays out of its way.
+templ LiveFrame(vm VM) {
+	{{ info := liveOf(vm.Run.ID) }}
+	if info.Has && vm.Page != "workflow" && (info.Running || vm.Params.Get("live") == "1") {
+		@LiveTicker(vm, true)
+		if info.Running {
+			<div id="oxa-live-body" hx-get={ livePageURL(vm) } hx-trigger="every 3s" hx-select="#oxa-page" hx-target="#oxa-page" hx-swap="outerHTML"></div>
+		}
+	}
+}
+
+// LiveTicker is the standalone narration: the current sentence big, the last
+// few dimmed above it, stepper, counters and elapsed time; it polls
+// /admin/frag/live/ every second and stops by itself when the run is done.
+// compact adds a link to the Workflow page. Embed it anywhere with
+// @LiveTicker(vm, false), or load it with hx-get on /admin/frag/live/?run=<id>.
+templ LiveTicker(vm VM, compact bool) {
+	{{ info := liveOf(vm.Run.ID) }}
+	if info.Has {
+		<style>
+.oxa-live{background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin:0 0 20px;display:flex;flex-direction:column;gap:12px}
+.oxa-live-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.oxa-live-lines{display:flex;flex-direction:column;justify-content:flex-end;height:9.5rem;overflow:hidden}
+.oxa-live-line{font-size:14px;line-height:1.5;color:var(--text-secondary);opacity:.55;transition:opacity .18s ease,color .18s ease,font-size .18s ease}
+.oxa-live-line:last-child{font-size:20px;line-height:1.35;font-weight:600;color:var(--text-primary);opacity:1;animation:oxa-live-in .18s ease-out}
+@keyframes oxa-live-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.oxa-live-counters{display:flex;gap:24px;flex-wrap:wrap}
+.oxa-live-counters div{display:flex;flex-direction:column;gap:2px;padding:2px 6px;margin:-2px -6px;border-radius:var(--radius)}
+.oxa-live-counters b{font-size:17px;font-variant-numeric:tabular-nums}
+.oxa-live-counters span{font-size:12px;color:var(--text-secondary)}
+.live-flash{animation:oxa-live-flash .6s ease-out}
+@keyframes oxa-live-flash{from{background:var(--accent-soft)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.oxa-live-line:last-child,.live-flash{animation:none}.oxa-live-line{transition:none}}
+		</style>
+		<section id="oxa-live" class="oxa-live" aria-label="Live run">
+			<div class="oxa-live-head">
+				<strong>
+					if info.Running {
+						Check running now
+					} else {
+						Check finished
+					}
+				</strong>
+				<span class="oxa-row">
+					if compact {
+						<a class="oxa-link" href={ templ.URL(withRun(vm, vm.CBase+"/workflow/")) }>Watch the workflow</a>
+					}
+					<span id="oxa-live-elapsed" class="oxa-meta">{ liveElapsed(vm.Run, info) }</span>
+				</span>
+			</div>
+			if vm.Page != "workflow" {
+				<div id="oxa-live-steps">@components.StepperView(liveStepper(vm.Run, info.Running))</div>
+			}
+			<div id="oxa-live-lines" class="oxa-live-lines" aria-live="polite">
+				for _, l := range liveLinesTail(vm.Run, liveShown) {
+					<div class="oxa-live-line">{ l.Text }</div>
+				}
+				if !info.Running {
+					<div class="oxa-live-line">{ liveResult(vm.Run) }</div>
+				}
+			</div>
+			<div id="oxa-live-counters" class="oxa-live-counters">
+				for _, c := range liveCounters(vm.Run) {
+					<div class={ flashClass(vm.Run.ID, c.Key, c.Value) }><b>{ c.Value }</b><span>{ c.Label }</span></div>
+				}
+			</div>
+			if info.Running {
+				<div id="oxa-live-poll" hx-get={ liveFragURL(vm, len(vm.Run.Trace)) } hx-trigger="every 1s" hx-swap="outerHTML"></div>
+			}
+		</section>
+	}
+}
+
+// LiveFragment is one poll's answer: new lines (out of band, appended), the
+// counters, stepper and elapsed time (out of band, replaced), and the next poller.
+templ LiveFragment(vm VM, info liveInfo, lines []liveLine, after int, done bool) {
+	if done {
+		<div id="oxa-live-poll"></div>
+		<div id="oxa-live-body" hx-swap-oob="true"></div>
+	} else {
+		<div id="oxa-live-poll" hx-get={ liveFragURL(vm, after) } hx-trigger="every 1s" hx-swap="outerHTML"></div>
+	}
+	<div hx-swap-oob="beforeend:#oxa-live-lines">
+		for _, l := range lines {
+			<div class="oxa-live-line">{ l.Text }</div>
+		}
+	</div>
+	<div id="oxa-live-counters" class="oxa-live-counters" hx-swap-oob="true">
+		for _, c := range liveCounters(vm.Run) {
+			<div class={ flashClass(vm.Run.ID, c.Key, c.Value) }><b>{ c.Value }</b><span>{ c.Label }</span></div>
+		}
+	</div>
+	<div id="oxa-live-steps" hx-swap-oob="true">@components.StepperView(liveStepper(vm.Run, info.Running))</div>
+	<span id="oxa-live-elapsed" class="oxa-meta" hx-swap-oob="true">{ liveElapsed(vm.Run, info) }</span>
+}
+
+// RunButton is the "Run check now" control of the page header.
+templ RunButton(vm VM) {
+	{{ info := liveOf(vm.Run.ID) }}
+	if !vm.Run.Baseline && vm.Role == "approver" && !liveRunsEnabled() {
+		<div class="oxa-meta" style="flex-basis:100%">{ liveRunsOffText }</div>
+	} else if !vm.Run.Baseline && vm.Role == "approver" {
+		<form hx-post={ vm.Base + "/do/run" } hx-target="#oxa-live-msg" hx-swap="innerHTML" style="display:flex;gap:8px;align-items:center">
+			<input type="hidden" name="_csrf" value={ vm.Token }/>
+			<input type="hidden" name="run" value={ vm.Run.ID }/>
+			<button type="submit" class="btn btn-primary" disabled?={ info.Running }>Run check now</button>
+		</form>
+		<div class="oxa-meta" style="flex-basis:100%">Replays saved answers with the local model. Costs $0.</div>
+		<div id="oxa-live-msg" style="flex-basis:100%"></div>
+	}
+}

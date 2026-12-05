@@ -1,0 +1,100 @@
+{
+  "rules": {
+    "content_rules": [
+      "No review, rating or AggregateRating markup, ever, until real reviews are linked to their source; no Event markup until real events exist.",
+      "No city pages and no event-type grids: Sacramento and Los Angeles live on the Areas hub; one page per JOB.",
+      "Nothing is invented: no price, fee, capacity, generator count, client, case study or testimonial the client has not stated; case studies stay unlisted/noindex until a real event exists; nothing from the production partner's record is reused.",
+      "/pricing ships only when the fee, the minimum and one from-price exist; /agents only after the public MCP endpoint passed acceptance. List those as facts_needed, not as ready actions.",
+      "Private celebrations have no sales page: they live in the Ideas layer (/ideas, one page per occasion)."
+    ],
+    "writer_notes": "Voice: \"we / our\", plain and confident. OxDrum rules from the owner (hard):\n- OxDrum works with a production team that sets up, runs and strikes the sound, lighting, stage and power and supplies the equipment. Allowed: \"our production team\", \"our crew\", \"we bring the sound, lighting, stage and generators\". NEVER claim OxDrum owns equipment (no \"our own gear/rig/sound\", \"not a rental\", \"in-house\"), never name any gear brand or model.\n- Capability, not history. Say \"events we organize and produce\". NEVER imply past events: no \"we've run/produced\", \"recent events\", \"portfolio\", \"our work\", \"track record\", years of experience, event counts, clients, reviews, awards.\n- Never name the production partner or say \"white label\".\n- Fee: 15% of the total event budget, the budget includes production, the quote lists vendor costs, production and the fee as separate lines. The minimum fee is unknown: do not state it. No other price exists: no \"from\" prices, no ranges.\n- Insurance, present tense only: \"Event insurance is active. We issue a certificate of insurance (COI) for each venue.\" Never promise a venue accepts it.\n- Load-in the day before opening is written \"we plan load-in the day before, as standard\", never as a guarantee.\n- Anything a FACT marks LIMIT is a thing you must not claim and never print. A fact the FACTS lack (phone, minimum fee, gear list, rate card, reply promise) stays off the page.\n- Zero em dashes.",
+    "planning_doc": "~/src/oxdrum-site/docs/IA.md",
+    "no_em_dash": true,
+    "regex_rules": [
+      {
+        "name": "owns-equipment",
+        "pattern": "\\b(?:(?:our|its) own (?:[\\w.-]+ ){0,2}(?:gear|equipment|rig|rigs|sound|lighting|stage|stages|generators?|production|audio|lights|speakers|system|systems)|we own\\b|owned by (?:us|OxDrum)|(?:own|owns) (?:its|their|our) (?:own )?(?:gear|equipment|rig)|OxDrum(?:'s)? own (?:gear|equipment|rig|sound|lighting|stage|generators?)|in-?house (?:gear|equipment|sound|lighting|stage|production|audio|rig)|ours,? not a rental|not a rental|own generators?|its own (?:gear|equipment|rig|sound|lighting|stage|generators?|l-?acoustics))",
+        "msg": "claims OxDrum OWNS equipment (a production team supplies it)",
+        "unless_in_facts": false,
+        "block_action": true
+      },
+      {
+        "name": "history",
+        "pattern": "\\b(?:we(?:'ve| have)\\s+(?:run|produced|organi[sz]ed|delivered|done|worked|handled|staged|built|powered|supplied)|(?:OxDrum|we) (?:has|have|had)\\s+(?:run|produced|organi[sz]ed|delivered|staged|handled)|recent events?|past events?|previous events?|portfolio|our (?:work|track record|clients|past|record)|track record|proven (?:record|experience)|years of experience|decades of experience|since (?:19|20)\\d\\d|(?:has|have|had) (?:been )?(?:trusted|chosen|booked) by|trusted by|(?:over|more than|nearly|almost)?\\s*\\d[\\d,]*\\+?\\s+(?:events?|festivals?|weddings?|clients?|productions?|shows?|concerts?|conferences?|launches|galas)\\b)",
+        "msg": "implies past events or a track record (OxDrum states capability, not history)",
+        "unless_in_facts": false,
+        "block_action": true
+      },
+      {
+        "name": "partner-named",
+        "pattern": "\\b(?:white[- ]?label(?:ed)?)\\b",
+        "msg": "exposes the production partner",
+        "unless_in_facts": false,
+        "block_action": true
+      },
+      {
+        "name": "insurance-tense",
+        "pattern": "\\b(?:insur\\w+|COI|certificate of insurance)\\b[^.]{0,60}\\b(?:will be|will soon|pending|planned|coming soon|once active|when active)\\b",
+        "msg": "insurance must be in the present tense: it is active",
+        "unless_in_facts": false,
+        "block_action": false
+      },
+      {
+        "name": "venue-accepts",
+        "pattern": "\\bvenues?\\b[^.]{0,30}\\b(?:will|always|all)\\s+accept\\b|guarantee[sd]?[^.]{0,40}\\bvenue\\w*\\b[^.]{0,20}accept",
+        "msg": "promises that a venue accepts the COI",
+        "unless_in_facts": false,
+        "block_action": false
+      },
+      {
+        "name": "load-in-guarantee",
+        "pattern": "(?:guarantee[sd]?|always|without exception|every single event|for every event|on every event|all events)\\b[^.]{0,60}\\bload-?in\\b|\\bload-?in\\b[^.]{0,60}\\b(?:guarantee[sd]?|without exception|for every event|on every event|for all events)",
+        "msg": "load-in the day before is the standard plan, never a guarantee",
+        "unless_in_facts": false,
+        "block_action": false
+      },
+      {
+        "name": "owner-slot",
+        "pattern": "\\[[^\\]]*(?:—|-)\\s*owner\\]|\\[(?:MIN FEE|PHONE|FROM \\$|HOURS QUALIFIER|MODE THRESHOLDS|WORKED EXAMPLE)[^\\]]*\\]",
+        "msg": "an unfilled owner slot: an unknown fact must stay absent",
+        "unless_in_facts": false,
+        "block_action": false
+      },
+      {
+        "name": "min-fee-value",
+        "pattern": "minimum(?: organi[sz]ing| event management)? fee[^.]{0,30}(?:\\$|\\d)",
+        "msg": "states a minimum fee (still unknown)",
+        "unless_in_facts": false,
+        "block_action": false
+      },
+      {
+        "name": "gear-model",
+        "pattern": "L-?Acoustics|d&b|d and b|Meyer(?: Sound)?|JBL|Shure|Martin(?: Audio)?|Robe\\b|Clay ?Paky|grandMA|Allen ?& ?Heath|Yamaha|Midas|Soundcraft|Chauvet|ChamSys|Avolites|Electro-?Voice|Void Acoustics|Funktion-?One|Barco|ROE Visual|line array(?: of)? \\w+|\\bK2\\b|\\bKara\\b|\\bSM58\\b|\\bQL5\\b|\\bX32\\b",
+        "msg": "names a gear brand or model (no gear list exists)",
+        "unless_in_facts": true,
+        "block_action": false
+      },
+      {
+        "name": "award-review",
+        "pattern": "\\b(?:award[- ]winning|best[- ]rated|top[- ]rated|five[- ]star|5[- ]star|voted|#1\\b|number one|rated \\d(?:\\.\\d)?)",
+        "msg": "award, ranking or review claim",
+        "unless_in_facts": false,
+        "block_action": false
+      },
+      {
+        "name": "guarantee-quality",
+        "pattern": "\\b(?:guarantee[sd]?|flawless|perfect(?:ly)?|zero (?:downtime|risk|issues))\\b(?!\\s+(?:load-?in))",
+        "msg": "guarantee or superlative (nothing like it is stated by the owner)",
+        "unless_in_facts": false,
+        "block_action": false
+      }
+    ],
+    "partner": {
+      "env": "OXDRUM_PARTNER_NAMES",
+      "doc": "~/src/oxdrum-site/docs/plans/2026-12-01-oxdrum-v1.md",
+      "regex": "partner ([A-Z][a-z]+) under a full white label",
+      "rule_name": "partner-named-by-name",
+      "msg": "names the production partner"
+    }
+  }
+}

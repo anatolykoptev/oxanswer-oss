@@ -1,0 +1,344 @@
+package main
+
+import (
+	"fmt"
+	"github.com/anatolykoptev/go-panel/components"
+)
+
+// ReliabilityPage: how often the agents' steps work, where they break, and how good
+// the fact-check is. Built from the traces and eval files on every request.
+templ ReliabilityPage(vm VM) {
+	{{ rep := reliabilityNow(vm.Companies) }}
+	<section id="oxa-reliability" style="display:flex;flex-direction:column;gap:32px;max-width:1400px">
+		<h3 class="detail-section-title" style="margin:0">Reliability</h3>
+		<div>
+			if cells := rep.Cells(); len(cells) > 0 {
+				@components.KPIStrip(cells)
+				if l := rep.TopFailureLine(); l != "" {
+					<div class="oxa-meta">{ l }</div>
+				}
+			} else {
+				<div class="oxa-meta">{ rep.Headline() }</div>
+			}
+			<details>
+				<summary>How it is counted</summary>
+				<div class="oxa-meta" style="max-width:72ch;margin:8px 0">{ rep.Method() }</div>
+				<div class="oxa-meta" style="max-width:72ch;margin:8px 0">Time is the step's own duration where the trace records one; many steps log none and show a dash. Cost per success is the cost of every attempt of that kind, failures included, over its successes. A stage total repeats costs already counted in its steps, so it carries none.</div>
+			</details>
+		</div>
+		if len(rep.Unclassified) > 0 {
+			<div class="oxa-neg">
+				{ fmt.Sprintf("%d events carry a decision the mapping table does not know. They are listed below as unclassified and are not counted as ok.", rep.ByClass["unclassified"]) }
+			</div>
+		}
+		<div style="display:flex;flex-direction:column;gap:12px">
+			<h4 class="detail-section-title">Steps by stage and kind</h4>
+			<table class="crm-table crm-table--static">
+				<thead>
+					<tr>
+						<th>Step</th>
+						<th>Attempts</th>
+						<th>Succeeded</th>
+						<th>Failed</th>
+						<th>Retries</th>
+						<th>Success rate</th>
+						<th>95% interval</th>
+						<th>Median time</th>
+						<th>p90 time</th>
+						<th>Cost per success</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, s := range rep.Rows {
+						<tr>
+							<td style="white-space:nowrap">{ s.StageKind() }</td>
+							<td>@relCell(s.AttemptsText())</td>
+							<td>@relCell(s.OKText())</td>
+							<td>{ fmt.Sprint(s.Failed) }</td>
+							<td>{ fmt.Sprint(s.Retries) }</td>
+							<td>@relCell(s.RateText())</td>
+							<td style="white-space:nowrap">{ s.IntervalText() }</td>
+							<td style="white-space:nowrap">@relCell(durText(s.Median, s.Timed))</td>
+							<td style="white-space:nowrap">@relCell(durText(s.P90, s.Timed))</td>
+							<td>{ s.CostText() }</td>
+						</tr>
+					}
+					<tr>
+						<td class="oxa-title">All steps</td>
+						<td class="oxa-title">{ fmt.Sprint(rep.Total.Attempts) }</td>
+						<td class="oxa-title">{ fmt.Sprint(rep.Total.OK) }</td>
+						<td class="oxa-title">{ fmt.Sprint(rep.Total.Failed) }</td>
+						<td class="oxa-title">{ fmt.Sprint(rep.Total.Retries) }</td>
+						<td class="oxa-title">{ fmtPct(rep.Total.Rate) }</td>
+						<td class="oxa-title" style="white-space:nowrap">{ rangeText(rep.Total.Lo, rep.Total.Hi) }</td>
+						<td></td>
+						<td></td>
+						<td></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div style="display:flex;flex-direction:column;gap:12px">
+			<h4 class="detail-section-title">Where it breaks</h4>
+			if rep.FailedAll() == 0 {
+				<div class="oxa-meta">No step has failed in these runs.</div>
+			} else {
+				<table class="crm-table crm-table--static">
+					<thead>
+						<tr>
+							<th>Cause</th>
+							<th>Failures</th>
+							<th>Share</th>
+							<th>Example</th>
+							<th>On the Agents page</th>
+						</tr>
+					</thead>
+					<tbody>
+						for _, c := range rep.Causes {
+							<tr>
+								<td class="oxa-title">{ c.Label }</td>
+								<td>{ fmt.Sprint(c.Count) }</td>
+								<td>{ fmtPct(float64(c.Count) / float64(rep.FailedAll())) }</td>
+								<td>{ c.Examples[0].Text }</td>
+								<td class="oxa-src">
+									if c.Examples[0].Href != "" {
+										<a class="oxa-link" href={ templ.URL(c.Examples[0].Href) }>{ "Agents, " + c.Examples[0].When }</a>
+									} else {
+										<span class="oxa-meta">{ c.Examples[0].When }</span>
+									}
+								</td>
+							</tr>
+						}
+						if rep.Other.Count > 0 {
+							<tr>
+								<td class="oxa-title">{ rep.Other.Label }</td>
+								<td>{ fmt.Sprint(rep.Other.Count) }</td>
+								<td>{ fmtPct(float64(rep.Other.Count) / float64(rep.FailedAll())) }</td>
+								<td>{ rep.Other.Examples[0].Text }</td>
+								<td class="oxa-src">
+									if rep.Other.Examples[0].Href != "" {
+										<a class="oxa-link" href={ templ.URL(rep.Other.Examples[0].Href) }>{ "Agents, " + rep.Other.Examples[0].When }</a>
+									}
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+				if rep.Other.Count > 0 {
+					<div style="display:flex;flex-direction:column;gap:12px">
+						<div class="oxa-meta">{ fmt.Sprintf("No cause rule matches these %d failures, so they stay as other. Examples:", rep.Other.Count) }</div>
+						<ul class="oxa-list">
+							for _, x := range rep.Other.Examples {
+								<li>
+									{ x.Text }
+									if x.Href != "" {
+										{ " " }
+										<a class="oxa-link" href={ templ.URL(x.Href) }>{ "Agents, " + x.When }</a>
+									}
+								</li>
+							}
+						</ul>
+					</div>
+				} else {
+					<div class="oxa-meta">Every failure matched a cause rule; nothing is left in other.</div>
+				}
+				@components.NoticeView(components.Notice{Level: components.NoticeMuted, Text: "A failure here is a step whose decision is classed failed, including the ones the pipeline caught and handled itself: a quote that was not on the page and was removed, a claim removed because it stayed unverified. The link opens the Agents page of that run, filtered to the agent that did it; the time says which attempt. That page has no anchor per event yet."})
+			}
+		</div>
+		<div style="display:flex;flex-direction:column;gap:12px">
+			<h4 class="detail-section-title">Fact-check quality</h4>
+			<details>
+				<summary>How it is counted</summary>
+				<div class="oxa-meta" style="max-width:72ch;margin:8px 0">Each sentence is labelled true or false before the checker sees it. The true ones measure wrongful rejections, so rejecting everything would not score well.</div>
+			</details>
+			<table class="crm-table crm-table--static">
+				<thead>
+					<tr>
+						<th></th>
+						<th>
+							if rep.Seed != nil {
+								{ rep.Seed.Title }
+							} else {
+								Seed set
+							}
+						</th>
+						<th>Independent hold-out</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, r := range evalRows(rep.Seed, rep.Holdout) {
+						<tr>
+							<td class="oxa-title">{ r.Label }</td>
+							<td>{ r.Seed }</td>
+							<td>{ r.Hold }</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+			for _, s := range []*evalSet{rep.Seed, rep.Holdout} {
+				if s != nil && (len(s.Overall.MissedItems) > 0 || len(s.Overall.FalseRejectionItems) > 0 || len(s.WeakCategories) > 0) {
+					<details>
+						<summary>{ s.Title + ": what the checker got wrong" }</summary>
+						if len(s.Overall.MissedItems) > 0 {
+							<div class="oxa-meta">False sentences it missed</div>
+							<ul class="oxa-list">
+								for _, m := range s.Overall.MissedItems {
+									<li>{ m.Text }</li>
+								}
+							</ul>
+						}
+						if len(s.Overall.FalseRejectionItems) > 0 {
+							<div class="oxa-meta">True sentences it rejected</div>
+							<ul class="oxa-list">
+								for _, m := range s.Overall.FalseRejectionItems {
+									<li>
+										{ m.Text }
+										if len(m.Notes) > 0 {
+											{ " " + scrubPaths(m.Notes[0]) }
+										}
+									</li>
+								}
+							</ul>
+						}
+						if len(s.WeakCategories) > 0 {
+							<div class="oxa-meta">Categories with a miss</div>
+							<ul class="oxa-list">
+								for _, w := range s.WeakCategories {
+									<li>{ w }</li>
+								}
+							</ul>
+						}
+					</details>
+				}
+			}
+			if len(rep.Variants) > 0 {
+				<div style="display:flex;flex-direction:column;gap:12px">
+					<div class="oxa-meta">The same seed set, run with other checker models</div>
+					<table class="crm-table crm-table--static">
+						<thead>
+							<tr>
+								<th>Checker models</th>
+								<th>False sentences caught</th>
+								<th>95% interval</th>
+								<th>True sentences rejected</th>
+								<th>95% interval</th>
+								<th>Cost</th>
+							</tr>
+						</thead>
+						<tbody>
+							for _, v := range rep.Variants {
+								<tr>
+									<td>{ v.Models }</td>
+									<td style="white-space:nowrap">{ ofText(v.Caught, v.Planted) }</td>
+									<td style="white-space:nowrap">{ rangeText(v.CatchLo, v.CatchHi) }</td>
+									<td style="white-space:nowrap">{ ofText(v.FalseRej, v.NTrue) }</td>
+									<td style="white-space:nowrap">{ rangeText(v.FRLo, v.FRHi) }</td>
+									<td style="white-space:nowrap">{ usd(v.Cost) }</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+			}
+		</div>
+		<div style="display:flex;flex-direction:column;gap:12px">
+			<h4 class="detail-section-title">In the drafts we produced</h4>
+			<table class="crm-table crm-table--static">
+				<thead>
+					<tr>
+						<th>Run</th>
+						<th>Claims checked</th>
+						<th>Removed</th>
+						<th>Kept</th>
+						<th>Re-read on the page</th>
+						<th>Not re-read</th>
+						<th>Owner documents</th>
+						<th>Live pages</th>
+						<th>Other</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, p := range rep.Prod {
+						if p.HasFixes {
+							<tr>
+								<td>{ p.Run }</td>
+								<td>{ fmt.Sprint(p.Checked) }</td>
+								<td>{ fmt.Sprint(p.Removed) }</td>
+								<td>{ fmt.Sprint(p.Kept) }</td>
+								<td>{ fmt.Sprint(p.Reread) }</td>
+								<td class="oxa-title">{ fmt.Sprint(p.NotReread) }</td>
+								<td>{ fmt.Sprint(p.NotOwner) }</td>
+								<td>{ fmt.Sprint(p.NotLive) }</td>
+								<td>{ fmt.Sprint(p.NotOther) }</td>
+							</tr>
+						}
+					}
+					<tr>
+						<td class="oxa-title">{ rep.ProdTotal.Run }</td>
+						<td class="oxa-title">{ fmt.Sprint(rep.ProdTotal.Checked) }</td>
+						<td class="oxa-title">{ fmt.Sprint(rep.ProdTotal.Removed) }</td>
+						<td class="oxa-title">{ fmt.Sprint(rep.ProdTotal.Kept) }</td>
+						<td class="oxa-title">{ fmt.Sprint(rep.ProdTotal.Reread) }</td>
+						<td class="oxa-title">{ fmt.Sprint(rep.ProdTotal.NotReread) }</td>
+						<td class="oxa-title">{ fmt.Sprint(rep.ProdTotal.NotOwner) }</td>
+						<td class="oxa-title">{ fmt.Sprint(rep.ProdTotal.NotLive) }</td>
+						<td class="oxa-title">{ fmt.Sprint(rep.ProdTotal.NotOther) }</td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="oxa-meta" style="max-width:72ch">
+				{ "Not re-read: the checker marked the claim as not applicable and did not find its quote again on a page. " + rep.ProdTotal.notRereadText() + " across all runs. Removed claims are the ones the fact-check could not support and took out of the draft." }
+			</div>
+		</div>
+		if len(rep.Unclassified) > 0 {
+			<div>
+				<h4 class="detail-section-title">Decisions the mapping table does not know</h4>
+				<table class="crm-table crm-table--static">
+					<thead><tr><th>Stage</th><th>Step kind</th><th>Decision</th><th>Events</th></tr></thead>
+					<tbody>
+						for _, u := range rep.Unclassified {
+							<tr>
+								<td>{ stageLabel(u.Stage) }</td>
+								<td>{ cleanStatus(u.Kind) }</td>
+								<td>{ u.Decision }</td>
+								<td>{ fmt.Sprint(u.Count) }</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		}
+		<details>
+			<summary>How each decision is classified</summary>
+			<div class="oxa-meta" style="max-width:72ch;margin:8px 0">One table in the code maps every decision value to ok, failed, skipped, human or info. A value not in it reads unclassified and is never counted as ok. Events is how many events in these runs matched the row.</div>
+			<table class="crm-table crm-table--static">
+				<thead><tr><th>Stage</th><th>Step kind</th><th>Decision</th><th>Class</th><th>Rewrite round</th><th>Events</th></tr></thead>
+				<tbody>
+					for _, r := range rep.Inventory {
+						<tr>
+							<td>{ stageLabel(r.Stage) }</td>
+							<td>{ cleanStatus(r.Kind) }</td>
+							<td>{ r.Label }</td>
+							<td>{ string(r.Class) }</td>
+							<td>
+								if r.Retry {
+									yes
+								}
+							</td>
+							<td>{ fmt.Sprint(r.Count) }</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</details>
+	</section>
+}
+
+// relCell shows a closed "not recorded" state as a dash whose title says which.
+templ relCell(text string) {
+	if relMissing(text) {
+		<span class="oxa-meta" title={ text }>—</span>
+	} else {
+		{ text }
+	}
+}

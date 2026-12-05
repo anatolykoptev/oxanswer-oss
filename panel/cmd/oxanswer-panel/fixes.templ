@@ -1,0 +1,272 @@
+package main
+
+import "github.com/anatolykoptev/go-panel/components"
+
+// FixesPage: drafts grouped by state, each row a go-panel QueueRow. The draft
+// view opens in #oxa-draft above the list.
+templ FixesPage(vm VM) {
+	@fxStyles()
+	@pubStyles()
+	<div id="oxa-draft"></div>
+	@fixesPanel(vm, false, false)
+}
+
+// FixesPanel is what an action (approve, reject, apply) swaps in. On success it
+// also closes the draft view; on a failure it copies the error into the draft
+// view's bar so a press never ends in silence.
+templ FixesPanel(vm VM, oob bool) {
+	@fixesPanel(vm, oob, true)
+}
+
+templ fixesPanel(vm VM, oob, touchDraft bool) {
+	<section id="oxa-fixes" class="fx-page" { oobAttrs(oob)... }>
+		@fixesBody(vm)
+	</section>
+	if touchDraft {
+		if m, bad := anyFixError(vm); bad {
+			<div id="oxa-draft-err" hx-swap-oob="true">
+				@components.NoticeView(components.Notice{Level: components.NoticeDanger, Text: m})
+			</div>
+		} else {
+			<div id="oxa-draft" hx-swap-oob="true"></div>
+		}
+	}
+}
+
+templ fixesBody(vm VM) {
+	{{ groups, listings := fixGroups(vm.Run) }}
+	<h3 class="detail-section-title">Fixes</h3>
+	if len(vm.Run.Fixes.Drafts) == 0 {
+		<p class="fx-sub">No drafts in this run yet. Fixes appear after the Fix stage runs.</p>
+	}
+	if row, first, ok := applyRow(vm); ok {
+		<div class="fx-group">
+			<div class="queue-list" role="list">
+				<div class="fx-row" hx-indicator="closest .fx-row" hx-disabled-elt="find button">
+					@components.QueueRowView(row)
+					<div class="notice notice-info htmx-indicator" role="status">Working. The approval gate runs, then the apply; this can take a few minutes.</div>
+					@components.NoticeView(components.Notice{Level: components.NoticeDanger, Text: rowError(vm, first)})
+				</div>
+			</div>
+		</div>
+	}
+	for _, g := range groups {
+		<div class="fx-group">
+			<h4 class="fx-gtitle">
+				{ g.Title }<span>{ len(g.Drafts) }</span>
+				if g.State == "needs" {
+					<a class="fx-glink" href={ templ.URL(interviewURL(vm)) }>Answer the questions in Expert interview</a>
+				}
+			</h4>
+			@fixList(vm, g.Drafts, false)
+		</div>
+	}
+	if len(listings) > 0 {
+		<div class="fx-group">
+			<h4 class="fx-gtitle">Directory listings<span>{ len(listings) }</span></h4>
+			@components.NoticeView(components.Notice{
+				Level: components.NoticeInfo,
+				Title: "Nothing is posted for you.",
+				Text:  "Approve the text, then submit it on the site.",
+			})
+			@fixList(vm, listings, true)
+		</div>
+	}
+	if len(vm.Run.Fixes.Drafts) > 0 {
+		<p class="fx-sub">Publishing needs a named person after checklist + dry-run diff.</p>
+	}
+}
+
+// fixList: boosted links (a draft's title and View draft) open the draft in
+// #oxa-draft; the forms carry their own target (#oxa-fixes).
+templ fixList(vm VM, ds []Draft, inListings bool) {
+	<div class="queue-list" role="list" hx-boost="true" hx-target="#oxa-draft" hx-swap="innerHTML show:#oxa-draft:top" hx-push-url="false">
+		for _, d := range ds {
+			@fixRowView(vm, d, inListings)
+		}
+	</div>
+}
+
+// fixRowView is one QueueRow plus what a press leaves under it: the pending
+// line while the checker runs, and the failure text. The wrapper is the
+// hx-indicator of the form that was pressed, and that form's button is
+// disabled while the request runs (both inherited by the QueueRow's forms).
+// fxFacts is the icon line under a row: the kind (icon + word, icon only on a narrow screen), then the counts.
+// upstream: go-panel QueueRow.Icon / a facts slot; QueueRow text fields cannot hold an icon.
+templ fxFacts(fs []fxFact, kind string) {
+	<div class="fx-facts">
+		if ic := kindIcon(kind); ic != "" {
+			@IconWord(ic, kindWord(kind))
+		}
+		for _, f := range fs {
+			<span class={ "oxa-iw", templ.KV("fx-neg", f.Neg) } title={ f.Label }>@Icon(f.Icon, f.Label)<span>{ f.Text }</span></span>
+		}
+	</div>
+}
+
+templ fixRowView(vm VM, d Draft, inListings bool) {
+	<div class="fx-row" hx-indicator="closest .fx-row" hx-disabled-elt="find button">
+		@components.QueueRowView(fixRow(vm, d, inListings))
+		@fxFacts(rowFacts(vm, d, inListings), d.Kind)
+		<div class="notice notice-info htmx-indicator" role="status">Working. Approve and apply run the checker; this can take up to a minute.</div>
+		@components.NoticeView(components.Notice{Level: components.NoticeDanger, Text: rowError(vm, d.ActionID)})
+		@PublishPanel(vm, d, "row")
+	</div>
+}
+
+// DraftView is the draft with sentence-level verified / removed marks and the
+// claim rail. The fragment route has no run, so it renders read-only; the
+// server calls DraftViewFor with a VM to add Approve / Reject / Apply to the bar.
+templ DraftView(d Draft, md string) {
+	@DraftViewFor(VM{}, d, md)
+}
+
+templ DraftViewFor(vm VM, d Draft, md string) {
+	{{ _, r, _ := d.Counts() }}
+	<div class="fx-draft">
+		<div class="fx-bar" hx-indicator="closest .fx-bar" hx-disabled-elt="find button">
+			<div class="queue-list">
+				@components.QueueRowView(draftBar(vm, d, fixState(d)))
+			</div>
+			<div class="notice notice-info htmx-indicator" role="status">Working. This can take up to a minute.</div>
+			<div id="oxa-draft-err"></div>
+			if hz := humanizerLine(d); hz != "" {
+				<div class="fx-meta">{ hz }</div>
+			}
+			<div class="fx-facts fx-head" title={ draftHeader(d) }>
+				for _, f := range draftFacts(d) {
+					<span class={ "oxa-iw", templ.KV("fx-neg", f.Neg) } title={ f.Label }>@Icon(f.Icon, f.Label)<span>{ f.Text }</span></span>
+				}
+				if r > 0 {
+					<a class="fx-neg oxa-iw" href={ templ.URL(firstRemovedHref(d)) }>@Icon(IcBan, "")<span>first removed</span></a>
+				}
+			</div>
+		</div>
+		@PublishPanel(vm, d, "draft")
+		<div class="fx-grid">
+			<div>
+				<p class="fx-legend">
+					<mark class="ok">verified</mark> · <del class="bad">removed</del> · <sup>1</sup> opens its check
+				</p>
+				<div class="fx-md">
+					if md == "" {
+						<p class="fx-sub">The draft file is missing.</p>
+					} else {
+						@templ.Raw(RenderDraft(md, d.Claims))
+					}
+				</div>
+				<div id="fx-removed">
+					if len(d.Removed) > 0 {
+						<h4 class="fx-gtitle">Removed<span>{ len(d.Removed) }</span></h4>
+						for _, c := range d.Removed {
+							<div class="fx-claim bad">
+								<div class="fx-ct">{ scrubPaths(c.Text) }</div>
+								<div class="fx-cm">{ c.Verdict }. { scrubPaths(c.CheckNote) }</div>
+							</div>
+						}
+					}
+				</div>
+				if len(d.Questions) > 0 {
+					<h4 class="fx-gtitle">Facts needed<span>{ len(d.Questions) }</span></h4>
+					<ul class="fx-list">
+						for _, q := range d.Questions {
+							<li>{ q }</li>
+						}
+					</ul>
+					if vm.Run != nil {
+						<a class="btn btn-secondary btn-sm" href={ templ.URL(interviewURL(vm)) }>Answer in Expert interview</a>
+					}
+				}
+			</div>
+			<aside class="fx-rail" aria-label="Checks">
+				<h4 class="fx-gtitle">Checks<span>{ len(d.Claims) }</span></h4>
+				for i, c := range d.Claims {
+					@claimItem(vm, i, c)
+				}
+			</aside>
+		</div>
+	</div>
+}
+
+templ claimItem(vm VM, i int, c Claim) {
+	{{ lead, text := verifyMark(c) }}
+	<div class={ "fx-claim", templ.KV("bad", !c.Verified) } id={ "c-" + itoa(i) }>
+		<div class="fx-ct"><span class="fx-n">{ i + 1 }</span>{ scrubPaths(c.Text) }</div>
+		<div class="fx-cm">
+			<strong>{ lead + ":" }</strong>
+			{ " " + text }
+			if c.Provenance != nil && c.Provenance.SourceKind == "expert_interview" && c.Verified {
+				<a href={ templ.URL(interviewQuestionURL(vm, c.Provenance.QuestionID)) }>Open the question</a>
+			}
+			if c.Provenance != nil && isWebURL(c.Provenance.URL) && c.Verified {
+				<a href={ safeURL(c.Provenance.URL) } target="_blank" rel="noopener noreferrer">Source</a>
+			}
+		</div>
+		if c.Provenance != nil && c.Provenance.Quote != "" && c.Verified {
+			<details class="fx-quote">
+				<summary>Quote</summary>
+				{ scrubPaths(c.Provenance.Quote) }
+			</details>
+		}
+		if c.CheckNote != "" && c.Verified {
+			<div class="fx-cm">{ scrubPaths(c.CheckNote) }</div>
+		}
+	</div>
+}
+
+// fxStyles: the little CSS go-panel has no component for (draft grid, claim
+// rail with :target selection, sticky bars, group titles). Tokens only.
+// upstream: go-panel provenance rail (sentence marks + claim list + :target), sticky action bar, group title.
+templ fxStyles() {
+	<style>
+.fx-page,.fx-draft{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fx-page{max-width:1100px}
+.fx-draft{margin-bottom:40px}
+.fx-count,.fx-gtitle span{font-size:13px;font-weight:400;color:var(--text-secondary);margin-left:8px}
+.fx-group{margin:16px 0 24px}
+.fx-gtitle{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--text-primary)}
+.fx-glink{font-size:13px;font-weight:400;margin-left:16px}
+.fx-sub{font-size:13px;color:var(--text-secondary);max-width:72ch}
+.fx-row .notice{margin:0 1rem .75rem}
+.fx-row.htmx-request .notice-danger,.fx-bar.htmx-request .notice-danger{display:none}
+.fx-bar{position:sticky;top:0;z-index:2;background:var(--bg-base);border-bottom:1px solid var(--border)}
+.fx-bar .notice{margin:0 1rem .5rem}
+.fx-facts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px;color:var(--text-secondary);padding:0 1rem .75rem}
+.fx-facts .oxa-ic{font-size:15px}
+.fx-head{padding-bottom:8px}
+.fx-row .queue-row:has(.queue-marker:empty){grid-template-columns:minmax(0,1fr) auto}
+.fx-row .queue-marker:empty{display:none}
+.fx-meta{font-size:13px;color:var(--text-secondary);padding:0 1rem 8px}
+.fx-neg{color:var(--negative);font-weight:600}
+.fx-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start;padding:0 1rem}
+.fx-legend{font-size:13px;color:var(--text-secondary)}
+.fx-md{font-size:15px;line-height:1.6;max-width:72ch}
+.fx-md h2,.fx-md h3,.fx-md h4{margin:20px 0 8px}
+.fx-md p{margin:0 0 12px}
+.fx-md mark.ok,.fx-legend mark.ok{background:var(--accent-soft);color:var(--text-primary);border-radius:3px;padding:0 2px}
+.fx-md del.bad,.fx-legend del.bad{background:var(--negative-bg);color:var(--text-primary);text-decoration:line-through;border-radius:3px;padding:0 2px}
+.fx-md :target{outline:2px solid var(--accent);outline-offset:2px}
+.fx-cl{font-size:11px;margin-left:2px}
+.fx-rail{position:sticky;top:120px;max-height:calc(100vh - 150px);overflow:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-raised);padding:12px}
+.fx-claim{padding:10px 8px;border-top:1px solid var(--border-subtle);font-size:13px;scroll-margin-top:12px;overflow-wrap:anywhere}
+.fx-rail .fx-claim:first-of-type{border-top:0}
+.fx-claim:target{background:var(--accent-soft)}
+.fx-claim.bad .fx-ct{text-decoration:line-through}
+.fx-ct{font-weight:600}
+.fx-n{color:var(--accent-text);font-weight:600;margin-right:6px}
+.fx-cm{color:var(--text-secondary);margin-top:2px}
+.fx-quote{margin:4px 0;padding-left:8px;border-left:1px solid var(--border);color:var(--text-secondary);font-style:italic}
+.fx-list{font-size:13px;color:var(--text-secondary);padding-left:18px;margin-bottom:8px}
+.fx-q{padding:24px 0;border-top:1px solid var(--border-subtle);max-width:72ch;display:flex;flex-direction:column;gap:8px}
+.fx-q:first-of-type{border-top:0}
+.fx-q .detail-section-title{margin:0}
+.fx-prov{margin:4px 0 0;padding-left:8px;border-left:1px solid var(--border);font-size:13px;color:var(--text-secondary)}
+.fx-prov q{font-style:italic}
+.fx-quote{margin:0;padding-left:16px}
+.fx-actions{display:flex;gap:12px;align-items:center}
+.fx-ta{width:100%;min-height:84px;resize:vertical}
+.fx-foot{position:sticky;bottom:0;z-index:2;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;background:var(--bg-raised);border-top:1px solid var(--border);margin-top:16px}
+.fx-foot form{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media (max-width:1100px){.fx-grid{grid-template-columns:minmax(0,1fr)}.fx-rail{position:static;max-height:none}}
+	</style>
+}

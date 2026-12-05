@@ -1,0 +1,28 @@
+{
+  "name": "OxAnswer {{run_id}}",
+  "description": "measure -> diagnose -> fix -> human approval -> apply (approved action ids only) -> preflight -> human publish approval -> publish (action ids a person passed at that gate only)",
+  "params": {"run_id": {"type": "string", "description": "OxAnswer run id", "required": true}},
+  "steps": [
+    {"id": "measure", "kind": "tool",
+     "config": {"tool": "measure", "timeout_ms": 1500000, "args": {"run_id": "{{run_id}}", "skip_if_done": true}},
+     "retry": {"max": 1, "delay_ms": 2000}},
+    {"id": "diagnose", "kind": "tool", "depends_on": ["measure"],
+     "config": {"tool": "diagnose", "timeout_ms": 900000, "args": {"run_id": "{{run_id}}", "skip_if_done": true}},
+     "retry": {"max": 1, "delay_ms": 2000}},
+    {"id": "fix", "kind": "tool", "depends_on": ["diagnose"],
+     "config": {"tool": "fix", "timeout_ms": 1800000, "args": {"run_id": "{{run_id}}", "skip_if_done": true}},
+     "retry": {"max": 1, "delay_ms": 2000}},
+    {"id": "approve", "kind": "approval", "depends_on": ["fix"],
+     "config": {"message": "Approve fixes for {{run_id}}"}},
+    {"id": "apply", "kind": "tool", "depends_on": ["approve"],
+     "config": {"tool": "apply", "timeout_ms": 600000, "args": {"run_id": "{{run_id}}", "actions": "$steps.approve.actions"}}},
+    {"id": "preflight", "kind": "tool", "depends_on": ["apply"],
+     "config": {"tool": "preflight", "timeout_ms": 300000, "args": {"run_id": "{{run_id}}"}}},
+    {"id": "publish_approve", "kind": "approval", "depends_on": ["preflight"],
+     "config": {"message": "Publish a CMS draft for {{run_id}}: a named person confirms after the green preflight and the dry-run diff"}},
+    {"id": "publish", "kind": "tool", "depends_on": ["publish_approve"],
+     "config": {"tool": "publish", "timeout_ms": 300000,
+                "args": {"run_id": "{{run_id}}", "actions": "$steps.publish_approve.actions", "by": "$steps.publish_approve.by",
+                         "digest": "$steps.publish_approve.digest", "basis": "$steps.publish_approve.basis", "note": "$steps.publish_approve.note"}}}
+  ]
+}

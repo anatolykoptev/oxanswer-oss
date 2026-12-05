@@ -1,0 +1,115 @@
+{
+  "business": {
+    "name": "OxDrum",
+    "aliases": [
+      "OxDrum",
+      "Ox Drum",
+      "oxdrum.com"
+    ],
+    "domain": "oxdrum.com",
+    "city": "San Francisco, California",
+    "services": [
+      "Organize it all (full event organizing)",
+      "Production only (sound, lighting, stage, power, crew)",
+      "Gear and crew (small package for a simple event)",
+      "Corporate events",
+      "Festivals",
+      "Private celebrations"
+    ],
+    "facts_source": "https://oxdrum.com"
+  },
+  "location": {
+    "country_iso_code": "US",
+    "city": "San Francisco",
+    "applies_to": [
+      "chatgpt",
+      "claude"
+    ]
+  },
+  "competitors_hint": [],
+  "queries": [
+    {
+      "id": "O01",
+      "text": "Corporate event production company in the Bay Area",
+      "intent": "vendor"
+    },
+    {
+      "id": "O02",
+      "text": "Who can produce a festival stage with sound and lighting in California?",
+      "intent": "vendor"
+    },
+    {
+      "id": "O03",
+      "text": "Event planner in San Francisco for a corporate offsite",
+      "intent": "vendor"
+    },
+    {
+      "id": "O04",
+      "text": "AV production and equipment rental with crew in San Jose",
+      "intent": "vendor"
+    },
+    {
+      "id": "O05",
+      "text": "Outdoor event generators and stage rental in the Bay Area",
+      "intent": "vendor"
+    },
+    {
+      "id": "O06",
+      "text": "Full-service event planning company that covers Los Angeles to San Francisco",
+      "intent": "vendor"
+    },
+    {
+      "id": "O07",
+      "text": "Product launch event production company in San Francisco",
+      "intent": "vendor"
+    },
+    {
+      "id": "O08",
+      "text": "Sound and lighting rental with a technician in the Bay Area",
+      "intent": "vendor"
+    },
+    {
+      "id": "O09",
+      "text": "How much does corporate event production cost in the Bay Area?",
+      "intent": "vendor"
+    },
+    {
+      "id": "O10",
+      "text": "Event management company that handles venue, catering and AV in the Bay Area",
+      "intent": "vendor"
+    },
+    {
+      "id": "O11",
+      "text": "Who handles power and permits for a music festival in California?",
+      "intent": "vendor"
+    },
+    {
+      "id": "O12",
+      "text": "Company holiday party production company in the Bay Area",
+      "intent": "vendor"
+    },
+    {
+      "id": "O13",
+      "text": "Event production company in Sacramento",
+      "intent": "vendor"
+    },
+    {
+      "id": "O14",
+      "text": "Stage, sound and lighting package for a small company party in San Francisco",
+      "intent": "vendor"
+    },
+    {
+      "id": "O15",
+      "text": "Event company that serves both the Bay Area and Southern California",
+      "intent": "vendor"
+    }
+  ],
+  "engines": [
+    "chatgpt",
+    "gemini",
+    "claude",
+    "perplexity"
+  ],
+  "runs_per_query": 2,
+  "budget_usd": 4.0
+}

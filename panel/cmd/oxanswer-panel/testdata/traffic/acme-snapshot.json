@@ -1,0 +1,580 @@
+{
+ "schema": 1,
+ "company": "acme-garage.test",
+ "pulled_at": "2025-12-05T18:30:00Z",
+ "list_version": 1,
+ "ga4": {
+  "start": "2025-10-04",
+  "end": "2025-12-04",
+  "sessions": [
+   {
+    "date": "2025-10-13",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "sessions": 1
+   },
+   {
+    "date": "2025-10-20",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "sessions": 11
+   },
+   {
+    "date": "2025-10-27",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "sessions": 4
+   },
+   {
+    "date": "2025-11-03",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "sessions": 8
+   },
+   {
+    "date": "2025-11-10",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "sessions": 3
+   },
+   {
+    "date": "2025-11-17",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "sessions": 6
+   },
+   {
+    "date": "2025-11-24",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "sessions": 4
+   },
+   {
+    "date": "2025-12-01",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "sessions": 3
+   },
+   {
+    "date": "2025-10-06",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "sessions": 12
+   },
+   {
+    "date": "2025-10-13",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "sessions": 11
+   },
+   {
+    "date": "2025-10-20",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "sessions": 5
+   },
+   {
+    "date": "2025-10-27",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "sessions": 11
+   },
+   {
+    "date": "2025-11-03",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "sessions": 9
+   },
+   {
+    "date": "2025-11-10",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "sessions": 4
+   },
+   {
+    "date": "2025-11-17",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "sessions": 3
+   },
+   {
+    "date": "2025-11-24",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "sessions": 5
+   },
+   {
+    "date": "2025-12-01",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "sessions": 8
+   },
+   {
+    "date": "2025-11-03",
+    "source": "google",
+    "medium": "cpc",
+    "ref": null,
+    "sessions": 4
+   }
+  ],
+  "events": [
+   {
+    "date": "2025-10-21",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "event": "click_to_call",
+    "sessions": 2
+   },
+   {
+    "date": "2025-11-11",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "event": "click_to_call",
+    "sessions": 1
+   },
+   {
+    "date": "2025-11-26",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "event": "click_to_call",
+    "sessions": 3
+   },
+   {
+    "date": "2025-10-22",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "event": "text_cta_click",
+    "sessions": 1
+   },
+   {
+    "date": "2025-11-13",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "event": "text_cta_click",
+    "sessions": 1
+   },
+   {
+    "date": "2025-11-27",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "event": "text_cta_click",
+    "sessions": 2
+   },
+   {
+    "date": "2025-11-27",
+    "source": "chatgpt.com",
+    "medium": "referral",
+    "ref": "chatgpt",
+    "event": "generate_lead",
+    "sessions": 2
+   },
+   {
+    "date": "2025-10-09",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "event": "click_to_call",
+    "sessions": 1
+   },
+   {
+    "date": "2025-10-23",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "event": "click_to_call",
+    "sessions": 1
+   },
+   {
+    "date": "2025-11-19",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "event": "click_to_call",
+    "sessions": 1
+   },
+   {
+    "date": "2025-11-06",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "event": "text_cta_click",
+    "sessions": 2
+   },
+   {
+    "date": "2025-10-31",
+    "source": "google",
+    "medium": "organic",
+    "ref": "google",
+    "event": "generate_lead",
+    "sessions": 1
+   }
+  ]
+ },
+ "agents": {
+  "start": "2025-10-10",
+  "end": "2025-11-15",
+  "requests": 0,
+  "skipped_lines": 0,
+  "days": [
+   {
+    "date": "2025-10-10",
+    "agent": "bingbot",
+    "total": 26,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-10",
+    "agent": "chatgpt-user",
+    "total": 29,
+    "home": 27,
+    "deep": 2,
+    "files": 0
+   },
+   {
+    "date": "2025-10-10",
+    "agent": "googlebot",
+    "total": 20,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-10",
+    "agent": "gptbot",
+    "total": 8,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-10",
+    "agent": "meta-externalagent",
+    "total": 26,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-10",
+    "agent": "oai-searchbot",
+    "total": 412,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-13",
+    "agent": "bingbot",
+    "total": 195,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-13",
+    "agent": "chatgpt-user",
+    "total": 222,
+    "home": 204,
+    "deep": 18,
+    "files": 0
+   },
+   {
+    "date": "2025-10-13",
+    "agent": "claudebot",
+    "total": 128,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-13",
+    "agent": "googlebot",
+    "total": 61,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-13",
+    "agent": "gptbot",
+    "total": 20,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-13",
+    "agent": "meta-externalagent",
+    "total": 1,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-13",
+    "agent": "oai-searchbot",
+    "total": 474,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-13",
+    "agent": "perplexitybot",
+    "total": 5,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-14",
+    "agent": "chatgpt-user",
+    "total": 3,
+    "home": 0,
+    "deep": 0,
+    "files": 3
+   },
+   {
+    "date": "2025-10-20",
+    "agent": "bingbot",
+    "total": 382,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-20",
+    "agent": "chatgpt-user",
+    "total": 345,
+    "home": 330,
+    "deep": 15,
+    "files": 0
+   },
+   {
+    "date": "2025-10-20",
+    "agent": "claudebot",
+    "total": 30,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-20",
+    "agent": "googlebot",
+    "total": 58,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-20",
+    "agent": "gptbot",
+    "total": 25,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-20",
+    "agent": "meta-externalagent",
+    "total": 227,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-20",
+    "agent": "oai-searchbot",
+    "total": 476,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-20",
+    "agent": "perplexitybot",
+    "total": 3,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-27",
+    "agent": "bingbot",
+    "total": 57,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-27",
+    "agent": "chatgpt-user",
+    "total": 235,
+    "home": 235,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-27",
+    "agent": "googlebot",
+    "total": 196,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-27",
+    "agent": "gptbot",
+    "total": 33,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-10-31",
+    "agent": "chatgpt-user",
+    "total": 2,
+    "home": 0,
+    "deep": 2,
+    "files": 0
+   },
+   {
+    "date": "2025-10-31",
+    "agent": "oai-searchbot",
+    "total": 119,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-11-02",
+    "agent": "chatgpt-user",
+    "total": 1,
+    "home": 0,
+    "deep": 1,
+    "files": 0
+   },
+   {
+    "date": "2025-11-02",
+    "agent": "oai-searchbot",
+    "total": 113,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-11-03",
+    "agent": "bingbot",
+    "total": 46,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-11-03",
+    "agent": "chatgpt-user",
+    "total": 280,
+    "home": 269,
+    "deep": 11,
+    "files": 0
+   },
+   {
+    "date": "2025-11-03",
+    "agent": "googlebot",
+    "total": 144,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-11-03",
+    "agent": "gptbot",
+    "total": 26,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-11-03",
+    "agent": "oai-searchbot",
+    "total": 3428,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-11-10",
+    "agent": "bingbot",
+    "total": 146,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-11-10",
+    "agent": "chatgpt-user",
+    "total": 133,
+    "home": 127,
+    "deep": 6,
+    "files": 0
+   },
+   {
+    "date": "2025-11-10",
+    "agent": "googlebot",
+    "total": 117,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-11-10",
+    "agent": "gptbot",
+    "total": 14,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-11-10",
+    "agent": "oai-searchbot",
+    "total": 2704,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   },
+   {
+    "date": "2025-11-10",
+    "agent": "perplexitybot",
+    "total": 4,
+    "home": 0,
+    "deep": 0,
+    "files": 0
+   }
+  ]
+ }
+}

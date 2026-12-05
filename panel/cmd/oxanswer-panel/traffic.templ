@@ -1,0 +1,117 @@
+package main
+
+import (
+	"fmt"
+	"github.com/anatolykoptev/go-panel/components"
+)
+
+// TrafficPage is the AI traffic screen: what AI assistants bring to the company, by week or month.
+templ TrafficPage(vm VM) {
+	{{ tv := trafficModel(vm.Traffic, vm.Params.Get("by")) }}
+	<section id="oxa-traffic" style="display:flex;flex-direction:column;gap:28px;max-width:1400px">
+		<div style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between">
+			<h3 class="detail-section-title" style="margin:0">AI traffic</h3>
+			<div class="oxa-row">
+				<a class={ chipClass(tv.By == "week") } href={ templ.URL(withRun(vm, vm.CBase+"/traffic/?by=week")) } aria-current?={ tv.By == "week" }>By week</a>
+				<a class={ chipClass(tv.By == "month") } href={ templ.URL(withRun(vm, vm.CBase+"/traffic/?by=month")) } aria-current?={ tv.By == "month" }>By month</a>
+			</div>
+		</div>
+		if tv.ListErr != "" {
+			@components.NoticeView(components.Notice{Level: components.NoticeDanger, Text: tv.ListErr})
+		} else {
+			if tv.GA4.OK {
+				<div>
+					if len(tv.HeadCells) > 0 {
+						@components.KPIStrip(tv.HeadCells)
+					} else {
+						<div class="oxa-title">{ tv.Headline }</div>
+					}
+					<div class="oxa-meta" title={ tv.HeadlineMeta }>{ tv.HeadShort }</div>
+				</div>
+				<div class="oxa-panel">
+					<h4 class="detail-section-title">People sent by AI assistants</h4>
+					@trafficTable("Source", tv.Periods, tv.People, periodNote(tv.By))
+					if sess, _, ok, _ := weeklyCharts(vm.Traffic); ok {
+						@BarChart(sess)
+					}
+				</div>
+				<div class="oxa-panel">
+					<h4 class="detail-section-title">Contact taps from them</h4>
+					<div class="oxa-meta">A tap opens the phone; connected calls are not tracked. One visit can count in two rows.</div>
+					if tv.ContactsEmpty {
+						<div class="oxa-meta">No contacts from these sources in the window.</div>
+					} else {
+						@trafficTable("Source and action", tv.Periods, tv.Contacts, periodNote(tv.By))
+					}
+				</div>
+				@cookieLine(tv)
+				<div class="oxa-meta oxa-iw" title="A week or month marked partial lies partly outside this window.">@Icon(IcClock, "analytics window")<span>{ tv.GA4Short } · pulled { tv.PulledGA4 }</span></div>
+			} else {
+				<div class="oxa-panel">
+					<h4 class="detail-section-title">People sent by AI assistants, and the contacts from them</h4>
+					@components.NoticeView(components.Notice{Level: components.NoticeMuted, Text: tv.GA4.Message})
+					@cookieLine(tv)
+				</div>
+			}
+			<div class="oxa-panel">
+				<h4 class="detail-section-title">{ tv.AgentsTitle }</h4>
+				if tv.Log.OK {
+					<div class="oxa-meta">From the access log, by declared agent name.</div>
+					@trafficTable("Agent", tv.AgentPeriods, tv.AgentRows, periodNote(tv.By))
+					if _, fetch, _, ok := weeklyCharts(vm.Traffic); ok {
+						@BarChart(fetch)
+					}
+					<div class="oxa-meta oxa-iw">@Icon(IcClock, "access log window")<span>{ tv.LogShort } · pulled { tv.PulledLog } · no addresses kept</span></div>
+				} else {
+					@components.NoticeView(components.Notice{Level: components.NoticeMuted, Text: tv.Log.Message})
+				}
+			</div>
+		}
+	</section>
+}
+
+// cookieLine keeps the consent caveat (the real numbers are at least these) with a cookie icon.
+templ cookieLine(tv TrafficView) {
+	<div class="oxa-meta oxa-iw">@Icon(IcCookie, "")<span>{ tv.CookieNote }</span></div>
+}
+
+templ trafficTable(first string, ps []period, rows []trafficRow, colNote string) {
+	<div style="overflow-x:auto">
+		<table class="crm-table crm-table--static">
+			<thead>
+				<tr>
+					<th style="white-space:nowrap">{ first }</th>
+					<th style="white-space:nowrap">Last 30 days</th>
+					for _, p := range ps {
+						<th title={ colNote }>
+							{ p.Label }
+							if p.Partial {
+								<div class="oxa-meta">@Icon(IcCircleDashed, "partial: lies partly outside the window")</div>
+							}
+						</th>
+					}
+					<th>In window</th>
+				</tr>
+			</thead>
+			<tbody>
+				for _, r := range rows {
+					<tr>
+						<td style="white-space:nowrap">
+							{ r.Label }
+							if r.Note != "" {
+								<div class="oxa-meta">{ r.Note }</div>
+							}
+						</td>
+						<td>
+							<span class="oxa-row"><strong>{ fmt.Sprint(r.Last30) }</strong>@components.Sparkline(r.Vals)</span>
+						</td>
+						for _, n := range r.Vals {
+							<td>{ fmt.Sprint(n) }</td>
+						}
+						<td>{ fmt.Sprint(r.Total) }</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}

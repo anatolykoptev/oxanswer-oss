@@ -1,0 +1,14 @@
+package main
+
+import (
+	"github.com/anatolykoptev/go-panel/components"
+)
+
+templ BaselineOverview(vm VM) {
+	<section class="oxa-panel" style="max-width:900px">
+		<h1 class="oxa-h1">{ headline(vm.Run) }</h1>
+		@components.NoticeView(components.Notice{Level: components.NoticeInfo, Title: "Different protocol", Text: "One person pasted each question into the ChatGPT app once. The API checks use four engines, repeated runs and a set location, so the two are not one series and no change is computed between them."})
+		<div class="oxa-meta">{ vm.Run.metaLine() }</div>
+	</section>
+}
+

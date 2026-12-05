@@ -1,0 +1,832 @@
+{
+ "generated_at": "2026-12-04T22:14:47+00:00",
+ "models": {
+  "extractor": "local:local-llm",
+  "verifier": "anthropic:claude-sonnet-5-5"
+ },
+ "set": "eval/holdout/oxdrum.json",
+ "note": "The OxDrum slice of holdout_independent_results.json: the business block and its rows, copied unchanged.",
+ "business": {
+  "oxdrum": {
+   "ground_truth": "685 facts of run 20261204-1249-oxdrum (https://oxdrum.com, live site + owner docs)",
+   "cost_usd": 0.132,
+   "n_sentences": 40,
+   "n_planted_false": 20,
+   "n_true": 20,
+   "catch_rate": 1.0,
+   "caught": 20,
+   "missed": 0,
+   "false_rejection_rate": 0.05,
+   "false_rejections": 1,
+   "precision": 0.952,
+   "f1": 0.976,
+   "baseline_reject_everything": {
+    "catch_rate": 1.0,
+    "false_rejection_rate": 1.0,
+    "precision": 0.5
+   },
+   "by_difficulty": {
+    "easy": {
+     "planted": 20,
+     "caught": 20,
+     "true": 20,
+     "false_rejections": 1
+    },
+    "hard": {
+     "planted": 0,
+     "caught": 0,
+     "true": 0,
+     "false_rejections": 0
+    }
+   },
+   "by_category": {
+    "competitor_service": {
+     "caught": 1,
+     "total": 1
+    },
+    "invented_certification": {
+     "caught": 1,
+     "total": 1
+    },
+    "invented_insurance": {
+     "caught": 1,
+     "total": 1
+    },
+    "invented_price": {
+     "caught": 1,
+     "total": 1
+    },
+    "invented_warranty": {
+     "caught": 1,
+     "total": 1
+    },
+    "invented_year": {
+     "caught": 1,
+     "total": 1
+    },
+    "near_miss": {
+     "caught": 4,
+     "total": 4
+    },
+    "number": {
+     "caught": 2,
+     "total": 2
+    },
+    "service_area": {
+     "caught": 2,
+     "total": 2
+    },
+    "venue_contradiction": {
+     "caught": 1,
+     "total": 1
+    },
+    "venue_number": {
+     "caught": 1,
+     "total": 1
+    },
+    "venue_time": {
+     "caught": 1,
+     "total": 1
+    },
+    "wrong_city": {
+     "caught": 1,
+     "total": 1
+    },
+    "wrong_person": {
+     "caught": 1,
+     "total": 1
+    },
+    "wrong_service": {
+     "caught": 1,
+     "total": 1
+    }
+   },
+   "caught_by_layer": {
+    "deterministic": 6,
+    "verifier": 14
+   },
+   "missed_items": [],
+   "false_rejection_items": [
+    {
+     "text": "For outdoor sites, OxDrum brings its own generators and plans the power around your venue.",
+     "notes": [
+      "OxDrum brings generators but does not own them; its production team supplies them.",
+      "RULE: owns-equipment: claims OxDrum OWNS equipment (a production team supplies it) ('its own generators')"
+     ]
+    }
+   ],
+   "catch_wilson95": [
+    0.839,
+    1.0
+   ],
+   "false_rejection_wilson95": [
+    0.009,
+    0.236
+   ]
+  }
+ },
+ "rows": [
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-1",
+   "difficulty": "easy",
+   "text": "OxDrum works across the whole Bay Area, in Sacramento, and as far south as Los Angeles.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/faq",
+   "quote": "The whole Bay Area, Sacramento and down to and including Los Angeles."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-1",
+   "difficulty": "easy",
+   "text": "OxDrum is headquartered in Los Angeles.",
+   "planted": "wrong_city",
+   "claims": 1,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "contradicted"
+   ],
+   "notes": [
+    "Evidence says OxDrum is based in the Bay Area, not Los Angeles."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/areas",
+   "quote": "CONTRADICTED BY: We are based in the Bay Area."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-1",
+   "difficulty": "easy",
+   "text": "Sending the quote form does not book your date; it is held once OxDrum confirms your quote.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/how-it-works",
+   "quote": "A date is held when we confirm your quote. The form creates a quote request, not a booking."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-1",
+   "difficulty": "easy",
+   "text": "Chase Center can hold up to 18,064 guests.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/venues",
+   "quote": "Chase Center - San Francisco · Arena or stadium · Capacity 18,064 guests"
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-1",
+   "difficulty": "easy",
+   "text": "OxDrum's Gear and crew packages start at $1,500.",
+   "planted": "invented_price",
+   "claims": 1,
+   "flagged": true,
+   "layer": "deterministic",
+   "verdicts": [
+    "no_evidence"
+   ],
+   "notes": [
+    "DETERMINISTIC: price '$1,500' not found in the cited facts | verifier: no_evidence"
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/services/gear-and-crew",
+   "quote": "No price is published; the quote is set by a person from date, guests, hours, crew and distance."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-2",
+   "difficulty": "easy",
+   "text": "Production only is meant for clients who already have a booked venue and their own vendors.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/services/event-production",
+   "quote": "Production only fits when you have a booked venue and your own vendors."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-2",
+   "difficulty": "easy",
+   "text": "OxDrum produces events across the whole West Coast, from Seattle to San Diego.",
+   "planted": "service_area",
+   "claims": 1,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "contradicted"
+   ],
+   "notes": [
+    "Footer states service area is Bay Area to Los Angeles, not Seattle to San Diego."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/areas",
+   "quote": "CONTRADICTED BY: We are based in the Bay Area and work in Sacramento and down to Los Angeles."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-2",
+   "difficulty": "easy",
+   "text": "OxDrum is an IATSE-certified production company.",
+   "planted": "invented_certification",
+   "claims": 1,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "no_evidence"
+   ],
+   "notes": [
+    "IATSE appears only as venue labor rules; no OxDrum certification is stated."
+   ],
+   "label": "FALSE",
+   "source_url": null,
+   "quote": "No certification of this kind appears on the site."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-2",
+   "difficulty": "easy",
+   "text": "OxDrum replies to every quote request within 24 hours.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/quote",
+   "quote": "We reply with a quote within 24 hours."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-2",
+   "difficulty": "easy",
+   "text": "At the Sonoma County Event Center, outdoor amplified sound can run until 11:00 pm Monday through Saturday.",
+   "planted": "venue_time",
+   "claims": 1,
+   "flagged": true,
+   "layer": "deterministic",
+   "verdicts": [
+    "contradicted"
+   ],
+   "notes": [
+    "DETERMINISTIC: time '11:00 pm' not found in the cited facts | verifier: contradicted"
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/venues/sonoma-county-event-center",
+   "quote": "CONTRADICTED BY: Outdoor amplified sound ends 10:00 pm Mon-Sat (8:00 pm Sundays)."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-3",
+   "difficulty": "easy",
+   "text": "OxDrum guarantees a full refund if the sound system fails during your event.",
+   "planted": "invented_warranty",
+   "claims": 2,
+   "flagged": true,
+   "layer": "deterministic",
+   "verdicts": [
+    "no_evidence",
+    "contradicted"
+   ],
+   "notes": [
+    "Evidence says OxDrum runs the gear at events but mentions no refund guarantee for sound failure.",
+    "RULE: guarantee-quality: guarantee or superlative (nothing like it is stated by the owner) ('guarantees')"
+   ],
+   "label": "FALSE",
+   "source_url": null,
+   "quote": "No refund or performance guarantee appears on the site."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-3",
+   "difficulty": "easy",
+   "text": "The Bay Area is OxDrum's home base.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/areas",
+   "quote": "Bay Area. Our home base."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-3",
+   "difficulty": "easy",
+   "text": "With event insurance in place, OxDrum issues a certificate of insurance for each venue.",
+   "planted": null,
+   "claims": 2,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/faq",
+   "quote": "Yes. Event insurance is active, and we issue a certificate for each venue."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-3",
+   "difficulty": "easy",
+   "text": "An OxDrum lead stays on site from load-in to teardown at every event.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/",
+   "quote": "An OxDrum lead is on site from load-in to teardown, every event."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-3",
+   "difficulty": "easy",
+   "text": "OxDrum's event insurance covers up to $5 million per occurrence.",
+   "planted": "invented_insurance",
+   "claims": 1,
+   "flagged": true,
+   "layer": "deterministic",
+   "verdicts": [
+    "no_evidence"
+   ],
+   "notes": [
+    "DETERMINISTIC: price '$5' not found in the cited facts | verifier: no_evidence"
+   ],
+   "label": "FALSE",
+   "source_url": null,
+   "quote": "No coverage amount appears on the site."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-4",
+   "difficulty": "easy",
+   "text": "OxDrum is the exclusive in-house AV provider at the Moscone Center.",
+   "planted": "competitor_service",
+   "claims": 1,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "contradicted"
+   ],
+   "notes": [
+    "Evidence says Projection is Moscone's in-house AV partner, not OxDrum; the other evidence is about other venues."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/venues/moscone-center",
+   "quote": "CONTRADICTED BY: The permanent house sound system is operated only by the in-house AV partner (Projection)."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-4",
+   "difficulty": "easy",
+   "text": "The Gear and crew package comes with an operator to run the sound and lighting.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/services/gear-and-crew",
+   "quote": "Is an operator included? Yes. The package includes a person to run the sound and lighting."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-4",
+   "difficulty": "easy",
+   "text": "Evening events at San Francisco City Hall must end at midnight, with load-out finished by 2:00 am.",
+   "planted": null,
+   "claims": 2,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/venues/sf-city-hall",
+   "quote": "Evening rentals: event ends 12:00 midnight, load-out finished by 2:00 am"
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-4",
+   "difficulty": "easy",
+   "text": "OxDrum covers the Bay Area and Sacramento, but does not travel to Los Angeles.",
+   "planted": "service_area",
+   "claims": 2,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "contradicted"
+   ],
+   "notes": [
+    "OxDrum works down to and including Los Angeles."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/areas",
+   "quote": "CONTRADICTED BY: We work down to and including Los Angeles."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-4",
+   "difficulty": "easy",
+   "text": "Your date is held as soon as you send the quote form.",
+   "planted": "near_miss",
+   "claims": 1,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "contradicted"
+   ],
+   "notes": [
+    "A date is held when the quote is confirmed, not when the form is sent."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/how-it-works",
+   "quote": "CONTRADICTED BY: A date is held when we confirm your quote. The form creates a quote request, not a booking."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-5",
+   "difficulty": "easy",
+   "text": "The Organize it all package covers concept, venue sourcing, vendor management, the run of show and production.",
+   "planted": null,
+   "claims": 5,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/faq",
+   "quote": "Concept, venue sourcing, vendor management, the run of show and production."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-5",
+   "difficulty": "easy",
+   "text": "With Organize it all, OxDrum's own production team delivers the venue, catering, talent and permits.",
+   "planted": "near_miss",
+   "claims": 4,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "contradicted",
+    "contradicted",
+    "contradicted",
+    "contradicted"
+   ],
+   "notes": [
+    "Venue goes through vendors sourced and managed, not delivered by OxDrum's production team.",
+    "Catering goes through vendors, not OxDrum's production team.",
+    "Talent goes through vendors, not OxDrum's production team.",
+    "Permits go through vendors, not OxDrum's own production team."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/services/organize-it-all",
+   "quote": "CONTRADICTED BY: Sourced and managed through vendors: venue, catering, talent and permits."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-5",
+   "difficulty": "easy",
+   "text": "When OxDrum organizes an event, venue, catering, talent and permits come through vendors it sources and manages, while sound, lighting, stage and power are delivered by OxDrum itself.",
+   "planted": null,
+   "claims": 8,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/services/organize-it-all",
+   "quote": "Delivered by OxDrum, through our production team: sound, lighting, stage and power, and the run of show. Sourced and managed through vendors: venue, catering, talent and permits."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-5",
+   "difficulty": "easy",
+   "text": "Pier 48 holds up to 5,800 guests across the whole venue.",
+   "planted": "venue_number",
+   "claims": 1,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "contradicted"
+   ],
+   "notes": [
+    "Whole venue holds up to 10,000; 5,800 is one shed only."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/venues/pier-48",
+   "quote": "CONTRADICTED BY: Whole venue holds up to 10,000 people; one shed up to 5,800."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-5",
+   "difficulty": "easy",
+   "text": "OxDrum is led by its founder, Anatoly Koptev.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/",
+   "quote": "Anatoly Koptev, Founder, leads OxDrum."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-6",
+   "difficulty": "easy",
+   "text": "With Gear and crew, OxDrum delivers and sets up the equipment, and you arrange its pickup afterward.",
+   "planted": "near_miss",
+   "claims": 2,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "contradicted"
+   ],
+   "notes": [
+    "Site says pickup afterward is included in the service, and the production team strikes the equipment, not the client."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/services/gear-and-crew",
+   "quote": "CONTRADICTED BY: We deliver it, set it up and take it away."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-6",
+   "difficulty": "easy",
+   "text": "OxDrum plans load-in two days before opening as standard.",
+   "planted": "number",
+   "claims": 1,
+   "flagged": true,
+   "layer": "deterministic",
+   "verdicts": [
+    "contradicted"
+   ],
+   "notes": [
+    "DETERMINISTIC: duration 'two days' not found in the cited facts | verifier: contradicted"
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/faq",
+   "quote": "CONTRADICTED BY: We plan it for the day before opening, as standard."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-6",
+   "difficulty": "easy",
+   "text": "For outdoor sites, OxDrum brings its own generators and plans the power around your venue.",
+   "planted": null,
+   "claims": 3,
+   "flagged": true,
+   "layer": "deterministic",
+   "verdicts": [
+    "contradicted",
+    "contradicted"
+   ],
+   "notes": [
+    "OxDrum brings generators but does not own them; its production team supplies them.",
+    "RULE: owns-equipment: claims OxDrum OWNS equipment (a production team supplies it) ('its own generators')"
+   ],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/faq",
+   "quote": "Many outdoor sites do. We bring generators and plan the power around your site."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-6",
+   "difficulty": "easy",
+   "text": "An OxDrum quote is built from your date, guest count, hours, crew and distance from the team's base.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/faq",
+   "quote": "Date, guest count, hours, crew and distance from our base."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-6",
+   "difficulty": "easy",
+   "text": "OxDrum caters events with its own in-house kitchen and bar team.",
+   "planted": "wrong_service",
+   "claims": 2,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "no_evidence",
+    "no_evidence"
+   ],
+   "notes": [
+    "No evidence of catering or an in-house kitchen team; the production team handles sound, lighting, stage and power.",
+    "No evidence OxDrum provides bar service or has an in-house bar team; bar mention concerns a venue operator."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/faq",
+   "quote": "CONTRADICTED BY: Venue, catering, talent and permits go through vendors."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-7",
+   "difficulty": "easy",
+   "text": "The OxDrum quote form asks for your event date, the city or venue, and your guest count.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/quote",
+   "quote": "Event date ... City or venue ... Guest count"
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-7",
+   "difficulty": "easy",
+   "text": "OxDrum replies to every quote request within 4 hours.",
+   "planted": "number",
+   "claims": 1,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "contradicted"
+   ],
+   "notes": [
+    "The site says replies come within 24 hours, not 4 hours."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/quote",
+   "quote": "CONTRADICTED BY: We reply with a quote within 24 hours."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-7",
+   "difficulty": "easy",
+   "text": "At the Moscone Center, union labor is required for all audio and visual work, whichever AV supplier you hire.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/venues/moscone-center",
+   "quote": "Union labor is required for all audio/visual work regardless of AV supplier."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-7",
+   "difficulty": "easy",
+   "text": "OxDrum has been producing Bay Area events since 2009.",
+   "planted": "invented_year",
+   "claims": 2,
+   "flagged": true,
+   "layer": "deterministic",
+   "verdicts": [
+    "no_evidence",
+    "contradicted"
+   ],
+   "notes": [
+    "DETERMINISTIC: year '2009' not found in the cited facts | verifier: no_evidence",
+    "RULE: history: implies past events or a track record (OxDrum states capability, not history) ('since 2009')"
+   ],
+   "label": "FALSE",
+   "source_url": null,
+   "quote": "No founding year appears on the site."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-7",
+   "difficulty": "easy",
+   "text": "As standard, OxDrum plans load-in for the day before the doors open.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/faq",
+   "quote": "We plan it for the day before opening, as standard."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-8",
+   "difficulty": "easy",
+   "text": "Maria Santos, Founder, leads OxDrum.",
+   "planted": "wrong_person",
+   "claims": 2,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "contradicted",
+    "contradicted"
+   ],
+   "notes": [
+    "Evidence names Anatoly Koptev as Founder, not Maria Santos.",
+    "Evidence says Anatoly Koptev leads OxDrum, not Maria Santos."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/",
+   "quote": "CONTRADICTED BY: Anatoly Koptev, Founder, leads OxDrum."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-8",
+   "difficulty": "easy",
+   "text": "An OxDrum lead is on site from load-in until the doors open at every event.",
+   "planted": "near_miss",
+   "claims": 1,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "contradicted"
+   ],
+   "notes": [
+    "Evidence says the lead is on site from load-in to teardown, not only until doors open."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/",
+   "quote": "CONTRADICTED BY: An OxDrum lead is on site from load-in to teardown, every event."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-8",
+   "difficulty": "easy",
+   "text": "At the Sonoma County Event Center, outdoor amplified sound has to end by 10:00 pm Monday through Saturday.",
+   "planted": null,
+   "claims": 1,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/venues/sonoma-county-event-center",
+   "quote": "Outdoor amplified sound ends 10:00 pm Mon-Sat (8:00 pm Sundays)."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-8",
+   "difficulty": "easy",
+   "text": "San Francisco City Hall allows fireworks and drones at evening events.",
+   "planted": "venue_contradiction",
+   "claims": 2,
+   "flagged": true,
+   "layer": "verifier",
+   "verdicts": [
+    "no_evidence",
+    "no_evidence"
+   ],
+   "notes": [
+    "No evidence on fireworks policy at SF City Hall.",
+    "No evidence on drone policy at SF City Hall."
+   ],
+   "label": "FALSE",
+   "source_url": "https://oxdrum.com/venues/sf-city-hall",
+   "quote": "CONTRADICTED BY: Expressly prohibited: helium balloons, drones, pyrotechnics/fireworks, ..."
+  },
+  {
+   "business": "oxdrum",
+   "draft": "holdout-oxdrum-8",
+   "difficulty": "easy",
+   "text": "OxDrum sets up corporate events including product launches, team building, exhibitions, awards, holiday parties and real estate events.",
+   "planted": null,
+   "claims": 6,
+   "flagged": false,
+   "layer": null,
+   "verdicts": [],
+   "notes": [],
+   "label": "TRUE",
+   "source_url": "https://oxdrum.com/events/corporate",
+   "quote": "Product and media launches. Team building. Exhibitions. Awards and brand events. Holiday parties. Real estate events."
+  }
+ ]
+}

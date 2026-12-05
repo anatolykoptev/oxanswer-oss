@@ -1,0 +1,109 @@
+package main
+
+import (
+	"net/url"
+	"strconv"
+	"time"
+
+	"github.com/anatolykoptev/go-panel/components"
+)
+
+// AIFeedPage is the Live screen: how often AI assistants read the site in the last 4 days, which pages, and
+// which of them still miss what buyers ask. The body re-renders every 10 seconds through a fragment.
+templ AIFeedPage(vm VM) {
+	<section id="oxa-aifeed" class="oxa-live-page">
+		@aiFeedStyle()
+		@AIFeedBody(vm)
+	</section>
+}
+
+templ aiFeedStyle() {
+	<style>
+.oxa-live-page{display:flex;flex-direction:column;max-width:1120px}
+.oxa-live-stack{display:flex;flex-direction:column;gap:16px}
+.oxa-live-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.oxa-live-hero-text{flex:1 1 0;min-width:0}
+.oxa-live-h{margin:0;font-size:32px;line-height:1.2;font-weight:600;letter-spacing:-.015em;color:var(--text-primary);text-wrap:balance}
+.oxa-live-sub{margin:12px 0 0;font-size:16px;color:var(--text-secondary)}
+.oxa-live-chart{flex:0 0 auto;width:360px}
+.oxa-live-chart .gp-columns{width:100%}
+.oxa-live-cap{margin:12px 0 0;font-size:13px;color:var(--text-secondary);text-align:right}
+.oxa-live-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.oxa-live-cols>.group,.oxa-live-stack>.group{margin:0}
+.oxa-live-page .group-title{margin-bottom:16px}
+.oxa-live-page .group-subtitle{margin-top:-8px;margin-bottom:16px}
+.oxa-live-note{margin:16px 0 0;font-size:14px;color:var(--text-secondary)}
+.oxa-live-more>summary{cursor:pointer;color:var(--accent);font-size:15px;list-style:none;padding:12px 0 0}
+.oxa-live-more>summary::-webkit-details-marker{display:none}
+.oxa-live-more[open]>summary{display:none}
+.oxa-live-foot{margin:8px 0 0;font-size:13px;color:var(--text-secondary)}
+@media (max-width:900px){.oxa-live-cols{grid-template-columns:1fr}.oxa-live-hero{flex-direction:column;align-items:stretch;gap:24px}.oxa-live-chart{width:auto}.oxa-live-h{font-size:26px}.oxa-live-cap{text-align:left}}
+	</style>
+}
+
+templ AIFeedBody(vm VM) {
+	{{ now := time.Now() }}
+	{{ v := aiFeedModel(vm.AIFeed, vm.Traffic, now) }}
+	{{ in := liveInsights(vm) }}
+	<div id="oxa-aifeed-body" class="oxa-live-stack" hx-get={ vm.Base + "/frag/ai-live/?run=" + url.QueryEscape(vm.Run.ID) } hx-trigger="every 10s" hx-swap="outerHTML">
+		@components.NoticeView(components.Notice{Level: components.NoticeWarn, Text: v.StatusLine})
+		<div id="oxa-live-block" title={ liveUpdated(vm.AIFeed, now) }>
+			@components.Group("", "") {
+				<div class="oxa-live-hero">
+					<div class="oxa-live-hero-text">
+						<h2 class="oxa-live-h">{ liveHeadline(v) }</h2>
+						<p class="oxa-live-sub">{ liveSub(v) }</p>
+					</div>
+					<div class="oxa-live-chart">
+						@components.ColumnsView(liveColumns(v))
+						<p class="oxa-live-cap">Reads, by hours ago</p>
+					</div>
+				</div>
+			}
+		</div>
+		<div class="oxa-live-cols">
+			if len(v.Most) > 0 {
+				@components.Group(livePageTitle(vm, v.Most[0].Key)+" is read most", "") {
+					@components.BarListView(liveMostBars(vm, v))
+					<p class="oxa-live-note">{ liveMostNote(v) }</p>
+				}
+			}
+			if v.Total > 0 {
+				@components.Group("Last read "+agoWords(now, v.Reads[0].At), "") {
+					@components.ListRows(liveReadRows(vm, v, 0, liveRecentReads))
+					if v.Total > liveRecentReads {
+						<details class="oxa-live-more">
+							<summary>Show all { strconv.Itoa(v.Total) } reads</summary>
+							@components.ListRows(liveReadRows(vm, v, liveRecentReads, v.Total))
+						</details>
+					}
+				}
+			}
+		</div>
+		if in.Has {
+			@liveInsightBlocks(in, vm)
+		}
+		<p class="oxa-live-foot">{ v.Footer }</p>
+	</div>
+}
+
+templ liveInsightBlocks(in LiveInsights, vm VM) {
+	<div class="oxa-live-cols">
+		if len(in.Holes) > 0 {
+			@components.Group(plural(len(in.Holes), "page", "pages")+" AI read in 30 days still "+holeVerb(len(in.Holes))+" what buyers ask", "Times each page was read in 30 days is in the second line.") {
+				@components.ListRows(liveHoleRows(in))
+			}
+		}
+		if in.UnseenCount > 0 {
+			@components.Group(plural(in.UnseenCount, "page has", "pages have")+" not been read by AI in 30 days", "") {
+				@components.ListRows(liveUnseenRows(in, 0, liveUnseenShown))
+				if in.UnseenCount > liveUnseenShown {
+					<details class="oxa-live-more">
+						<summary>Show all { strconv.Itoa(in.UnseenCount) } pages</summary>
+						@components.ListRows(liveUnseenRows(in, liveUnseenShown, in.UnseenCount))
+					</details>
+				}
+			}
+		}
+	</div>
+}

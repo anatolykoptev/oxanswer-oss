@@ -1,0 +1,138 @@
+package main
+
+import (
+	"fmt"
+	"github.com/anatolykoptev/go-panel/components"
+	"net/url"
+)
+
+templ InterviewPage(vm VM) {
+	@fxStyles()
+	@InterviewPanel(vm)
+}
+
+// InterviewPanel: questions that block a draft first, each with why we ask, the
+// evidence it came from, the drafts it unblocks and its answer form. The one
+// primary, Re-draft with answers, sits in a sticky footer.
+templ InterviewPanel(vm VM) {
+	{{ c := countInterview(vm.Run) }}
+	<section id="oxa-interview" class="fx-page">
+		<h3 class="detail-section-title">
+			Expert interview
+			if c.Total > 0 {
+				<span class="fx-count">{ c.Answered } of { c.Total } answered, { c.Blocking } unblock a draft</span>
+			}
+		</h3>
+		if c.Total == 0 {
+			<p class="fx-sub">Every draft in this run was written from facts already on the site. Nothing to ask.</p>
+		} else {
+			<div class="fx-qlist">
+				{{ shownOther := false }}
+				for i, q := range orderedQuestions(vm.Run) {
+					if i == 0 && q.Blocks {
+						<h4 class="fx-gtitle">Unblock a draft<span>{ c.Blocking }</span></h4>
+					}
+					if !q.Blocks && !shownOther {
+						{{ shownOther = true }}
+						<h4 class="fx-gtitle">Other questions<span>{ c.Total - c.Blocking }</span></h4>
+					}
+					@questionItem(vm, q)
+				}
+			</div>
+			@components.NoticeView(components.Notice{Level: components.NoticeDanger, Text: vm.Err["redraft"]})
+			<div class="fx-foot">
+				<div>
+					switch {
+						case c.Answered == 0:
+							<span class="fx-sub">Save at least one answer to re-draft.</span>
+						case c.Unblocked > 0:
+							<span class="fx-sub">{ plural(c.Answered, "answer", "answers") } saved. Re-drafting rewrites { plural(c.Unblocked, "draft", "drafts") }.</span>
+						default:
+							<span class="fx-sub">{ plural(c.Answered, "answer", "answers") } saved.</span>
+					}
+					@RedraftLine(vm)
+				</div>
+				<form hx-post={ vm.Base + "/do/redraft" } hx-target="#oxa-interview" hx-swap="outerHTML" hx-disabled-elt="find button">
+					<input type="hidden" name="_csrf" value={ vm.Token }/>
+					<input type="hidden" name="run" value={ vm.Run.ID }/>
+					switch {
+						case c.Answered == 0:
+							<button type="submit" class="btn btn-secondary" disabled>Re-draft with answers</button>
+						case vm.Redraft.State == "running":
+							<button type="submit" class="btn btn-secondary" disabled>Re-drafting…</button>
+						default:
+							<button type="submit" class="btn btn-primary">Re-draft with answers</button>
+					}
+				</form>
+			</div>
+		}
+	</section>
+}
+
+templ questionItem(vm VM, q Question) {
+	{{ a := answerFor(vm.Run, q.ID) }}
+	<form class="fx-q" id={ q.ID } hx-post={ vm.Base + "/do/answer" } hx-target="#oxa-interview" hx-swap="outerHTML" hx-disabled-elt="find button">
+		<input type="hidden" name="_csrf" value={ vm.Token }/>
+		<input type="hidden" name="run" value={ vm.Run.ID }/>
+		<input type="hidden" name="q" value={ q.ID }/>
+		<label class="detail-section-title" for={ "a-" + q.ID }>{ q.Question }</label>
+		if len(q.ActionIDs) > 0 {
+			<details class="fx-sub">
+				<summary class="oxa-iw">@Icon(IcListPlus, "")<span>{ fmt.Sprint(len(q.ActionIDs)) }</span><span class="oxa-iw-w">{ "unblocks " + qPlural(len(q.ActionIDs), "fix", "fixes") }</span></summary>
+				<ul class="oxa-list">
+					for _, id := range q.ActionIDs {
+						<li><a href={ templ.URL(vm.fixURL(id)) }>{ shorten(draftTitle(vm.Run, id), 70) }</a></li>
+					}
+				</ul>
+			</details>
+		}
+		if q.Why != "" {
+			<p class="fx-sub">{ q.Why }</p>
+		}
+		for _, p := range q.Provenance {
+			<div class="fx-prov">
+				if ls := quoteLines(p.Quote); len(ls) > 1 {
+					<ul class="fx-quote">
+						for _, l := range ls {
+							<li><q>{ l }</q></li>
+						}
+					</ul>
+				} else {
+					<q>{ p.Quote }</q>
+				}
+				<div>
+					if ic := provIcon(p.SourceKind); ic != "" {
+						<span class="oxa-iw">@Icon(ic, provLabel(p.SourceKind))</span>
+					} else {
+						{ provLabel(p.SourceKind) }
+					}
+					if isWebURL(p.URL) {
+						<a href={ safeURL(p.URL) } target="_blank" rel="noopener noreferrer">{ hostOf(p.URL) }</a>
+					}
+				</div>
+			</div>
+		}
+		<textarea id={ "a-" + q.ID } name="answer" class="pm7-input fx-ta" placeholder={ answerHint(q) } maxlength="4000">{ a.Answer }</textarea>
+		<div class="fx-actions">
+			<button type="submit" class="btn btn-secondary btn-sm">Save answer</button>
+			<span class="htmx-indicator fx-sub" role="status">Saving…</span>
+			if a.By != "" {
+				<span class="fx-sub">Saved by { byAt(a.By, a.At) }</span>
+			}
+		</div>
+		@components.NoticeView(components.Notice{Level: components.NoticeDanger, Text: vm.Err["answer:"+q.ID]})
+	</form>
+}
+
+templ RedraftLine(vm VM) {
+	<div id="oxa-redraft" hx-get={ vm.Base + "/frag/redraft/?run=" + url.QueryEscape(vm.Run.ID) } hx-trigger="every 3s" hx-swap="outerHTML" class="fx-sub">
+		switch vm.Redraft.State {
+			case "running":
+				Re-draft running; drafts update when it finishes.
+			case "done":
+				Re-draft finished. { vm.Redraft.Tail }
+			case "failed":
+				@components.NoticeView(components.Notice{Level: components.NoticeDanger, Text: "Re-draft failed: " + vm.Redraft.Tail})
+		}
+	</div>
+}

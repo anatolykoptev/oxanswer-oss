@@ -1,0 +1,21 @@
+{
+  "crawlability": {"robots_ai_bots": {}, "llms_txt": true, "sitemap": true, "bing_indexed": null, "schema_types": []},
+  "gaps": [
+    {"query_ids": [], "job": "Festival production company in the Bay Area", "why_competitor_wins": "competitors name stages, sound and power on one page",
+     "evidence_urls": [], "target_page_url": "https://oxdrum.com/events/festivals", "coverage": "PARTIAL"},
+    {"query_ids": [], "job": "Event AV production: sound, lighting and stage for planners with a venue", "why_competitor_wins": "competitors state what is included",
+     "evidence_urls": [], "target_page_url": "https://oxdrum.com/services/event-production", "coverage": "PARTIAL"},
+    {"query_ids": [], "job": "Quinceanera and private celebration production in the Bay Area", "why_competitor_wins": "no OxDrum page for the occasion",
+     "evidence_urls": [], "target_page_url": null, "coverage": "NONE"},
+    {"query_ids": [], "job": "Proof of past events", "why_competitor_wins": "competitors show portfolios", "evidence_urls": [], "target_page_url": null, "coverage": "NONE"}
+  ],
+  "actions": [
+    {"id": "ox-01-festivals", "kind": "extend", "title": "Extend the festivals page into the answer for 'festival production company Bay Area'", "job": "Festival production company in the Bay Area", "priority": 1, "expected_effect": "named for festival production queries"},
+    {"id": "ox-02-portfolio", "kind": "page", "title": "Add a portfolio of recent events with client logos", "job": "Proof of past events", "priority": 2, "expected_effect": "match competitors that show a track record"},
+    {"id": "ox-03-production-only", "kind": "extend", "title": "Extend Production only with what is included and how load-in works", "job": "Event AV production: sound, lighting and stage for planners with a venue", "priority": 3, "expected_effect": "named for AV production queries"},
+    {"id": "ox-04-quinceanera", "kind": "page", "title": "Quinceanera and private celebration production in the Bay Area", "job": "Quinceanera and private celebration production in the Bay Area", "priority": 4, "expected_effect": "named for private celebration queries"},
+    {"id": "ox-05-listing", "kind": "listing", "title": "Google Business Profile and PartySlate description", "job": "Third-party directory presence", "priority": 5, "expected_effect": "named from directories"},
+    {"id": "ox-06-faq-schema", "kind": "schema", "title": "FAQPage schema for the FAQ page", "job": "machine-readable answers", "priority": 6, "expected_effect": "retrieval"},
+    {"id": "ox-07-llms", "kind": "llms_txt", "title": "Refresh llms.txt with the new pages", "job": "index", "priority": 7, "expected_effect": "hygiene"}
+  ]
+}

@@ -1,0 +1,190 @@
+{
+ "version": "0.1.20261117",
+ "status_code": 20000,
+ "status_message": "Ok.",
+ "time": "2.7384 sec.",
+ "cost": 0.005899,
+ "tasks_count": 1,
+ "tasks_error": 0,
+ "tasks": [
+  {
+   "id": "12042036-3285-0612-0000-78d565dc72e9",
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "time": "2.7283 sec.",
+   "cost": 0.005899,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "ai_optimization",
+    "perplexity",
+    "llm_responses",
+    "live"
+   ],
+   "data": {
+    "api": "ai_optimization",
+    "function": "llm_responses",
+    "se": "perplexity",
+    "user_prompt": "Who does mobile Volvo coding in the Springfield area?",
+    "model_name": "sonar"
+   },
+   "result": [
+    {
+     "model_name": "sonar",
+     "input_tokens": 19,
+     "output_tokens": 280,
+     "reasoning_tokens": 0,
+     "web_search": true,
+     "money_spent": 0.005299,
+     "datetime": "2026-12-04 20:36:33 +00:00",
+     "items": [
+      {
+       "type": "message",
+       "sections": [
+        {
+         "type": "text",
+         "text": "Several providers advertise Volvo coding or programming in the Springfield area:\n\n- **Acme Garage \u2014 Rivertown:** Mobile auto electrical diagnostics, ECU programming, and coding. Serves Springfield, Riverside and the towns around them. Call or text **(415) 555-0100**.[1][5]\n- **Riverside Coding Co:** Offers local Volvo coding for recent model-year vehicles, plus Polestar models. The business also offers remote coding; confirm whether on-site mobile appointments are currently available.[2][3][9]\n- **Northgate Euro Garage:** Mobile European auto repair with Volvo factory-level diagnostics and electrical coding, serving Riverside and Lakewood. Call **(415) 555-0101**.[7][8]\n- **Harbor Mobile Mechanics / Lakeside Coding Co:** Listed as a mobile mechanic serving much of Lakewood, Riverside and Springfield; verify current availability and coding capabilities before booking.[6]\n\nFor strictly **mobile, in-person Volvo coding**, Acme Garage appears to be the clearest match. Confirm your Volvo\u2019s chassis, requested feature or module, and whether you need standard coding, ECU programming, or performance flashing.",
+         "annotations": [
+          {
+           "title": "Acme Garage \u00b7 Mobile Auto Electrical \u00b7 Rivertown",
+           "url": "https://acme-garage.test/",
+           "start_index": null,
+           "end_index": null,
+           "text": null
+          },
+          {
+           "title": "Volvo Coding Services | Riverside Coding Co",
+           "url": "https://www.riverside-coding.test/volvo-coding-services",
+           "start_index": null,
+           "end_index": null,
+           "text": null
+          },
+          {
+           "title": "Riverside Coding Co",
+           "url": "https://www.riverside-coding.test/sf-bay-area-volvo-coding/",
+           "start_index": null,
+           "end_index": null,
+           "text": null
+          },
+          {
+           "title": "Reviews",
+           "url": "https://www.riverside-coding.test/reviews/",
+           "start_index": null,
+           "end_index": null,
+           "text": null
+          },
+          {
+           "title": "Contact \u00b7 Rivertown - Acme Garage",
+           "url": "https://acme-garage.test/contact",
+           "start_index": null,
+           "end_index": null,
+           "text": null
+          },
+          {
+           "title": "Harbor Mobile Mechanics, Marlow, CA 94000, US - Directory",
+           "url": "https://directory.test/harbor-mobile-mechanics",
+           "start_index": null,
+           "end_index": null,
+           "text": null
+          },
+          {
+           "title": "Northgate Euro Garage | Mobile European Auto Repair \u2014 SF Bay ...",
+           "url": "https://northgate-euro.test/",
+           "start_index": null,
+           "end_index": null,
+           "text": null
+          },
+          {
+           "title": "Volvo Repair & Service \u2014 Mobile, Springfield area | Northgate Euro Garage",
+           "url": "https://northgate-euro.test/volvo/",
+           "start_index": null,
+           "end_index": null,
+           "text": null
+          },
+          {
+           "title": "Volvo Remote Coding",
+           "url": "https://www.riverside-coding.test/remote-coding-services/",
+           "start_index": null,
+           "end_index": null,
+           "text": null
+          },
+          {
+           "title": "Car Key Programming by KeyPro",
+           "url": "https://keypro.test/car-key-programming.html",
+           "start_index": null,
+           "end_index": null,
+           "text": null
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "fan_out_queries": null,
+     "search_results": [
+      {
+       "title": "Acme Garage \u00b7 Mobile Auto Electrical \u00b7 Rivertown",
+       "url": "https://acme-garage.test/",
+       "date": "2026-10-25 00:00:00 +00:00",
+       "snippet": "Acme Garage \u00b7 Mobile Auto Electrical \u00b7 Rivertown\n(415) 555-0100\n...\n# Warning lights, dead modules, battery drain? I find the exact fault, right at your car.\nVolvo Master Technician \u00b7 ASE Master Certified \u00b7 Volvo high-voltage trained \u00b7 16 years on Volvo electrics\n...\n## I'm a Volvo..."
+      },
+      {
+       "title": "Volvo Coding Services | Riverside Coding Co",
+       "url": "https://www.riverside-coding.test/volvo-coding-services",
+       "date": "2026-09-17 00:00:00 +00:00",
+       "snippet": "# Volvo Coding Services\nSpringfield area Coding offers coding for your Volvo S60, V60 and XC40 (2018-current), and Polestar (2 and 4) Vehicles using Volvo factory software such as factory diagnostic software.\n...\nIf you do not see desired option listed, please feel fre..."
+      },
+      {
+       "title": "Riverside Coding Co",
+       "url": "https://www.riverside-coding.test/sf-bay-area-volvo-coding/",
+       "date": "2026-10-21 00:00:00 +00:00",
+       "snippet": "Riverside Coding Co | Riverside Coding Co\nServing Springfield area Volvo owners\n# Riverside Coding Co\n#### Why we code\n...\n\u2026\nSpringfield area Volvo coding started up as a low cost and convenient way to enable and disable features which most Volvo vehicles are already equipp..."
+      },
+      {
+       "title": "Reviews",
+       "url": "https://www.riverside-coding.test/reviews/",
+       "date": "2026-09-03 00:00:00 +00:00",
+       "snippet": "# Reviews\n...\n|Submit your review||\n|--|--|\n| | |\n| | |\n| | |\n| | |\n| | |\n| | |\n| | |\n| | |\nRiverside Coding Co\nAverage rating: 158 reviews\n...\nNov 24, 2025\nby\u00a0Jake\nRemote Stage 3IM 128i to 130i\n> Sam is the Man!\nCommunication was concise and logical.\n...\n> I contacted Sam to rem..."
+      },
+      {
+       "title": "Contact \u00b7 Rivertown - Acme Garage",
+       "url": "https://acme-garage.test/contact",
+       "date": "2026-11-24 00:00:00 +00:00",
+       "snippet": "Acme Garage \u00b7 Contact \u00b7 Rivertown\n(415) 555-0100\n(415) 555-0100\nCall (415) 555-0100\n- **Monday \u2013 Saturday**\n...\n# Call or text, or send the symptoms\nMobile service, I come to you\nCall (415) 555-0100\nCalls and texts both reach the technician directly.\n...\n- **Email**\nowner@acme-garage.test"
+      },
+      {
+       "title": "Harbor Mobile Mechanics, Marlow, CA 94000, US - Directory",
+       "url": "https://directory.test/harbor-mobile-mechanics",
+       "date": "2026-10-20 00:00:00 +00:00",
+       "snippet": "Harbor Mobile Mechanics, Marlow, CA 94000, US - Directory\n# Harbor Mobile Mechanics\n...\nMobile Mechanic Services - the Springfield area and nearby towns..."
+      },
+      {
+       "title": "Northgate Euro Garage | Mobile European Auto Repair \u2014 SF Bay ...",
+       "url": "https://northgate-euro.test/",
+       "date": "2026-10-09 00:00:00 +00:00",
+       "snippet": "Northgate Euro Garage | Mobile European Auto Repair \u2014 Springfield area\nCall (415) 555-0101 \u2630\nMobile European Specialist \u00b7 Springfield area\n# Dealer-level service for your European car \u2014 in your driveway.\nWe service all European makes and models \u2014 Volvo, Mercedes-Benz, Audi, Porsche, Volvo, Land Rover, Polestar, Fiat and ..."
+      },
+      {
+       "title": "Volvo Repair & Service \u2014 Mobile, Springfield area | Northgate Euro Garage",
+       "url": "https://northgate-euro.test/volvo/",
+       "date": "2026-08-18 00:00:00 +00:00",
+       "snippet": "Home / Volvo\n# Mobile Volvo Repair & Service \u2014 Springfield area\nMobile Volvo repair across the Springfield area & Riverside.\nFrom the S60, V90 and XC60 to classic 240 and 850 models, we bring factory-level Volvo diagnostics, maintenance and repair to your home or office.\n...\n- timing & valve cover\n- Electrical & co..."
+      },
+      {
+       "title": "Volvo Remote Coding",
+       "url": "https://www.riverside-coding.test/remote-coding-services/",
+       "date": "2026-09-22 00:00:00 +00:00",
+       "snippet": "Volvo Remote Coding | Riverside Coding Co\nHome \u00bb Volvo Remote Coding\n# Volvo Remote Coding\nDue to popular demand, RiversideCoding is now proudly offering Volvo remote coding services within the USA and abroad.\nFor the past few years, RiversideCoding has purposely limited its experienced and profession..."
+      },
+      {
+       "title": "Car Key Programming by KeyPro",
+       "url": "https://keypro.test/car-key-programming.html",
+       "date": "2026-10-15 00:00:00 +00:00",
+       "snippet": "Car Key Programming | KeyPro\n...\nMobile Automotive Locksmith \u00b7 Springfield, CA\n# Car Key Programming by KeyPro\nProfessional Car Key Programming for Smart Keys, Key Fobs & Transponder Keys\n...\n**Everyday: 8 AM \u2013 8 PM** On-site service throughout Springfield\n...\nOur..."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

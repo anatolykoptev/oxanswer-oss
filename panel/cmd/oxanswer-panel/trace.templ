@@ -1,0 +1,96 @@
+package main
+
+import (
+	"fmt"
+	"github.com/anatolykoptev/go-panel/components"
+	"net/url"
+)
+
+templ TracePage(vm VM) {
+	@TracePanel(vm, false)
+}
+
+// TracePanel polls: who did what, then every step and human decision. The
+// ?role= filter rides in the poll URL so a filtered view stays filtered.
+templ TracePanel(vm VM, oob bool) {
+	{{ role := vm.Params.Get("role") }}
+	<section id="oxa-trace" style="display:flex;flex-direction:column;gap:20px;max-width:1100px" hx-get={ fragHref(vm, url.QueryEscape(role)) } hx-trigger="every 3s" hx-swap="outerHTML" { oobAttrs(oob)... }>
+		<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+			<h3 class="detail-section-title" style="margin:0">Agents</h3>
+			{{ cls, txt, why := auditBadge(vm.Run.ID) }}
+			<span class={ cls, "oxa-iw" } title={ why }>
+				if vm.Run.ID != "" && auditIntact(vm.Run.ID) {
+					@Icon(IcShieldCheck, "audit chain intact")
+					<span>{ auditCount(vm.Run.ID) }</span>
+				} else {
+					{ txt }
+				}
+			</span>
+		</div>
+		if len(vm.Run.Trace) > 0 {
+			@components.KPIStrip(traceCells(vm.Run))
+		}
+		if len(vm.Run.Trace) == 0 {
+			<div class="oxa-meta">Nothing has run for this check yet.</div>
+		} else {
+			<table class="crm-table crm-table--static">
+				<thead>
+					<tr><th>Agent</th><th>What it did</th><th>Tool or model</th><th>Cost</th><th>Time</th></tr>
+				</thead>
+				<tbody>
+					for _, a := range roster(vm.Run) {
+						<tr>
+							<td style="white-space:nowrap">
+								<a class={ "oxa-link", templ.KV("oxa-title", role == a.Key) } href={ templ.URL(rosterHref(vm, a.Key)) } hx-get={ fragHref(vm, a.Key) } hx-target="#oxa-trace" hx-swap="outerHTML" hx-push-url={ rosterHref(vm, a.Key) }>{ a.Label }</a>
+							</td>
+							<td>{ a.Did }</td>
+							<td class="oxa-meta">
+								if head, engs, ok := toolParts(a.Tool); ok {
+									if head != "" {
+										<span>{ head + ", " }</span>
+									}
+									<span>asks</span>
+									for _, k := range engs {
+										<span class="badge badge-gray oxa-mark" title={ ovEngine(k) } aria-label={ ovEngine(k) }>{ engineMark(k) }</span>
+									}
+								} else {
+									{ a.Tool }
+								}
+							</td>
+							<td style="white-space:nowrap">{ costText(a.Cost) }</td>
+							<td style="white-space:nowrap">{ wallText(a.Wall) }</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+			if role != "" {
+				<div class="oxa-meta">
+					{ fmt.Sprintf("Showing %s only. ", roleLabel(role)) }
+					<a class="oxa-link" href={ templ.URL(rosterHref(vm, "")) } hx-get={ fragHref(vm, "") } hx-target="#oxa-trace" hx-swap="outerHTML" hx-push-url={ rosterHref(vm, "") }>Show every agent</a>
+				</div>
+			}
+			{{ tv := timelineView(vm.Run, role) }}
+			if len(tv.Human) > 0 {
+				<h4 class="detail-section-title">Human decisions</h4>
+				@components.Timeline(tv.Human)
+			}
+			for i, a := range tv.Attempts {
+				if i == 0 {
+					<h4 class="detail-section-title">{ a.Title }</h4>
+					@components.Timeline(a.Items)
+				}
+			}
+			if len(tv.Attempts) > 1 {
+				<details>
+					<summary>{ fmt.Sprintf("Earlier attempts (%d)", len(tv.Attempts)-1) }</summary>
+					for i, a := range tv.Attempts {
+						if i > 0 {
+							<h4 class="detail-section-title">{ a.Title }</h4>
+							@components.Timeline(a.Items)
+						}
+					}
+				</details>
+			}
+		}
+	</section>
+}

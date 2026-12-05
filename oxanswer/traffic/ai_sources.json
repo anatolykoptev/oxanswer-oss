@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "referrers": [
+    {"id": "chatgpt", "label": "ChatGPT", "group": "ai", "ga4": [{"source": "chatgpt.com"}, {"source": "chatgpt"}, {"source": "openai"}]},
+    {"id": "perplexity", "label": "Perplexity", "group": "ai", "ga4": [{"source": "perplexity.ai"}, {"source": "perplexity"}]},
+    {"id": "gemini", "label": "Gemini", "group": "ai", "ga4": [{"source": "gemini.google.com"}]},
+    {"id": "copilot", "label": "Copilot", "group": "ai", "ga4": [{"source": "copilot.microsoft.com"}]},
+    {"id": "claude", "label": "Claude", "group": "ai", "ga4": [{"source": "claude.ai"}]},
+    {"id": "google", "label": "Google", "group": "scale", "ga4": [{"source": "google", "medium": "organic"}]}
+  ],
+  "contact_events": [
+    {"id": "click_to_call", "one": "call tap", "many": "call taps"},
+    {"id": "text_cta_click", "one": "text tap", "many": "text taps"},
+    {"id": "book_cta_click", "one": "booking tap", "many": "booking taps"},
+    {"id": "generate_lead", "one": "lead form", "many": "lead forms"}
+  ],
+  "agents": [
+    {"id": "oai-searchbot", "label": "OAI-SearchBot", "vendor": "OpenAI", "role": "reads the site to build ChatGPT's search index", "ua": ["OAI-SearchBot"]},
+    {"id": "chatgpt-user", "label": "ChatGPT-User", "vendor": "OpenAI", "role": "fetches a page while ChatGPT answers someone", "ua": ["ChatGPT-User"], "split_home": true, "on_demand": true},
+    {"id": "gptbot", "label": "GPTBot", "vendor": "OpenAI", "role": "gathers training data", "ua": ["GPTBot"]},
+    {"id": "perplexitybot", "label": "PerplexityBot", "vendor": "Perplexity", "role": "reads the site for Perplexity's index", "ua": ["PerplexityBot"]},
+    {"id": "claudebot", "label": "ClaudeBot", "vendor": "Anthropic", "role": "crawls the site", "ua": ["ClaudeBot"]},
+    {"id": "claude-user", "label": "Claude-User", "vendor": "Anthropic", "role": "fetches a page while Claude answers someone", "ua": ["Claude-User"], "on_demand": true},
+    {"id": "claude-searchbot", "label": "Claude-SearchBot", "vendor": "Anthropic", "role": "reads the site for Claude's search", "ua": ["Claude-SearchBot"]},
+    {"id": "google-extended", "label": "Google-Extended", "vendor": "Google", "role": "Gemini training control token", "ua": ["Google-Extended"]},
+    {"id": "googlebot", "label": "Googlebot", "vendor": "Google", "role": "crawls for Google Search", "ua": ["Googlebot"]},
+    {"id": "bingbot", "label": "bingbot", "vendor": "Microsoft", "role": "crawls for Bing and Copilot", "ua": ["bingbot"]},
+    {"id": "meta-externalagent", "label": "meta-externalagent", "vendor": "Meta", "role": "crawls for Meta AI", "ua": ["meta-externalagent"]}
+  ],
+  "paths": {
+    "home": ["/"],
+    "probe_suffixes": [".env", ".old", ".bak", ".sql", ".gz", ".zip", ".tar", ".tgz", ".7z", ".rar", ".yaml", ".yml", ".ini", ".conf", ".cfg", ".log", ".php", ".asp", ".aspx", ".jsp", ".cgi", ".sh", ".db", ".sqlite", ".swp", ".pem", ".key"],
+    "file_suffixes": [".txt", ".xml", ".ico", ".css", ".js", ".map", ".json", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".woff", ".woff2"]
+  }
+}

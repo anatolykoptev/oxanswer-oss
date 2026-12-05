@@ -1,0 +1,8 @@
+{
+ "traffic": {
+  "ga4_property": "000000000",
+  "access_log": {
+   "host": "acme"
+  }
+ }
+}

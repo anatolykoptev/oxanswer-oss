@@ -1,0 +1,50 @@
+package main
+
+func iconClass(n IconName) string {
+	if iconSpins(n) {
+		return "oxa-ic oxa-ic-spin"
+	}
+	return "oxa-ic"
+}
+
+func iconAttrs(label string) templ.Attributes {
+	if label == "" {
+		return templ.Attributes{"aria-hidden": "true"}
+	}
+	return templ.Attributes{"role": "img", "aria-label": label}
+}
+
+// Icon draws one Lucide icon (ISC, https://lucide.dev/license) inline. label != "": the words the icon
+// replaces, as aria-label and a hover title. label == "": decorative, the words sit next to it.
+// An unknown name draws nothing: the name is never interpolated into markup.
+// upstream: go-panel components.Icon.
+templ Icon(name IconName, label string) {
+	if body, ok := iconBody[name]; ok {
+		<svg class={ iconClass(name) } viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" { iconAttrs(label)... }>
+			if label != "" {
+				<title>{ label }</title>
+			}
+			@templ.Raw(body)
+		</svg>
+	}
+}
+
+// IconWord is an icon followed by its words; the words hide at 767px and under, the icon (labelled) stays.
+templ IconWord(name IconName, label string) {
+	<span class="oxa-iw">@Icon(name, label)<span class="oxa-iw-w">{ label }</span></span>
+}
+
+// iconFacts is a line of icon + number facts (the words are each icon's label and title); the line under a queue row,
+// since QueueRow text fields cannot hold an icon. upstream: go-panel QueueRow.Icon / facts slot.
+templ iconFacts(fs []fxFact) {
+	<div class="oxa-facts">
+		for _, f := range fs {
+			<span class={ "oxa-iw", templ.KV("fx-neg", f.Neg) } title={ f.Label }>
+				if f.Icon != "" {
+					@Icon(f.Icon, f.Label)
+				}
+				<span>{ f.Text }</span>
+			</span>
+		}
+	</div>
+}

@@ -1,0 +1,228 @@
+package main
+
+import (
+	"fmt"
+	"github.com/anatolykoptev/go-panel/components"
+)
+
+// VisibilityStyles holds only what go-panel has no block for: the quote with its source, the per-competitor
+// detail grid and the engine line. Tables, stat cards, badges and notices are go-panel's.
+templ VisibilityStyles() {
+	<style>
+.vc{display:flex;flex-direction:column;gap:24px;max-width:1100px}
+.vc-det{border-top:1px solid var(--border-subtle);padding:12px 0}
+.vc-det:last-of-type{border-bottom:1px solid var(--border-subtle)}
+.vc-det summary{color:var(--text-primary);font-size:15px;font-weight:600}
+.vc-det summary .oxa-meta{font-weight:400;margin-left:8px}
+.vc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;margin-top:12px}
+.vc-grid h5{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--text-secondary)}
+.vc-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.vc-grid li{overflow-wrap:anywhere}
+.vc-q{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.vc-quote{margin:0;padding-left:12px;border-left:1px solid var(--border);font-size:14px;line-height:1.5}
+.vc-quote cite{display:block;font-style:normal;font-size:13px;color:var(--text-secondary);margin-top:4px}
+.vc-eng{display:flex;flex-wrap:wrap;gap:4px 16px}
+.vc-chips{display:flex;flex-wrap:wrap;gap:4px}
+	</style>
+}
+
+templ VisibilityPage(vm VM) {
+	@VisibilityStyles()
+	<section id="oxa-vis" class="vc">
+		<h3 class="detail-section-title" style="margin:0">Competitors and sources</h3>
+		if !vm.Run.HasVis {
+			<div class="oxa-meta">No measurement in this run yet.</div>
+		} else if vm.Run.Baseline {
+			<div style="font-size:22px;font-weight:650">{ visHeadline(vm.Run) }</div>
+			@components.NoticeView(components.Notice{Level: components.NoticeInfo, Text: "This is a hand check from before the first API measurement. It holds only the overall number, so there are no competitors or sources to show. Pick a measured check to see them."})
+		} else {
+			@visBody(vm, competitorBoard(vm.Run))
+		}
+	</section>
+}
+
+templ visBody(vm VM, b compBoard) {
+	<div>
+		<div style="font-size:22px;font-weight:650">{ visHeadline(vm.Run) }</div>
+		if vm.Run.Cmp != nil {
+			<div class="oxa-meta">{ "Since the earlier measurement: " + compareLine(vm.Run.Cmp.Overall) }</div>
+		}
+		<div class="oxa-meta">{ fmt.Sprintf("Who the assistants named, out of %d answers (%d questions, %d engines).", vm.Run.Vis.Overall.Total, len(vm.Run.Vis.PerQuery), len(vm.Run.Vis.PerEngine)) }</div>
+	</div>
+	@components.Grid(components.StatCardView(b.targetCard()), components.StatCardView(b.leaderCard()), components.StatCardView(b.namedCard(vm.Run)))
+	<div class="crm-table-scroll">
+		<table class="crm-table crm-table--static" data-stack="cards">
+			<thead>
+				<tr>
+					<th>Business</th>
+					<th>Named in</th>
+					<th>Engines</th>
+					if b.HasAnswers {
+						<th>Named first</th>
+					}
+				</tr>
+			</thead>
+			<tbody>
+				for _, r := range b.Rows {
+					<tr>
+						<td data-label="Business">
+							{ r.Name }
+							if r.IsTarget {
+								<span class="badge badge-blue">@IconWord(IcHouse, "you")</span>
+							}
+						</td>
+						<td data-label="Named in">
+							<strong>{ namedOf(Rate{Named: r.Named, Total: r.Total}) }</strong>
+							<div class="oxa-co-bar"><span style={ fmt.Sprintf("width:%d%%", pctOf(r.Named, b.leadNamed())) }></span></div>
+						</td>
+						<td data-label="Engines">
+							if len(r.Engines) == 0 {
+								<span class="oxa-meta">none</span>
+							} else {
+								<div class="vc-chips">
+									for _, e := range r.Engines {
+										<span class="badge badge-gray oxa-iw" title={ visEngine(e) } aria-label={ visEngine(e) }><span class="oxa-mark" aria-hidden="true">{ engineMark(e) }</span><span class="oxa-iw-w">{ visEngine(e) }</span></span>
+									}
+								</div>
+							}
+						</td>
+						if b.HasAnswers {
+							<td data-label="Named first">{ fmt.Sprint(r.First) }</td>
+						}
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+	if len(b.Details) == 0 {
+		<div class="oxa-meta">No competitor was named in these answers.</div>
+	} else {
+		<div>
+			<h4 class="detail-section-title">Why each one is picked</h4>
+			if !b.HasAnswers {
+				@components.NoticeView(components.Notice{Level: components.NoticeMuted, Text: "This run did not keep the answer text, so first-place counts, quotes and cited pages are not shown."})
+			}
+			for i, d := range b.Details {
+				<details class="vc-det" open?={ i == 0 }>
+					<summary>
+						{ d.Name }
+						<span class="oxa-meta">{ namedOf(Rate{Named: d.Named, Total: d.Total}) }</span>
+					</summary>
+					<div class="vc-grid">
+						<div>
+							<h5>Questions they win</h5>
+							if len(d.Wins) == 0 {
+								<div class="oxa-meta">None where they lead.</div>
+							} else {
+								<ul>
+									for _, w := range d.Wins {
+										<li><span class="vc-q">{ w.Of }</span> { w.Query }</li>
+									}
+								</ul>
+								if d.WinsMore > 0 {
+									<div class="oxa-meta">{ fmt.Sprintf("and %d more questions", d.WinsMore) }</div>
+								}
+							}
+						</div>
+						if b.HasAnswers {
+							<div>
+								<h5>What the assistant says</h5>
+								if len(d.Excerpts) == 0 {
+									<div class="oxa-meta">No line of an answer names them in a quotable form.</div>
+								}
+								<div style="display:flex;flex-direction:column;gap:12px">
+									for _, x := range d.Excerpts {
+										<blockquote class="vc-quote">
+											{ plainQuote(x.Text) }
+											if x.Truncated {
+												{ "…" }
+											}
+											<cite>{ visEngine(x.Engine) + ", answering: " + x.Query }</cite>
+										</blockquote>
+									}
+								</div>
+							</div>
+							<div>
+								<h5>Their own pages that get cited</h5>
+								if len(d.OwnPages) == 0 {
+									<div class="oxa-meta">No page of their own site was cited.</div>
+								} else {
+									<ul>
+										for _, p := range d.OwnPages {
+											<li><a class="oxa-link" href={ templ.URL(p.URL) } target="_blank" rel="noopener">{ p.Label }</a> <span class="oxa-meta">{ fmt.Sprintf("%dx", p.Count) }</span></li>
+										}
+									</ul>
+									if d.OwnMore > 0 {
+										<div class="oxa-meta">{ fmt.Sprintf("and %d more pages", d.OwnMore) }</div>
+									}
+								}
+							</div>
+							<div>
+								<h5>Other sites cited in answers about them</h5>
+								if len(d.Others) == 0 {
+									<div class="oxa-meta">No other site was cited.</div>
+								} else {
+									<ul>
+										for _, p := range d.Others {
+											<li><a class="oxa-link" href={ templ.URL(p.URL) } target="_blank" rel="noopener">{ p.Label }</a> <span class="oxa-meta">{ fmt.Sprintf("%dx", p.Count) }</span></li>
+										}
+									</ul>
+									if d.OthersAll > len(d.Others) {
+										<div class="oxa-meta">{ fmt.Sprintf("and %d more pages", d.OthersAll-len(d.Others)) }</div>
+									}
+								}
+							</div>
+						}
+					</div>
+				</details>
+			}
+		</div>
+	}
+	if len(b.Listed) > 0 {
+		<div>
+			<h4 class="detail-section-title">Where to get listed</h4>
+			<div class="oxa-meta">
+				Sites the assistants cite that belong to no competitor.
+				<a class="oxa-link" href={ templ.URL(withRun(vm, vm.CBase+"/why/#sources")) }>How to get listed on each</a>
+			</div>
+			<div class="crm-table-scroll">
+				<table class="crm-table crm-table--static">
+					<thead>
+						<tr>
+							<th>Site</th>
+							<th>Cited in answers</th>
+							if b.ListedKinds() {
+								<th>Kind</th>
+							}
+						</tr>
+					</thead>
+					<tbody>
+						for _, d := range b.Listed {
+							<tr>
+								<td>{ d.Domain }</td>
+								<td>{ fmt.Sprint(d.Count) }</td>
+								if b.ListedKinds() {
+									<td>
+										if ic, lab, ok := sourceKindIcon(d.Kind); ok {
+											@IconWord(ic, lab)
+										} else {
+											{ kindWords(d.Kind) }
+										}
+									</td>
+								}
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	}
+	<div class="oxa-meta">
+		<span class="vc-eng">
+			for _, s := range engineLine(vm) {
+				<span>{ s }</span>
+			}
+		</span>
+	</div>
+	@components.NoticeView(components.Notice{Level: components.NoticeMuted, Text: "Answers to one question are correlated, so the true interval is wider than shown. One answer is not evidence."})
+}

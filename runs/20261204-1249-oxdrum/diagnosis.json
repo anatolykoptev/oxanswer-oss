@@ -1,0 +1,2782 @@
+{
+  "crawlability": {
+    "robots_ai_bots": {
+      "OAI-SearchBot": "allowed",
+      "ChatGPT-User": "allowed",
+      "GPTBot": "allowed",
+      "Claude-SearchBot": "allowed",
+      "Claude-User": "allowed",
+      "ClaudeBot": "allowed",
+      "PerplexityBot": "allowed",
+      "Perplexity-User": "allowed",
+      "Google-Extended": "allowed",
+      "Bingbot": "allowed"
+    },
+    "llms_txt": true,
+    "sitemap": true,
+    "bing_indexed": null,
+    "schema_types": [
+      "EventVenue",
+      "PostalAddress",
+      "GeoCoordinates",
+      "LocationFeatureSpecification",
+      "FAQPage",
+      "Question",
+      "Answer"
+    ]
+  },
+  "gaps": [
+    {
+      "query_ids": [
+        "O01",
+        "O03",
+        "O07",
+        "O12"
+      ],
+      "job": "Corporate event production in the Bay Area (offsites, product launches, holiday parties are sub-jobs on one page)",
+      "why_competitor_wins": "Cited pages state the job and area in the h1 and first lines (AVT: 'Corporate Event Production Company in the San Francisco Bay Area'). Geo Events' San Francisco page is 2,305 words and names product launches. ABCey and Amos name holiday parties. OxDrum's corporate page has a benefit h1, 283 words, no schema, no area, no lead time and no real-job proof.",
+      "evidence_urls": [
+        "https://oxdrum.com/events/corporate",
+        "https://oxdrum.com/areas",
+        "https://oxdrum.com/services/event-production",
+        "https://avtproductions.com/",
+        "https://geoevents.com/locations/san-francisco/",
+        "https://abcey.com/holiday-party-planner-san-francisco-abcey-events/"
+      ],
+      "target_page_url": "https://oxdrum.com/events/corporate",
+      "coverage": "PARTIAL",
+      "missing_on_target": [
+        "Corporate event production and Bay Area wording in h1, title and first paragraph",
+        "Scope of sound, lighting, stage, power and crew per corporate format",
+        "Offsite, product launch and holiday party sections",
+        "Lead time and how a booking starts",
+        "Service area stated and linked to /areas",
+        "Schema (Service, FAQPage)",
+        "Proof of real corporate jobs (client must supply)"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://avtproductions.com/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "AVT Productions is an audio visual production company located in Santa Clara and serving the entire San Francisco Bay Area",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://avtproductions.com/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "We are a corporate event production company , offering full-service AV production and stage management in the San Francisco Bay Area.",
+          "verified": true
+        },
+        {
+          "source_kind": "live_page",
+          "url": "https://oxdrum.com/events/corporate",
+          "fetched_at": "2026-12-04T21:11:51Z",
+          "quote": "Walk into a room that's already working",
+          "verified": true,
+          "note": "target page as fetched; what it lacks was measured on its HTML, not quoted"
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.offsiteio.com/best/corporate-event-planners-san-francisco",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Done-for-you team offsites with one itemized price per person and 24/7 remote support.",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://abcey.com/event-type/conference-event-planner/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "For nearly 20 years, ABCey Events has been bringing San Francisco’s most memorable corporate gatherings to life",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://getvantly.com/best/corporate-event-planners/san-francisco",
+          "fetched_at": "2026-12-04T21:18:52Z",
+          "quote": "For internal retreats and culture-led offsites, start with WHOA Events or Escape the Routine .",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://geoevents.com/locations/san-francisco/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Bringing design-driven event production to the Bay Area's most innovative companies.",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.barnastics.com/san-francisco-experiential-marketing-agency",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Product launches, press moments, and media events",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://abcey.com/holiday-party-planner-san-francisco-abcey-events/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "ABCey Events is the San Francisco Bay Area’s leading corporate holiday party planner",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://amospro.com/holiday-parties/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "If you are planning a holiday party in the greater San Francisco Bay Area, Silicon Valley, or the Napa Valley, Amos Productions is here to help!",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://daniellegibsonevents.com/corporate-events",
+          "fetched_at": "2026-12-04T21:17:26Z",
+          "quote": "We’ve worked with household names such as Google, Airbnb, Adobe, Uber, and Lowe’s",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "query_ids": [
+        "O04",
+        "O08",
+        "O14"
+      ],
+      "job": "Sound and lighting package with a technician for a small or simple event (San Jose, San Francisco, Bay Area)",
+      "why_competitor_wins": "AV Land puts 'BAY AREA AV PRODUCTION & EQUIPMENT RENTALS' in its h1, names a San Jose team, and carries Service schema and a phone number. MEGA lists named packages with from-prices. Others state 'onsite technicians' and a reply time. OxDrum's gear-and-crew page has the right h1 but no gear list, scope, area, lead time or Service schema.",
+      "evidence_urls": [
+        "https://oxdrum.com/services/gear-and-crew",
+        "https://oxdrum.com/areas",
+        "https://oxdrum.com/quote",
+        "https://oxdrum.com/venues/san-jose-mcenery-convention-center",
+        "https://av.land/",
+        "https://www.megaeventproduction.com/rental/packages.htm",
+        "https://wseventproduction.com/av-rental/"
+      ],
+      "target_page_url": "https://oxdrum.com/services/gear-and-crew",
+      "coverage": "PARTIAL",
+      "missing_on_target": [
+        "Gear list: what sound and lighting is in the package",
+        "What the technician does; delivery, setup and teardown scope",
+        "San Jose, San Francisco and Bay Area named as served",
+        "From-price or minimum (client fact)",
+        "Lead time and quote turnaround",
+        "Service schema (page has FAQPage only)",
+        "Link from the San Jose McEnery venue page"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://av.land/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "SAN JOSE–BASED TEAM FOR CORPORATE EVENTS ACROSS SILICON VALLEY & SAN FRANCISCO",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://av.land/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "BAY AREA AV PRODUCTION & EQUIPMENT RENTALS",
+          "verified": true
+        },
+        {
+          "source_kind": "live_page",
+          "url": "https://oxdrum.com/services/gear-and-crew",
+          "fetched_at": "2026-12-04T21:11:51Z",
+          "quote": "Sound and lighting, with someone to run it",
+          "verified": true,
+          "note": "target page as fetched; what it lacks was measured on its HTML, not quoted"
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.soundandvideorentals.com/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Choose DIY equipment rentals or full-service delivery, setup, onsite technicians, breakdown and pickup.",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://wseventproduction.com/av-rental/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Pick it up and run your own show, or we deliver, set up, and run it.",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://wseventproduction.com/av-rental/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "We reply within one business day.",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.megaeventproduction.com/rental/packages.htm",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Wedding & Event Lighting Package - from $499",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.megaeventproduction.com/rental/packages.htm",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "if you can't find a package that's perfect for you, we can  create a Custom Package based upon your budget or requirements",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.stagelightsandsound.com/event_rentals",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "provides live sound, staging, event lighting, tents & canopies and LED video wall display solutions",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "query_ids": [
+        "O06",
+        "O13",
+        "O15"
+      ],
+      "job": "One company covering Bay Area, Sacramento and Los Angeles (coverage lives on the Areas hub)",
+      "why_competitor_wins": "MEGA says it has served 'Northern and Southern California since 2010'. Event Pros LA explains how its LA team produces in San Francisco, with process, years and Service/FAQPage schema. LIV Technical has a long Sacramento section with LocalBusiness schema. OxDrum's /areas is 243 words with no schema and no travel model, lead time or proof.",
+      "evidence_urls": [
+        "https://oxdrum.com/areas",
+        "https://oxdrum.com/services/organize-it-all",
+        "https://oxdrum.com/services/event-production",
+        "https://oxdrum.com/how-it-works",
+        "https://megaeventproduction.com/aboutus/",
+        "https://www.eventprosla.com/locations/san-francisco",
+        "https://livtechnical.com/event-production/rentals-sacramento-ca/"
+      ],
+      "target_page_url": "https://oxdrum.com/areas",
+      "coverage": "PARTIAL",
+      "missing_on_target": [
+        "Plain statement of how one team covers both regions (home base, travel, partners)",
+        "Sacramento and Los Angeles sections stating what OxDrum does there",
+        "Lead time by region",
+        "Schema with areaServed and BreadcrumbList",
+        "Facts block (reply line, area, how to book)",
+        "LA-to-SF coverage stated on /services/organize-it-all",
+        "Real-job proof by region (client facts only)"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.eventprosla.com/locations/san-francisco",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Our Los Angeles-based team coordinates venue requirements, suppliers, travel and the live event around your brief.",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.eventprosla.com/locations/san-francisco",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "4.9 on Google — 17+ Years of Expertise",
+          "verified": true
+        },
+        {
+          "source_kind": "live_page",
+          "url": "https://oxdrum.com/areas",
+          "fetched_at": "2026-12-04T21:11:51Z",
+          "quote": "From the Bay Area down to Los Angeles",
+          "verified": true,
+          "note": "target page as fetched; what it lacks was measured on its HTML, not quoted"
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://livtechnical.com/event-production/rentals-sacramento-ca/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Our Sacramento event production company has a full range of the highest quality lighting, audio and video equipment available for rent.",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://livtechnical.com/event-production/rentals-sacramento-ca/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "LIV Technical is a full-service Sacramento event production company serving the entire state of California and surrounding states.",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://megaeventproduction.com/aboutus/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "MEGA Event Production has been serving Northern and Southern California since 2010 as a  full service event production company.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "query_ids": [
+        "O02",
+        "O11"
+      ],
+      "job": "Festival stage, sound, lighting, power and permits in California",
+      "why_competitor_wins": "Eden USA lists stage, sound and lighting rentals with service area and schema. Harmony names festival projects and locations across Southern California. Silver Sun lists 'Staging, lighting, sound, video walls, complete build out'. Power and permit queries are won by single-purpose power vendors and government permit guides. OxDrum's festivals page is 282 words with no schema, area, power scope, permit owner or lead time.",
+      "evidence_urls": [
+        "https://oxdrum.com/events/festivals",
+        "https://oxdrum.com/areas",
+        "https://oxdrum.com/services/event-production",
+        "https://oxdrum.com/faq",
+        "https://www.edenusa.com/aboutus/eden-usa-event-production-company",
+        "https://harmonyeventproductions.com/",
+        "https://strompermit.com/industry/events-recreation/"
+      ],
+      "target_page_url": "https://oxdrum.com/events/festivals",
+      "coverage": "PARTIAL",
+      "missing_on_target": [
+        "California service area on the page",
+        "Scope detail for stage, sound, lighting, power and crew",
+        "Who handles power and who owns permits",
+        "Lead time and booking window",
+        "FAQ and Service schema",
+        "Proof of real festival work (client facts only)",
+        "Quote path"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.edenusa.com/aboutus/eden-usa-event-production-company",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Eden USA provides professional stage rentals, sound system rentals, event lighting rentals, LED video wall rentals",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.silversunproduction.com/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Staging, lighting, sound, video walls, complete build out",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://harmonyeventproductions.com/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Fairs, festivals, fan zones, and civic events across Los Angeles, the Inland Empire, Orange County, and all of Southern California",
+          "verified": true
+        },
+        {
+          "source_kind": "live_page",
+          "url": "https://oxdrum.com/events/festivals",
+          "fetched_at": "2026-12-04T21:11:51Z",
+          "quote": "Stages, sound, light and power, ready for the gate",
+          "verified": true,
+          "note": "target page as fetched; what it lacks was measured on its HTML, not quoted"
+        }
+      ]
+    },
+    {
+      "query_ids": [
+        "O05"
+      ],
+      "job": "Outdoor stage and power rental in the Bay Area",
+      "why_competitor_wins": "Stage, Lights and Sound lists stage heights, deck sizes, band layouts, delivery and install, a county and city list, and stage power. Bay Area Mobile Stage Rentals has separate generator and stage pages with LocalBusiness schema. OxDrum's production page covers stage and power generally, with no outdoor specifics or area, and no OxDrum page was cited.",
+      "evidence_urls": [
+        "https://oxdrum.com/services/event-production",
+        "https://oxdrum.com/events/festivals",
+        "https://oxdrum.com/areas",
+        "https://www.stagelightsandsound.com/stage_rental",
+        "https://bayareamobilestagerentals.com/",
+        "https://www.baeventrentals.com/generator-rental"
+      ],
+      "target_page_url": "https://oxdrum.com/services/event-production",
+      "coverage": "PARTIAL",
+      "missing_on_target": [
+        "Outdoor stage and power as one specific offer",
+        "Stage sizes and heights or a layout guide (client facts)",
+        "Power and generator details (client facts)",
+        "Bay Area delivery and install statement",
+        "Lead time and quote path",
+        "Service/LocalBusiness schema (FAQPage only today)"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.stagelightsandsound.com/stage_rental",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Offering stage heights from 4 inches - 120 inches.",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.stagelightsandsound.com/home",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "We are a rental and installation company that can be hired to deliver, install and operate audio video equipment, event lighting, portable stage, pipe and drape, as well as rigging and event power for your event.",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.stagelightsandsound.com/home",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Serving Northern California and the San Francisco bay area, Alameda, Contra Costa, Marin, Napa, San Francisco, San Mateo, Solano, Sonoma",
+          "verified": true
+        },
+        {
+          "source_kind": "live_page",
+          "url": "https://oxdrum.com/services/event-production",
+          "fetched_at": "2026-12-04T21:11:51Z",
+          "quote": "Sound, lighting, stage and power for your event",
+          "verified": true,
+          "note": "target page as fetched; what it lacks was measured on its HTML, not quoted"
+        }
+      ]
+    },
+    {
+      "query_ids": [
+        "O10"
+      ],
+      "job": "One Bay Area company handling venue, catering and AV",
+      "why_competitor_wins": "Event Solutions lists Venue Sourcing, Catering Concierge and Audio Visual with a one-line scope each, plus LocalBusiness/Service schema. ERIA lists venue, bar, catering, staffing, rentals and production in one sentence and names clients. OxDrum's organize-it-all page says it plans and produces but gives no venue, catering or AV scope list, no area and no proof.",
+      "evidence_urls": [
+        "https://oxdrum.com/services/organize-it-all",
+        "https://oxdrum.com/areas",
+        "https://oxdrum.com/venues",
+        "https://www.eventsolutions-sf.com/event-planning-san-francisco/",
+        "https://www.eria.co/services/corporate-events"
+      ],
+      "target_page_url": "https://oxdrum.com/services/organize-it-all",
+      "coverage": "PARTIAL",
+      "missing_on_target": [
+        "Scope list naming venue sourcing, catering coordination and AV/production",
+        "Who delivers catering and how it is coordinated",
+        "Bay Area service area on the page",
+        "Lead time",
+        "Service schema",
+        "Proof of real jobs (client facts only)",
+        "Fee model (client fact)"
+      ],
+      "provenance": [
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.eventsolutions-sf.com/event-planning-san-francisco/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Venue research, site recommendations, and logistics that simplify planning.",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.eventsolutions-sf.com/event-planning-san-francisco/",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "Menu guidance, vendor coordination, tasting support, and hospitality details.",
+          "verified": true
+        },
+        {
+          "source_kind": "cited_source",
+          "url": "https://www.eria.co/services/corporate-events",
+          "fetched_at": "2026-12-04T21:19:10Z",
+          "quote": "including the venue, bar, catering, staffing, rentals, production, entertainment, guest list management",
+          "verified": true
+        },
+        {
+          "source_kind": "live_page",
+          "url": "https://oxdrum.com/services/organize-it-all",
+          "fetched_at": "2026-12-04T21:11:51Z",
+          "quote": "One team plans the event and produces it",
+          "verified": true,
+          "note": "target page as fetched; what it lacks was measured on its HTML, not quoted"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "act-01",
+      "kind": "extend",
+      "title": "Rework /events/corporate into the corporate event production page (offsites, launches, holiday parties as sections)",
+      "job": "Corporate event production in the Bay Area",
+      "priority": 1,
+      "expected_effect": "Hypothesis: naming the job, area and scope may lift O01, O03, O07 and O12, where no engine (ChatGPT, Gemini, Claude, Perplexity) named OxDrum in any run. An engine that never names it may not retrieve it at all. Offsite, launch and holiday sections are H2s, not new pages.",
+      "query_ids": [
+        "O01",
+        "O03",
+        "O07",
+        "O12"
+      ],
+      "target_url": "https://oxdrum.com/events/corporate",
+      "outline": [
+        "H1, title and first paragraph: corporate event production, Bay Area, with what is included",
+        "What we run: sound, lighting, stage, power, crew",
+        "Offsites and retreats: format and group size",
+        "Product launches: moments a launch needs",
+        "Company holiday parties: production scope and December booking",
+        "Where we work and how a booking starts (lead time, facts block)"
+      ],
+      "facts_needed": [
+        "Lead time and how a corporate booking starts",
+        "Confirmation of Bay Area and San Francisco coverage",
+        "Scope and group sizes per corporate format",
+        "One real corporate job cleared to publish (otherwise none shown)",
+        "Fee, minimum and one from-price (gates /pricing)"
+      ],
+      "links_to": [
+        "https://oxdrum.com/areas",
+        "https://oxdrum.com/services/event-production",
+        "https://oxdrum.com/services/organize-it-all",
+        "https://oxdrum.com/venues",
+        "https://oxdrum.com/faq",
+        "https://oxdrum.com/quote"
+      ]
+    },
+    {
+      "id": "act-02",
+      "kind": "extend",
+      "title": "Add gear list, scope, area and facts block to /services/gear-and-crew",
+      "job": "Sound and lighting package with a technician for a small event",
+      "priority": 2,
+      "expected_effect": "Hypothesis: a stated package scope with San Jose, San Francisco and Bay Area coverage may make the page citable for O04, O08 and O14, where no engine named OxDrum. An engine that never names it may not retrieve it at all. From-price waits for client facts.",
+      "query_ids": [
+        "O04",
+        "O08",
+        "O14"
+      ],
+      "target_url": "https://oxdrum.com/services/gear-and-crew",
+      "outline": [
+        "What is in the package: sound, lighting, power (gear list)",
+        "What the technician does: delivery, setup, run, teardown",
+        "What you do and what we do",
+        "Small company party package",
+        "Where we work: San Jose, San Francisco, Bay Area (link to /areas)",
+        "Lead time, quote turnaround and when to pick Production only instead"
+      ],
+      "facts_needed": [
+        "Gear list and crew size in the package",
+        "From-price and minimum (publish only once stated)",
+        "Lead time and quote turnaround",
+        "Confirmation of San Jose and Bay Area service area",
+        "Phone number or direct quote path, if the owner supplies one"
+      ],
+      "links_to": [
+        "https://oxdrum.com/services/event-production",
+        "https://oxdrum.com/areas",
+        "https://oxdrum.com/quote",
+        "https://oxdrum.com/faq",
+        "https://oxdrum.com/venues/san-jose-mcenery-convention-center"
+      ]
+    },
+    {
+      "id": "act-03",
+      "kind": "extend",
+      "title": "Expand /areas into a coverage hub: Bay Area, Sacramento, Los Angeles (no city pages)",
+      "job": "One company covering Bay Area, Sacramento and Los Angeles",
+      "priority": 3,
+      "expected_effect": "Hypothesis: a plain two-region and Sacramento coverage statement with a travel model may make /areas citable for O06, O13 and O15, where no engine named OxDrum. An engine that never names it may not retrieve it at all. Sacramento and LA stay sections of this hub.",
+      "query_ids": [
+        "O06",
+        "O13",
+        "O15"
+      ],
+      "target_url": "https://oxdrum.com/areas",
+      "outline": [
+        "Where we work: Bay Area, Sacramento, Los Angeles",
+        "How one team covers both regions: home base, travel, partners",
+        "What we do in each region: production only, gear and crew, full organizing",
+        "Lead time by region",
+        "Facts block: reply line, area, how to book",
+        "Links to the three mode pages and /how-it-works"
+      ],
+      "facts_needed": [
+        "Home base and travel or logistics model",
+        "Confirmation that Sacramento is served and how",
+        "Lead time by region",
+        "Which partners or local suppliers are used (stated by client)",
+        "Real jobs per region cleared to publish"
+      ],
+      "links_to": [
+        "https://oxdrum.com/services/organize-it-all",
+        "https://oxdrum.com/services/event-production",
+        "https://oxdrum.com/services/gear-and-crew",
+        "https://oxdrum.com/how-it-works",
+        "https://oxdrum.com/quote"
+      ]
+    },
+    {
+      "id": "act-04",
+      "kind": "extend",
+      "title": "Add power, permits, scope and area to /events/festivals",
+      "job": "Festival stage, sound, lighting, power and permits in California",
+      "priority": 4,
+      "expected_effect": "Hypothesis: stating who supplies power and who owns permits may let O11 and O02 retrieve the page, where no engine named OxDrum. An engine that never names it may not retrieve it at all. O11 has weak competition (top competitor rate 0.25).",
+      "query_ids": [
+        "O02",
+        "O11"
+      ],
+      "target_url": "https://oxdrum.com/events/festivals",
+      "outline": [
+        "California festival production: stage, sound, lighting, crew",
+        "Power: what we supply and plan",
+        "Permits: who owns which, with links to city special event offices",
+        "Load-in and lead time",
+        "Where we work (link to /areas)",
+        "FAQ on power and permits"
+      ],
+      "facts_needed": [
+        "Power scope (generators and distribution only as the client states them)",
+        "Who pulls permits: client, venue or OxDrum",
+        "Lead time and booking window for festivals",
+        "California coverage confirmation",
+        "A real festival cleared to publish"
+      ],
+      "links_to": [
+        "https://oxdrum.com/services/event-production",
+        "https://oxdrum.com/areas",
+        "https://oxdrum.com/faq",
+        "https://oxdrum.com/quote"
+      ]
+    },
+    {
+      "id": "act-05",
+      "kind": "extend",
+      "title": "Add an outdoor stage and power section to /services/event-production",
+      "job": "Outdoor stage and power rental in the Bay Area",
+      "priority": 5,
+      "expected_effect": "Hypothesis: one specific outdoor stage and power offer with a Bay Area delivery statement may make the page retrievable for O05. Not named in any engine today; an engine that never names it may not retrieve it at all.",
+      "query_ids": [
+        "O05"
+      ],
+      "target_url": "https://oxdrum.com/services/event-production",
+      "outline": [
+        "Outdoor stage and power: what we supply, what you provide",
+        "Stage sizes and layout guide",
+        "Power and generators",
+        "Bay Area delivery and install",
+        "Lead time and quote path",
+        "FAQ on outdoor jobs"
+      ],
+      "facts_needed": [
+        "Stage sizes and heights offered",
+        "Power and generator facts (no count or capacity unless stated)",
+        "What the client must provide on site",
+        "Counties and cities served",
+        "Lead time for outdoor jobs"
+      ],
+      "links_to": [
+        "https://oxdrum.com/events/festivals",
+        "https://oxdrum.com/areas",
+        "https://oxdrum.com/quote",
+        "https://oxdrum.com/faq"
+      ]
+    },
+    {
+      "id": "act-06",
+      "kind": "extend",
+      "title": "Add a venue, catering and AV scope list to /services/organize-it-all",
+      "job": "One Bay Area company handling venue, catering and AV",
+      "priority": 6,
+      "expected_effect": "Hypothesis: a one-place scope list with coverage may make O10 answerable from this page, where no engine named OxDrum. An engine that never names it may not retrieve it at all. Also carries the LA-to-SF coverage line for O06.",
+      "query_ids": [
+        "O10",
+        "O06"
+      ],
+      "target_url": "https://oxdrum.com/services/organize-it-all",
+      "outline": [
+        "What is included: venue sourcing, catering coordination, AV and production",
+        "Who delivers catering and how it is coordinated",
+        "What goes through vendors and what OxDrum delivers",
+        "Where we work: Bay Area, Sacramento, Los Angeles",
+        "Lead time and how the work runs",
+        "Facts block"
+      ],
+      "facts_needed": [
+        "Whether catering is own or partner-delivered",
+        "Scope of venue sourcing",
+        "Lead time for full organizing",
+        "Coverage confirmation for Sacramento and Los Angeles",
+        "Fee model (publish only once stated)"
+      ],
+      "links_to": [
+        "https://oxdrum.com/venues",
+        "https://oxdrum.com/areas",
+        "https://oxdrum.com/how-it-works",
+        "https://oxdrum.com/events/corporate",
+        "https://oxdrum.com/quote"
+      ]
+    },
+    {
+      "id": "act-07",
+      "kind": "schema",
+      "title": "Add Organization/LocalBusiness and Service schema to pages that have none or FAQPage only",
+      "job": "Machine-readable offer and area on job pages",
+      "priority": 7,
+      "expected_effect": "Hypothesis: competitors cited for O01, O04, O07 and O13 carry Service or LocalBusiness schema and OxDrum's job pages carry none, so this may help retrieval once page copy is fixed. Not a fix on its own. No review, rating or Event markup.",
+      "query_ids": [
+        "O01",
+        "O02",
+        "O04",
+        "O05",
+        "O07",
+        "O10",
+        "O13",
+        "O15"
+      ],
+      "target_url": "https://oxdrum.com/",
+      "outline": [
+        "Organization and LocalBusiness on home (no street address until one exists)",
+        "Service with areaServed on the three /services pages (they carry FAQPage only)",
+        "Service on /events/corporate and /events/festivals, plus FAQPage once FAQ sections exist",
+        "Service and areaServed on /areas, plus BreadcrumbList",
+        "Offer with priceSpecification only after the fee and from-price exist"
+      ],
+      "facts_needed": [
+        "Legal entity name",
+        "Confirmed area served",
+        "Phone number if any",
+        "Price facts when stated"
+      ],
+      "links_to": [
+        "https://oxdrum.com/areas",
+        "https://oxdrum.com/events/corporate",
+        "https://oxdrum.com/events/festivals",
+        "https://oxdrum.com/services/event-production"
+      ]
+    },
+    {
+      "id": "act-08",
+      "kind": "llms_txt",
+      "title": "LLM-wiki restructure: link rules, facts block fields and llms-full.txt",
+      "job": "Make the site an interlinked knowledge base, one job or entity per page",
+      "priority": 8,
+      "expected_effect": "Hypothesis: the site is already close (11 job pages, 32 venue pages with EventVenue schema, llms.txt, sitemap, raw-HTML text, all AI bots allowed). The delta is cross-links, a uniform facts block and a fuller llms.txt. Helps all queries indirectly; no engine named OxDrum in any run.",
+      "query_ids": [
+        "O01",
+        "O04",
+        "O06",
+        "O10",
+        "O13",
+        "O15"
+      ],
+      "links_to": [
+        "https://oxdrum.com/areas",
+        "https://oxdrum.com/venues",
+        "https://oxdrum.com/how-it-works"
+      ],
+      "restructure": {
+        "summary": "Already close to a wiki: one job per page, a venue entity layer, an llms.txt index. Gaps are thin job and area pages (243 to 442 words), no stated links between page types, and an llms.txt that has no per-page descriptions and no llms-full.txt. Propose only link rules, a facts block and index changes. No new city or event-type pages.",
+        "page_types": [
+          "Mode page (/services/*)",
+          "Event line page (/events/corporate, /events/festivals)",
+          "Areas hub (/areas)",
+          "Venue entity page (/venues/*)",
+          "Process and FAQ pages",
+          "Job-log page (case study, unlisted and noindex until a real event exists)"
+        ],
+        "facts_block_fields": [
+          "Reply line",
+          "Area served",
+          "How to book",
+          "Lead time",
+          "Mode preset for /quote",
+          "Last updated"
+        ],
+        "link_rules": [
+          "Every mode page links to the other two modes, /areas and /quote with its preset",
+          "Event line pages link to the matching mode pages and to relevant venue pages",
+          "Every venue page links to the mode page it needs (e.g. San Jose McEnery to /services/gear-and-crew) and to /areas",
+          "/areas links to each mode page and mentions Sacramento and Los Angeles as sections",
+          "A job-log page, once a real event exists, links to its service, venue and event line",
+          "Use job wording in anchor text (e.g. 'sound and lighting rental with a technician')"
+        ],
+        "llms_txt_changes": [
+          "Add a one-line description after each link, with area and job",
+          "Group Pages into Services, Events, Areas, How it works and FAQ",
+          "Add llms-full.txt carrying each job page's facts block and FAQ text",
+          "Add /pricing and /agents only after their gates pass (fee, minimum and from-price; MCP acceptance)",
+          "Regenerate llms.txt from the same source as the page facts blocks"
+        ]
+      }
+    },
+    {
+      "id": "act-09",
+      "kind": "listing",
+      "title": "Get listed on partyslate.com",
+      "job": "Off-site presence on a source the engines cite (directory)",
+      "priority": 9,
+      "expected_effect": "Hypothesis: partyslate.com is cited 15x across 9 queries (O01, O02, O03, O06, O07, O10); being present there gives engines a second, independent source naming the business. PartySlate was cited 15 times across six of our queries (Bay Area corporate event production, festival stage, SF corporate offsite, LA to SF full-service planning, SF product launch, and venue/catering/AV management). These match OxDrum's core corporate production work in San Francisco and California. It has dedicated San Francisco corporate planner and event agency category pages, and OxDrum is not listed. The main uncertainty is that the vendor sign-up route, cost and curation are not visible, so this needs human verification.",
+      "query_ids": [
+        "O01",
+        "O02",
+        "O03",
+        "O06",
+        "O07",
+        "O10",
+        "O12",
+        "O13",
+        "O15"
+      ],
+      "outline": [
+        "The pages show no submission or claim link (listing_links is empty). The only visible account route is the Sign Up / Log In control and a sign_in URL found in the site query. The site's vendor onboarding, its cost and any curation or approval criteria are not shown in the evidence. The human should check the site for a vendor or professional sign-up route and confirm whether it is free or paid before committing.",
+        "Profile must respect the content rules: Keep the profile factual and limited to what the client has stated. Do not add review, rating or AggregateRating content, or testimonials, until real reviews are linked to their source. Do not include prices, fees, capacity, generator counts, client names or case studies the client has not provided. Do not reuse anything from the production partner's record. Describe the services as jobs, with no city-page or event-type-grid framing. Do not present private celebrations as a sales offering. Do not claim events that have not happened."
+      ],
+      "facts_needed": [
+        "Owner's yes before any submission or account creation (proposal only; nothing is submitted by this system)"
+      ],
+      "links_to": [
+        "https://www.partyslate.com/find-vendors/corporate-event-planner/area/san-francisco",
+        "https://www.partyslate.com/find-vendors/event-agency/area/sacramento",
+        "https://partyslate.com/"
+      ],
+      "source_domain": "partyslate.com"
+    },
+    {
+      "id": "act-10",
+      "kind": "listing",
+      "title": "Get listed on getvantly.com",
+      "job": "Off-site presence on a source the engines cite (directory)",
+      "priority": 10,
+      "expected_effect": "Hypothesis: getvantly.com is cited 9x across 2 queries (O03, O12); being present there gives engines a second, independent source naming the business. Vantly is cited 9 times across two target queries (O03 corporate offsite planner in SF, O12 holiday party production company in the Bay Area). It lists the same competitors the engines name (Hunter, B-Line, Shift+Alt, Blue Olive, WHOA), so presence there influences AI answers. The route to inclusion is unclear and appears curated, so the first step is to ask Vantly how listing works. It is valuable only if OxDrum meets the stated criteria with public, factual corporate-event information.",
+      "query_ids": [
+        "O03",
+        "O12"
+      ],
+      "outline": [
+        "No submission, claim or application link appears on the fetched pages (listing_links is empty). The profiles say they use information the planner publishes, with sources such as the planner's website, case studies and California Secretary of State records. The roundup says every firm states corporate work on its own site and has a San Francisco base. This suggests editorial curation by Vantly. Whether it is free or paid is not shown. The only visible route is contacting Vantly via the 'Get a free quote' / 'Talk to Vantly' flow, which is aimed at buyers, not planners. Any approach would be human-led outreach to ask how planners are added.",
+        "Criteria: From the roundup: the firm states corporate work on its own site and has a San Francisco presence. Planners are checked against public sources (own website, case studies, state registration records). Profiles are reviewed on a dated basis. The full 'How we picked these planners' section was not in the excerpt.",
+        "Profile must respect the content rules: The profile must carry only facts the client has stated and published. No ratings, reviews, testimonials or AggregateRating-style claims. No invented prices, fees, capacity, generator counts, clients or case studies. No past-event or case-study claims until a real event exists. Do not reuse the production partner's record. Keep the profile to San Francisco corporate work (one job per offering). Do not list private celebrations as a sales offering, and do not present city or event-type grids as OxDrum's own pages."
+      ],
+      "facts_needed": [
+        "Owner's yes before any submission or account creation (proposal only; nothing is submitted by this system)"
+      ],
+      "links_to": [
+        "https://getvantly.com/best/corporate-event-planners/san-francisco",
+        "https://getvantly.com/company-offsites/san-francisco",
+        "https://getvantly.com/event-planners/whoa-events/"
+      ],
+      "source_domain": "getvantly.com"
+    },
+    {
+      "id": "act-11",
+      "kind": "listing",
+      "title": "Get listed on linkedin.com",
+      "job": "Off-site presence on a source the engines cite (community)",
+      "priority": 11,
+      "expected_effect": "Hypothesis: linkedin.com is cited 8x across 2 queries (O07, O15); being present there gives engines a second, independent source naming the business. LinkedIn was cited 8 times across two queries (O07 product launch event production in San Francisco, O15 Bay Area plus Southern California), and engines evidently draw on company pages of named competitors. A company page appears to be a standard, listable presence for a business. However, it is cited for only two queries, and the cited pages could not be read. The value is therefore likely moderate rather than proven.",
+      "query_ids": [
+        "O07",
+        "O15"
+      ],
+      "outline": [
+        "No submission route is visible in the fetched pages, because none could be read and no listing_links were found. Beyond what the pages show, the only observable pattern is that each cited business has its own company page URL (linkedin.com/company/<name>). Whether OxDrum already has a page, and how one is created or claimed, was not verified from the evidence, so no process is asserted. A human would need to check LinkedIn directly.",
+        "Profile must respect the content rules: A company page must not contain invented facts: no prices or fees, capacity, generator counts, clients, case studies or testimonials the client has not stated, and nothing reused from the production partner's record. No ratings or reviews claims. No city-specific sales pitch beyond what the client states about its areas (Sacramento and Los Angeles belong on the Areas hub on the site). Do not promote private celebrations as a sales offering. Do not list events as real unless they exist."
+      ],
+      "facts_needed": [
+        "Owner's yes before any submission or account creation (proposal only; nothing is submitted by this system)"
+      ],
+      "links_to": [
+        "https://www.linkedin.com/company/assembliworks",
+        "https://www.linkedin.com/company/kennedy-events",
+        "https://www.linkedin.com/company/trademark-event-productions"
+      ],
+      "source_domain": "linkedin.com"
+    },
+    {
+      "id": "act-12",
+      "kind": "listing",
+      "title": "Get listed on visitsacramento.com",
+      "job": "Off-site presence on a source the engines cite (directory)",
+      "priority": 12,
+      "expected_effect": "Hypothesis: visitsacramento.com is cited 8x across 1 queries (O13); being present there gives engines a second, independent source naming the business. The site is cited 8 times for one query (O13, event production company in Sacramento), and it lists direct peers (4Wall, Encore) as event production vendors. That makes it useful for Sacramento visibility. However, the route is unconfirmed and likely membership-based or paid, and the evidence covers only one query, so the value is medium rather than high.",
+      "query_ids": [
+        "O13"
+      ],
+      "outline": [
+        "The pages show no vendor listing or claim route. The only forms found are an RFP form for meeting planners and a fam/site tour request contact for travel professionals. Neither is a business listing submission. Listings on the site carry a 'Partnership' menu link and appear to be curated by the tourism bureau, possibly through membership, but the fetched pages do not confirm this, the cost, or the criteria. A human could contact Visit Sacramento through its Partnership page to ask about membership and listing.",
+        "Profile must respect the content rules: The profile must not include ratings, reviews or AggregateRating claims, and no invented prices, capacity, generator counts, clients, case studies or testimonials. It should describe the production job only, with no city page or event-type grid. Do not include private celebrations as a sales offering. Use only facts the client has stated."
+      ],
+      "facts_needed": [
+        "Owner's yes before any submission or account creation (proposal only; nothing is submitted by this system)"
+      ],
+      "links_to": [
+        "https://www.visitsacramento.com/listing/4wall-sacramento/8841/",
+        "https://www.visitsacramento.com/listing/4wall-sacramento/8288/",
+        "https://www.visitsacramento.com/listing/encore/55/"
+      ],
+      "source_domain": "visitsacramento.com"
+    },
+    {
+      "id": "act-13",
+      "kind": "listing",
+      "title": "Get listed on eventsinminutes.com",
+      "job": "Off-site presence on a source the engines cite (review marketplace)",
+      "priority": 13,
+      "expected_effect": "Hypothesis: eventsinminutes.com is cited 6x across 1 queries (O09); being present there gives engines a second, independent source naming the business. It is cited 6 times, but for only one query (O09, corporate event production cost in the Bay Area). Listing is free and open to businesses. However, the cost guides are derived from priced vendor packages, so a listing would need real, client-stated prices, and none exist yet. The commission and per-lead fee model also adds cost. Worth a profile once the client supplies pricing facts.",
+      "query_ids": [
+        "O09"
+      ],
+      "target_url": "https://www.eventsinminutes.com/vendor-registration",
+      "outline": [
+        "Self-serve vendor registration at the 'List Your Service' page: sign up with Google, LinkedIn or email, give business name, description, phone, email and address, and choose a category. Listing is free. Three plan options are shown: Marketplace at 11% per booking plus 3% payment processing (no monthly cost); Lead Generation from $75 per lead; Subscription from $49 per month. Payments run through the platform.",
+        "Criteria: Must be an event vendor in one of the listed categories with packages that can be booked. No curation criteria are shown. A captcha and account creation are required, so a human must complete the registration.",
+        "Profile must respect the content rules: The marketplace works on bookable packages with prices. Enter no price, fee, package, capacity, client, case study or testimonial that the client has not stated, and use no figures from the production partner's record. Leave any rating or review fields empty or off, and do not state ratings until real reviews are linked to their source. Mention no private-celebration sales offer, and describe services by job, not by city or event-type grid. Confirm with the client the commission and fee terms before registering."
+      ],
+      "facts_needed": [
+        "Owner's yes before any submission or account creation (proposal only; nothing is submitted by this system)"
+      ],
+      "links_to": [
+        "https://www.eventsinminutes.com/cost/corporate-event/bay-area",
+        "https://blog-origin.eventsinminutes.com/blog/corporate-event-cost-san-francisco-2026/",
+        "https://www.eventsinminutes.com/cost/corporate-event/san-francisco"
+      ],
+      "source_domain": "eventsinminutes.com"
+    },
+    {
+      "id": "act-14",
+      "kind": "listing",
+      "title": "Get listed on eventective.com",
+      "job": "Off-site presence on a source the engines cite (directory)",
+      "priority": 14,
+      "expected_effect": "Hypothesis: eventective.com is cited 6x across 1 queries (O12); being present there gives engines a second, independent source naming the business. The source was cited 6 times, but only for one query (O12, company holiday party production company in the Bay Area). Engines cite its San Francisco AV and staffing vendor profiles. A free listing is open, but meaningful visibility and direct leads require a paid plan, and the category fit for OxDrum is uncertain. A free profile is cheap, so it is worth doing, but paid tiers should wait until the client confirms budget and the category.",
+      "query_ids": [
+        "O12"
+      ],
+      "target_url": "https://www.eventective.com/addlisting",
+      "outline": [
+        "Self-serve. The 'List your business' page (/addlisting) offers a free start, and a free tier gives a public business profile with limited or hidden direct inquiries and contact details. Paid tiers (Enhanced, Premium, Platinum) add direct inquiries, unlimited leads, top metro placement and booking tools. Plans are billed monthly, quarterly or annually, with no booking commission. Free-tier leads are pay-per-lead. No editorial curation is shown. Pricing figures are not given in the excerpt.",
+        "Criteria: No eligibility criteria are shown beyond being an event business. Listings are organised by city and category, so the profile needs a category, address and description.",
+        "Profile must respect the content rules: Do not copy the pattern seen on competitor profiles of citing a rating or review count, such as 'a 5.0 rating from 21 Google reviews'. Include no star ratings, review counts, testimonials or AggregateRating-style claims until real reviews are linked to their source. Do not state any price, fee, capacity, generator count, client, case study or event that the client has not confirmed. List only the corporate and company-event production job, and do not use private-celebration or event-type-grid framing. Do not reuse any production partner record. Do not create a city-specific profile for Sacramento or Los Angeles beyond what the client states as service areas."
+      ],
+      "facts_needed": [
+        "Owner's yes before any submission or account creation (proposal only; nothing is submitted by this system)"
+      ],
+      "links_to": [
+        "https://www.eventective.com/san-francisco-ca/megahertz-audio-visual-productions-and-rental-808100.html",
+        "https://www.eventective.com/san-francisco-ca/westwave-av-780517.html",
+        "https://www.eventective.com/pleasanton-ca/norcal-event-staffing-567463.html"
+      ],
+      "source_domain": "eventective.com"
+    }
+  ],
+  "excluded": [],
+  "sources": [
+    {
+      "domain": "partyslate.com",
+      "citations": 15,
+      "query_ids": [
+        "O01",
+        "O02",
+        "O03",
+        "O06",
+        "O07",
+        "O10",
+        "O12",
+        "O13",
+        "O15"
+      ],
+      "cited_urls": [
+        "https://www.partyslate.com/find-vendors/corporate-event-planner/area/san-francisco",
+        "https://www.partyslate.com/find-vendors/event-agency/area/sacramento",
+        "https://partyslate.com/"
+      ],
+      "named_alongside": [
+        "Entire Productions",
+        "Hunter Events",
+        "Trademark Event Productions",
+        "Shift + Alt Events",
+        "George P. Johnson (GPJ)",
+        "GEO Events",
+        "ABCey Events",
+        "4Wall Entertainment"
+      ],
+      "kind": "directory",
+      "what_it_is": "PartySlate is a US event marketplace and directory of venues, event planners, agencies and vendors (AV, lighting, caterers, photographers and more), with photo-led inspiration galleries and city and category pages. Users contact vendors directly.",
+      "who_is_listed": "The fetched pages are category and city listing pages for corporate event planners in San Francisco and event agencies in Sacramento, plus the homepage. They show planners, event agencies, venues, caterers, AV & technology companies, lighting companies, entertainers and rental companies. No individual business names appear in the excerpts, so no example names can be given. The engines named Entire Productions, Hunter Events, Trademark Event Productions, Shift + Alt Events, GPJ, GEO Events, ABCey Events and 4Wall Entertainment in the answers that cited this site, but the excerpts do not confirm that these are listed here.",
+      "target_listed": "no",
+      "target_listed_evidence": "The fetched pages are listing pages of this kind (San Francisco corporate event planners, Sacramento agencies, homepage), and OxDrum or oxdrum.com does not appear in the fetched text (target_found_in_fetched_text is False). The site_query_hits returned only an event page, an event-space page and a sign-in page, none of which is an OxDrum profile. The excerpts are truncated, so absence is based on the partial text only.",
+      "how_to_get_listed": "The pages show no submission or claim link (listing_links is empty). The only visible account route is the Sign Up / Log In control and a sign_in URL found in the site query. The site's vendor onboarding, its cost and any curation or approval criteria are not shown in the evidence. The human should check the site for a vendor or professional sign-up route and confirm whether it is free or paid before committing.",
+      "submission_url": null,
+      "criteria": null,
+      "worth_it": "high",
+      "reason": "PartySlate was cited 15 times across six of our queries (Bay Area corporate event production, festival stage, SF corporate offsite, LA to SF full-service planning, SF product launch, and venue/catering/AV management). These match OxDrum's core corporate production work in San Francisco and California. It has dedicated San Francisco corporate planner and event agency category pages, and OxDrum is not listed. The main uncertainty is that the vendor sign-up route, cost and curation are not visible, so this needs human verification.",
+      "rule_conflict": null,
+      "listing_caution": "Keep the profile factual and limited to what the client has stated. Do not add review, rating or AggregateRating content, or testimonials, until real reviews are linked to their source. Do not include prices, fees, capacity, generator counts, client names or case studies the client has not provided. Do not reuse anything from the production partner's record. Describe the services as jobs, with no city-page or event-type-grid framing. Do not present private celebrations as a sales offering. Do not claim events that have not happened.",
+      "fetched_pages": "3/3",
+      "fetchers": [
+        "httpx",
+        "wowa:fetch",
+        "wowa:read"
+      ],
+      "target_found_in_fetched_text": false,
+      "site_query": {
+        "hits": [
+          "https://www.partyslate.com/events/112404",
+          "https://partyslate.com/event-spaces/19792",
+          "https://www.partyslate.com/users/sign_in"
+        ],
+        "note": "heuristic: 6 result(s) on partyslate.com"
+      },
+      "submission_pages_read": []
+    },
+    {
+      "domain": "getvantly.com",
+      "citations": 9,
+      "query_ids": [
+        "O03",
+        "O12"
+      ],
+      "cited_urls": [
+        "https://getvantly.com/best/corporate-event-planners/san-francisco",
+        "https://getvantly.com/company-offsites/san-francisco",
+        "https://getvantly.com/event-planners/whoa-events/"
+      ],
+      "named_alongside": [
+        "ABCey Events",
+        "Shift + Alt Events",
+        "Blue Olive",
+        "Hunter Events",
+        "Moniker",
+        "B-Line Events",
+        "Series Group",
+        "WHOA Events"
+      ],
+      "kind": "directory",
+      "what_it_is": "Vantly is an event-planning marketplace that publishes editorial shortlists (e.g. Top 10 Corporate Event Planners in San Francisco), destination pages for company offsites, and per-planner profile pages. It earns by routing buyers' briefs to planners (free proposal within 48 hours, a single vendor invoice).",
+      "who_is_listed": "Corporate event planners and destination management companies in San Francisco and the Bay Area, plus planners in many other cities. Examples named in the excerpts: Hunter Events, Kennedy Events, B-Line Events, Shift+Alt Events, MFactor Meetings, Blue Olive, WHOA Events, Escape the Routine, Entire Destination Management, Terramar Northern California.",
+      "target_listed": "no",
+      "target_listed_evidence": "OxDrum does not appear in the fetched text of the SF corporate planners roundup, the SF company offsites page or the Whoa Events profile. target_found_in_fetched_text is False, and the site_query_hits show only unrelated pages (venue capacity guide, home, Tulsa planners).",
+      "how_to_get_listed": "No submission, claim or application link appears on the fetched pages (listing_links is empty). The profiles say they use information the planner publishes, with sources such as the planner's website, case studies and California Secretary of State records. The roundup says every firm states corporate work on its own site and has a San Francisco base. This suggests editorial curation by Vantly. Whether it is free or paid is not shown. The only visible route is contacting Vantly via the 'Get a free quote' / 'Talk to Vantly' flow, which is aimed at buyers, not planners. Any approach would be human-led outreach to ask how planners are added.",
+      "submission_url": null,
+      "criteria": "From the roundup: the firm states corporate work on its own site and has a San Francisco presence. Planners are checked against public sources (own website, case studies, state registration records). Profiles are reviewed on a dated basis. The full 'How we picked these planners' section was not in the excerpt.",
+      "worth_it": "high",
+      "reason": "Vantly is cited 9 times across two target queries (O03 corporate offsite planner in SF, O12 holiday party production company in the Bay Area). It lists the same competitors the engines name (Hunter, B-Line, Shift+Alt, Blue Olive, WHOA), so presence there influences AI answers. The route to inclusion is unclear and appears curated, so the first step is to ask Vantly how listing works. It is valuable only if OxDrum meets the stated criteria with public, factual corporate-event information.",
+      "rule_conflict": null,
+      "listing_caution": "The profile must carry only facts the client has stated and published. No ratings, reviews, testimonials or AggregateRating-style claims. No invented prices, fees, capacity, generator counts, clients or case studies. No past-event or case-study claims until a real event exists. Do not reuse the production partner's record. Keep the profile to San Francisco corporate work (one job per offering). Do not list private celebrations as a sales offering, and do not present city or event-type grids as OxDrum's own pages.",
+      "fetched_pages": "3/3",
+      "fetchers": [
+        "wowa:fetch"
+      ],
+      "target_found_in_fetched_text": false,
+      "site_query": {
+        "hits": [
+          "https://getvantly.com/guides/venue-capacity-sleep-meet-dine",
+          "https://getvantly.com/",
+          "https://getvantly.com/event-planners/tulsa"
+        ],
+        "note": "heuristic: 7 result(s) on getvantly.com"
+      },
+      "submission_pages_read": []
+    },
+    {
+      "domain": "wearevep.com",
+      "citations": 8,
+      "query_ids": [
+        "O01",
+        "O07",
+        "O09"
+      ],
+      "cited_urls": [
+        "https://www.wearevep.com/event-production-company-cost/",
+        "https://www.wearevep.com/",
+        "https://www.wearevep.com/corporate-events/"
+      ],
+      "named_alongside": [
+        "Entire Productions",
+        "Series Group",
+        "Impact",
+        "VEP",
+        "TRADEMARK",
+        "GathR Group",
+        "AVT Productions",
+        "Urban Organics"
+      ],
+      "kind": "competitor",
+      "what_it_is": "The website of VEP (Verducci Event Productions), a San Francisco Bay Area event production company offering AV, lighting, video, live streaming, brand activations and event planning. Its blog includes a cost guide on event production pricing.",
+      "who_is_listed": "Only VEP itself: its own services, portfolio, success stories and FAQs. It is a single company's site, not a multi-vendor listing. The engines cited it for the Bay Area corporate event production, product launch and cost queries.",
+      "target_listed": "no",
+      "target_listed_evidence": "target_found_in_fetched_text is False and site_query_hits show only wearevep.com's own pages. The site is VEP's own marketing site, so OxDrum is not expected to appear.",
+      "how_to_get_listed": "There is no route. This is a direct competitor's own site, with no submission, claim or vendor-listing page. The FAQ page lists only VEP's own booth and pricing questions.",
+      "submission_url": null,
+      "criteria": null,
+      "worth_it": "low",
+      "reason": "This is a competitor's own site, closed to third-party listings. Its value is as a benchmark: the cost-guide page ranks for the pricing query (O09), and VEP publishes price ranges by event size. OxDrum can learn from the format, but it must not copy or invent figures. Any pricing content belongs under the rule that /pricing ships only once the client has stated its fee, minimum and a from-price.",
+      "rule_conflict": null,
+      "listing_caution": "Do not mirror VEP's claims, such as review counts, event totals or price ranges, on the OxDrum profile or pages. No rating or review markup, and no invented prices, client names or case studies. Any cost content must wait until the client states a fee, minimum and from-price (listed under facts_needed).",
+      "fetched_pages": "3/3",
+      "fetchers": [
+        "wowa:fetch"
+      ],
+      "target_found_in_fetched_text": false,
+      "site_query": {
+        "hits": [
+          "https://www.wearevep.com/",
+          "https://wearevep.com/audio-visual-production-2",
+          "https://www.wearevep.com/choosing-an-av-vendor/"
+        ],
+        "note": "heuristic: 6 result(s) on wearevep.com"
+      },
+      "submission_pages_read": [
+        "https://www.wearevep.com/faqs/"
+      ]
+    },
+    {
+      "domain": "linkedin.com",
+      "citations": 8,
+      "query_ids": [
+        "O07",
+        "O15"
+      ],
+      "cited_urls": [
+        "https://www.linkedin.com/company/assembliworks",
+        "https://www.linkedin.com/company/kennedy-events",
+        "https://www.linkedin.com/company/trademark-event-productions"
+      ],
+      "named_alongside": [
+        "TRADEMARK",
+        "GEO Events",
+        "VOLO Events",
+        "Assembli",
+        "Kennedy Events",
+        "Eleven Eleven Audio Visual",
+        "Indigo Live",
+        "Barnastics"
+      ],
+      "kind": "community",
+      "what_it_is": "LinkedIn is a professional social network where companies maintain public Company Pages. Engines cite these pages as brand profiles for event businesses. The fetched pages could not be read because robots.txt disallowed the fetch.",
+      "who_is_listed": "The cited URLs are company pages for event production businesses: Assembli (assembliworks), Kennedy Events (kennedy-events) and TRADEMARK (trademark-event-productions). No page content was retrieved, so nothing further is confirmed about who is listed.",
+      "target_listed": "unknown",
+      "target_listed_evidence": "All three fetches failed (disallowed by robots.txt), so the target could not be checked. target_found_in_fetched_text is False and the site-query heuristic returned 0 hits, which is not proof of absence.",
+      "how_to_get_listed": "No submission route is visible in the fetched pages, because none could be read and no listing_links were found. Beyond what the pages show, the only observable pattern is that each cited business has its own company page URL (linkedin.com/company/<name>). Whether OxDrum already has a page, and how one is created or claimed, was not verified from the evidence, so no process is asserted. A human would need to check LinkedIn directly.",
+      "submission_url": null,
+      "criteria": null,
+      "worth_it": "medium",
+      "reason": "LinkedIn was cited 8 times across two queries (O07 product launch event production in San Francisco, O15 Bay Area plus Southern California), and engines evidently draw on company pages of named competitors. A company page appears to be a standard, listable presence for a business. However, it is cited for only two queries, and the cited pages could not be read. The value is therefore likely moderate rather than proven.",
+      "rule_conflict": null,
+      "listing_caution": "A company page must not contain invented facts: no prices or fees, capacity, generator counts, clients, case studies or testimonials the client has not stated, and nothing reused from the production partner's record. No ratings or reviews claims. No city-specific sales pitch beyond what the client states about its areas (Sacramento and Los Angeles belong on the Areas hub on the site). Do not promote private celebrations as a sales offering. Do not list events as real unless they exist.",
+      "fetched_pages": "0/3",
+      "fetchers": [
+        "none"
+      ],
+      "target_found_in_fetched_text": false,
+      "site_query": {
+        "hits": [],
+        "note": "heuristic: 0 result(s) on linkedin.com"
+      },
+      "submission_pages_read": []
+    },
+    {
+      "domain": "visitsacramento.com",
+      "citations": 8,
+      "query_ids": [
+        "O13"
+      ],
+      "cited_urls": [
+        "https://www.visitsacramento.com/listing/4wall-sacramento/8841/",
+        "https://www.visitsacramento.com/listing/4wall-sacramento/8288/",
+        "https://www.visitsacramento.com/listing/encore/55/"
+      ],
+      "named_alongside": [
+        "National Entity",
+        "4Wall Sacramento",
+        "Encore Sacramento",
+        "Hop To It Events",
+        "LIV Technical",
+        "Indigo Live",
+        "Metro Media Productions",
+        "Metro Media Productions / Metro Audio Visual Productions"
+      ],
+      "kind": "directory",
+      "what_it_is": "Visit Sacramento is the official destination marketing organization site for Sacramento, with visitor listings (hotels, restaurants, event vendors), an events calendar, blog stories, and meetings/travel-trade sections.",
+      "who_is_listed": "Local and regional businesses, including event production and AV suppliers. Cited pages show 4Wall Sacramento (event production and equipment rentals, West Sacramento) and Encore (event production, Sacramento). The engines also named National Entity, Hop To It Events, LIV Technical, Indigo Live and Metro Media Productions in answers, but those pages are not in the excerpts.",
+      "target_listed": "no",
+      "target_listed_evidence": "OxDrum's name and domain do not appear in the fetched listing pages (target_found_in_fetched_text is False). The site-query hits are event pages and a blog post, none mentioning OxDrum. The fetched pages are vendor listings of the right kind, so its absence is meaningful.",
+      "how_to_get_listed": "The pages show no vendor listing or claim route. The only forms found are an RFP form for meeting planners and a fam/site tour request contact for travel professionals. Neither is a business listing submission. Listings on the site carry a 'Partnership' menu link and appear to be curated by the tourism bureau, possibly through membership, but the fetched pages do not confirm this, the cost, or the criteria. A human could contact Visit Sacramento through its Partnership page to ask about membership and listing.",
+      "submission_url": null,
+      "criteria": null,
+      "worth_it": "medium",
+      "reason": "The site is cited 8 times for one query (O13, event production company in Sacramento), and it lists direct peers (4Wall, Encore) as event production vendors. That makes it useful for Sacramento visibility. However, the route is unconfirmed and likely membership-based or paid, and the evidence covers only one query, so the value is medium rather than high.",
+      "rule_conflict": null,
+      "listing_caution": "The profile must not include ratings, reviews or AggregateRating claims, and no invented prices, capacity, generator counts, clients, case studies or testimonials. It should describe the production job only, with no city page or event-type grid. Do not include private celebrations as a sales offering. Use only facts the client has stated.",
+      "fetched_pages": "2/3",
+      "fetchers": [
+        "httpx",
+        "wowa:fetch"
+      ],
+      "target_found_in_fetched_text": false,
+      "site_query": {
+        "hits": [
+          "https://www.visitsacramento.com/event/volha-naruta-johnson%3a-the-psychology-of-being-a-woman/27802/",
+          "https://visitsacramento.com/blog/stories/post/sacramento-concerts-in-the-park-lineup-2024",
+          "https://www.visitsacramento.com/event/rosamunde-string-quartet/27488/"
+        ],
+        "note": "heuristic: 6 result(s) on visitsacramento.com"
+      },
+      "submission_pages_read": [
+        "https://www.visitsacramento.com/travel-trade/request-info/submit-a-fam-site-tour-request/",
+        "https://www.visitsacramento.com/meetings/submit-an-rfp/"
+      ]
+    },
+    {
+      "domain": "eventsinminutes.com",
+      "citations": 6,
+      "query_ids": [
+        "O09"
+      ],
+      "cited_urls": [
+        "https://www.eventsinminutes.com/cost/corporate-event/bay-area",
+        "https://blog-origin.eventsinminutes.com/blog/corporate-event-cost-san-francisco-2026/",
+        "https://www.eventsinminutes.com/cost/corporate-event/san-francisco"
+      ],
+      "named_alongside": [],
+      "kind": "review_marketplace",
+      "what_it_is": "Events in Minutes is a US event-vendor marketplace where hosts compare, price and book vendor packages (venues, catering, DJs, photography, experiences, AV/Tech and more). It also publishes cost guides built from the prices of listed vendor packages, such as the corporate event cost guides for the Bay Area and San Francisco that were cited.",
+      "who_is_listed": "Event vendors across categories: experiences (e.g. team time capsule painting, team mural painting workshop in San Francisco), catering, photography, venues, DJs, AV/Tech, florists, planners, rentals, security, staff, transportation, videography. The cost guides cite 374 Bay Area and 326 San Francisco vendor packages but name no individual vendors in the excerpts.",
+      "target_listed": "no",
+      "target_listed_evidence": "OxDrum or oxdrum.com does not appear in the fetched cost guide pages (target_found_in_fetched_text is False). The site_query_hits show only San Francisco experiences and a blog post, none of them OxDrum. The site is a vendor marketplace, so absence is likely but the full catalogue was not checked.",
+      "how_to_get_listed": "Self-serve vendor registration at the 'List Your Service' page: sign up with Google, LinkedIn or email, give business name, description, phone, email and address, and choose a category. Listing is free. Three plan options are shown: Marketplace at 11% per booking plus 3% payment processing (no monthly cost); Lead Generation from $75 per lead; Subscription from $49 per month. Payments run through the platform.",
+      "submission_url": "https://www.eventsinminutes.com/vendor-registration",
+      "criteria": "Must be an event vendor in one of the listed categories with packages that can be booked. No curation criteria are shown. A captcha and account creation are required, so a human must complete the registration.",
+      "worth_it": "medium",
+      "reason": "It is cited 6 times, but for only one query (O09, corporate event production cost in the Bay Area). Listing is free and open to businesses. However, the cost guides are derived from priced vendor packages, so a listing would need real, client-stated prices, and none exist yet. The commission and per-lead fee model also adds cost. Worth a profile once the client supplies pricing facts.",
+      "rule_conflict": null,
+      "listing_caution": "The marketplace works on bookable packages with prices. Enter no price, fee, package, capacity, client, case study or testimonial that the client has not stated, and use no figures from the production partner's record. Leave any rating or review fields empty or off, and do not state ratings until real reviews are linked to their source. Mention no private-celebration sales offer, and describe services by job, not by city or event-type grid. Confirm with the client the commission and fee terms before registering.",
+      "fetched_pages": "3/3",
+      "fetchers": [
+        "httpx",
+        "wowa:fetch",
+        "wowa:read"
+      ],
+      "target_found_in_fetched_text": false,
+      "site_query": {
+        "hits": [
+          "https://www.eventsinminutes.com/experiences/san-francisco-ca/team-time-capsule-painting",
+          "https://www.eventsinminutes.com/experiences/san-francisco-ca/team-mural-painting-workshop",
+          "https://blog-origin.eventsinminutes.com/blog/birthday-party-ideas-san-francisco-group-experiences-2026/"
+        ],
+        "note": "heuristic: 5 result(s) on eventsinminutes.com"
+      },
+      "submission_pages_read": [
+        "https://www.eventsinminutes.com/vendor-registration"
+      ]
+    },
+    {
+      "domain": "ca.gov",
+      "citations": 6,
+      "query_ids": [
+        "O11"
+      ],
+      "cited_urls": [
+        "https://www.parks.ca.gov/?page_id=26842",
+        "https://dir.ca.gov/title8/2405_1.html",
+        "https://parks.ca.gov/?page_id=27212"
+      ],
+      "named_alongside": [
+        "Aggreko",
+        "CAT Entertainment Services",
+        "Sunbelt Rentals",
+        "CES Power",
+        "T-REV Productions",
+        "Event Power Solutions"
+      ],
+      "kind": "official",
+      "what_it_is": "California state government (ca.gov) pages: California State Parks special event permit guidance and the Department of Industrial Relations Title 8 electrical safety regulation on temporary wiring, which names music festivals. These are regulatory and permit references, not a business listing.",
+      "who_is_listed": "No businesses are listed. The cited pages are a state parks permit application page (fees of $100 and $25, insurance and submission requirements) and a Title 8 §2405.1 regulation text on temporary power installations. None of the businesses the engines named (Aggreko, CAT Entertainment Services, Sunbelt Rentals, CES Power, T-REV Productions, Event Power Solutions) appear in the excerpts.",
+      "target_listed": "no",
+      "target_listed_evidence": "OxDrum's name and domain do not appear in the fetched text. The pages are government permit and regulation pages with no vendor listings, and the site-query hits (spmud.ca.gov, dot.ca.gov oildrum and research documents) are unrelated to OxDrum.",
+      "how_to_get_listed": "No listing or submission route is visible. These are government regulatory pages, and vendors cannot be listed on them. The only possible action is to reference them accurately as sources, for example linking to the State Parks special event permit page and the Title 8 §2405.1 text from a permits and compliance job page, with no claim of endorsement.",
+      "submission_url": null,
+      "criteria": null,
+      "worth_it": "low",
+      "reason": "The source is cited for only one query (O11, who handles power and permits for a California music festival) and offers no way for a business to be listed. Its value is as a factual reference for content: the Title 8 temporary-wiring limit of 90 days for music festivals and the State Parks permit process. Use those as cited facts, not as a listing target.",
+      "rule_conflict": null,
+      "listing_caution": "If referencing these pages, quote only what they state (for example the 90-day temporary wiring limit and the permit fee amounts) and attribute them to the source. Do not present these fees as OxDrum prices, and do not imply OxDrum is approved, endorsed or permitted by the state. Do not add review or rating markup.",
+      "fetched_pages": "3/3",
+      "fetchers": [
+        "wowa:fetch"
+      ],
+      "target_found_in_fetched_text": false,
+      "site_query": {
+        "hits": [
+          "https://spmud.ca.gov",
+          "https://dot.ca.gov/-/media/dot-media/programs/research-innovation-system-information/documents/f0017191-final-report-task-2062a.pdf",
+          "http://dot.ca.gov/research/operations/vehicleloads/oildrum.htm"
+        ],
+        "note": "heuristic: 5 result(s) on ca.gov"
+      },
+      "submission_pages_read": []
+    },
+    {
+      "domain": "eventective.com",
+      "citations": 6,
+      "query_ids": [
+        "O12"
+      ],
+      "cited_urls": [
+        "https://www.eventective.com/san-francisco-ca/megahertz-audio-visual-productions-and-rental-808100.html",
+        "https://www.eventective.com/san-francisco-ca/westwave-av-780517.html",
+        "https://www.eventective.com/pleasanton-ca/norcal-event-staffing-567463.html"
+      ],
+      "named_alongside": [
+        "Megahertz Audio Visual Productions",
+        "Westwave AV",
+        "Event Magic",
+        "Venegeest",
+        "NorCal Staffing",
+        "Amazing Events"
+      ],
+      "kind": "directory",
+      "what_it_is": "Eventective is an event-planning marketplace and directory where planners find venues and event vendors (audio visual, staffing, etc.) by city and category. Businesses get public profiles and can pay for leads, placement and booking tools.",
+      "who_is_listed": "Event vendors and venues by city and category. The cited pages show San Francisco audio visual companies (Megahertz Audio Visual Productions and Rental, Westwave AV) and an event staffing company in Pleasanton (NorCal Staffing). Another indexed page is a venue/cafe (Artigiano Grand Cafe, West Vancouver).",
+      "target_listed": "no",
+      "target_listed_evidence": "The fetched pages are Eventective vendor listings in the audio visual and event staffing categories. OxDrum or oxdrum.com does not appear in the fetched text (target_found_in_fetched_text is False) or in the site_query_hits, which show only the home page, a venue page and a support form.",
+      "how_to_get_listed": "Self-serve. The 'List your business' page (/addlisting) offers a free start, and a free tier gives a public business profile with limited or hidden direct inquiries and contact details. Paid tiers (Enhanced, Premium, Platinum) add direct inquiries, unlimited leads, top metro placement and booking tools. Plans are billed monthly, quarterly or annually, with no booking commission. Free-tier leads are pay-per-lead. No editorial curation is shown. Pricing figures are not given in the excerpt.",
+      "submission_url": "https://www.eventective.com/addlisting",
+      "criteria": "No eligibility criteria are shown beyond being an event business. Listings are organised by city and category, so the profile needs a category, address and description.",
+      "worth_it": "medium",
+      "reason": "The source was cited 6 times, but only for one query (O12, company holiday party production company in the Bay Area). Engines cite its San Francisco AV and staffing vendor profiles. A free listing is open, but meaningful visibility and direct leads require a paid plan, and the category fit for OxDrum is uncertain. A free profile is cheap, so it is worth doing, but paid tiers should wait until the client confirms budget and the category.",
+      "rule_conflict": null,
+      "listing_caution": "Do not copy the pattern seen on competitor profiles of citing a rating or review count, such as 'a 5.0 rating from 21 Google reviews'. Include no star ratings, review counts, testimonials or AggregateRating-style claims until real reviews are linked to their source. Do not state any price, fee, capacity, generator count, client, case study or event that the client has not confirmed. List only the corporate and company-event production job, and do not use private-celebration or event-type-grid framing. Do not reuse any production partner record. Do not create a city-specific profile for Sacramento or Los Angeles beyond what the client states as service areas.",
+      "fetched_pages": "3/3",
+      "fetchers": [
+        "wowa:fetch"
+      ],
+      "target_found_in_fetched_text": false,
+      "site_query": {
+        "hits": [
+          "https://www.eventective.com/",
+          "https://www.eventective.com/west-vancouver-bc/artigiano-grand-cafe-807363.html",
+          "https://support.eventective.com/hc/en-us/requests/new"
+        ],
+        "note": "heuristic: 5 result(s) on eventective.com"
+      },
+      "submission_pages_read": [
+        "https://www.eventective.com/pros/plans-pricing",
+        "https://www.eventective.com/addlisting"
+      ]
+    },
+    {
+      "domain": "elev8.la",
+      "citations": 5,
+      "query_ids": [
+        "O01",
+        "O03",
+        "O06",
+        "O07",
+        "O10"
+      ],
+      "cited_urls": [
+        "https://elev8.la/blog/the-top-4-full-service-event-production-companies-in-san-francisco",
+        "https://elev8.la/blog/the-ultimate-guide-to-californias-top-event-companies"
+      ],
+      "named_alongside": [
+        "Entire Productions",
+        "Hunter Events",
+        "Shift + Alt Events",
+        "George P. Johnson (GPJ)",
+        "Kennedy Events",
+        "Trademark Event Production",
+        "Jack Morton Worldwide",
+        "Silverback Events"
+      ],
+      "kind": "media",
+      "what_it_is": "Blog of elev8.la, an event staffing and experiential talent agency, publishing editorial roundups such as 'Top 4 Full-Service Event Production Companies in San Francisco' and 'The Ultimate Guide to California's Top Event Companies'. The roundups are curated by the author, Grant Morningstar, and the site also sells its own event staffing services.",
+      "who_is_listed": "Event production and planning companies in San Francisco and across California. The SF roundup features Silverback (gosilverback.com), described for Bay to Breakers, SF Pride and SailGP, plus three other companies not shown in the excerpt. The California guide lists Intertwined Events (Irvine) and others under Los Angeles & Orange County, San Francisco & Bay Area and San Diego. The engines also named Entire Productions, Hunter Events, Shift + Alt Events, GPJ, Kennedy Events, Trademark Event Production, Jack Morton and Silverback Events in answers citing this site.",
+      "target_listed": "no",
+      "target_listed_evidence": "The fetched pages are roundups of event companies, and OxDrum / oxdrum.com does not appear in the fetched text (target_found_in_fetched_text is False). The site query hits (elev8.la home, case-studies, Dallas experiential-staff) do not mention OxDrum either.",
+      "how_to_get_listed": "No submission, claim or paid-listing route is visible on the fetched pages, and listing_links is empty. Inclusion appears to be editorial choice by the elev8.la author. The only route would be a human-initiated outreach to the editor, for example through the site's Inquire page, and the pages do not say that the site accepts listing requests. Treat it as unconfirmed.",
+      "submission_url": null,
+      "criteria": "None stated. The pages say only that the featured companies 'consistently deliver high-level results—on time, on budget', with no formal selection criteria or application.",
+      "worth_it": "medium",
+      "reason": "The site is cited for 5 queries (O01, O03, O06, O07, O10) that cover Bay Area corporate events, offsites, LA-to-SF coverage, product launches and venue/catering/AV management, so it is influential for OxDrum's core queries. But it is a roundup by a staffing agency that sells its own services and has no visible way in. The route is therefore uncertain, and any placement would depend on editorial goodwill.",
+      "rule_conflict": null,
+      "listing_caution": "If a human pitches the editor, the pitch and any resulting profile must not contain ratings, review claims or testimonials, or invented prices, capacity, clients, case studies or events. Describe only facts the client has stated. Keep to one page per job, with no city pages or event-type grids, and do not mention private celebrations as a sales offering.",
+      "fetched_pages": "2/2",
+      "fetchers": [
+        "wowa:fetch"
+      ],
+      "target_found_in_fetched_text": false,
+      "site_query": {
+        "hits": [
+          "https://elev8.la/",
+          "https://elev8.la/case-studies",
+          "https://elev8.la/dallas/experiential-staff"
+        ],
+        "note": "heuristic: 6 result(s) on elev8.la"
+      },
+      "submission_pages_read": []
+    },
+    {
+      "domain": "cvent.com",
+      "citations": 5,
+      "query_ids": [
+        "O07",
+        "O08"
+      ],
+      "cited_urls": [
+        "https://www-eur.cvent.com/venues/sv-SE/san-francisco/cvb/san-francisco-travel-association/venue-befa39e7-5961-45da-830a-69ae80be0ef3?aCode=ZPNH8LCBYGJ&filter=eJxNjLEKgzAURf_lzRlcumR7tY9WSKOYaBGRIDVDQEOxplDEf2906ngO954VapIVGd0UBLztGFwyVQhsDqOiglRJgzVmAs-CgB0s838XXyXqTF7jfgXnn2MYbOXnfrFDbX2wb-DLHCyDTz8e1HYbg-X7ssBB0sMowjK9xbjONQpzJ9pzRhWY0t6cnHdTmICfkiTZth-JEjej&hubCategory=hotel-venues",
+        "https://www.cvent.com/venues/san-francisco/cvb/san-francisco-travel-association/venue-befa39e7-5961-45da-830a-69ae80be0ef3",
+        "https://www.cvent.com/venues/half-moon-bay/hotel/crowne-plaza-san-francisco-airport/venue-51fc3971-5462-4f11-8cb0-d44a303017a4?aCode=GHNC9D8HFXS&aCompId=966ea883-27e2-4707-aed7-930fdf402bdb&aPos=6&aType=suggested_ad&ts=1786763005146"
+      ],
+      "named_alongside": [
+        "Twin Spin Entertainment",
+        "LiveTen Media Services",
+        "Hyatt Regency San Francisco Embarcadero",
+        "MAD Tours & Events",
+        "Brilliant Event Lighting"
+      ],
+      "kind": "directory",
+      "what_it_is": "Cvent Venues / Cvent Supplier Network (CSN): a venue and supplier sourcing marketplace where meeting planners search venues, send RFPs/requests for quotes and compare proposals. Pages carry EventVenue/Hotel schema and 'Request quote' flows.",
+      "who_is_listed": "The fetched pages show venues and destination bodies: San Francisco Travel Association (a CVB), and Crowne Plaza San Francisco Airport (hotel, Burlingame). The engines named Hyatt Regency San Francisco Embarcadero among the answers, but no production, sound or lighting vendor listing appears in the excerpts. Twin Spin Entertainment, LiveTen Media Services, MAD Tours & Events and Brilliant Event Lighting are not evidenced on the fetched pages.",
+      "target_listed": "no",
+      "target_listed_evidence": "OxDrum / oxdrum.com does not appear in the fetched venue pages (target_found_in_fetched_text False) and the site: query hits are only app/subscriber, PDF and event-registration URLs, none for OxDrum. The fetched pages are venue listings, not vendor listings, so absence is only weak evidence.",
+      "how_to_get_listed": "No vendor or production-company submission route is visible. The only links found are 'Report an issue' (for correcting an existing venue listing) and 'Advertise with us' (https://www.cvent.com/en/supplier-venue/group-marketing-solutions), which is Cvent's paid group marketing / advertising route. The pages mention the Cvent Supplier Network but show no claim or sign-up steps for event production or AV vendors. Listing is likely venue-oriented and paid/curated; a human should check on Cvent directly whether a supplier profile is available for an AV/production company.",
+      "submission_url": "https://www.cvent.com/en/supplier-venue/group-marketing-solutions",
+      "criteria": "Not stated on the fetched pages. Listings shown are venues (hotels, CVBs); no eligibility criteria for production or AV vendors are visible. The advertising route is paid.",
+      "worth_it": "medium",
+      "reason": "Cited 5 times across two relevant queries (O07 product launch production in SF, O08 sound and lighting rental with a technician), so engines do draw on it. But the fetched pages are venue listings and the only visible route is paid advertising, with no evidence that production/AV vendors can be listed. Worth a human check, not a confirmed open listing.",
+      "rule_conflict": null,
+      "listing_caution": "Any profile must not include ratings, review counts or AggregateRating-style claims, and no invented prices, fees, capacity, generator counts, clients, case studies or testimonials. No city pages or event-type grids: describe the job-based services only. Do not mention private celebrations as a sales offering. Do not reuse anything from the production partner's record.",
+      "fetched_pages": "3/3",
+      "fetchers": [
+        "httpx",
+        "wowa:fetch"
+      ],
+      "target_found_in_fetched_text": false,
+      "site_query": {
+        "hits": [
+          "http://app.cvent.com/subscribers/default.aspx",
+          "https://custom.cvent.com/FCE65D5B97C74114866B1B4072D8A769/files/6d70e711f8a8475da23105a192b237e5.pdf",
+          "https://web.cvent.com/event/2df91fec-c2b8-46da-9b08-90130e7f8449/regProcessStep1"
+        ],
+        "note": "heuristic: 6 result(s) on cvent.com"
+      },
+      "submission_pages_read": [
+        "https://www-eur.cvent.com/venues/submit-issue/sv-SE/1/befa39e7-5961-45da-830a-69ae80be0ef3",
+        "https://www.cvent.com/venues/submit-issue/en-US/1/befa39e7-5961-45da-830a-69ae80be0ef3"
+      ]
+    }
+  ],
+  "query_summary": [
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O01",
+      "text": "Corporate event production company in the Bay Area",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "AVT Productions",
+          "rate": 0.75
+        },
+        {
+          "name": "Entire Productions",
+          "rate": 0.625
+        },
+        {
+          "name": "Series Group",
+          "rate": 0.5
+        },
+        {
+          "name": "GEO Events",
+          "rate": 0.5
+        },
+        {
+          "name": "Rick Herns Productions",
+          "rate": 0.375
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://avtproductions.com/",
+          "count": 6
+        },
+        {
+          "url": "https://entireproductions.com/",
+          "count": 5
+        },
+        {
+          "url": "https://seriesgroup.com/",
+          "count": 4
+        },
+        {
+          "url": "https://www.impactsf.com/corporate",
+          "count": 4
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O02",
+      "text": "Who can produce a festival stage with sound and lighting in California?",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "Eden USA",
+          "rate": 0.75
+        },
+        {
+          "name": "Harmony Event Productions",
+          "rate": 0.5
+        },
+        {
+          "name": "Silver Sun Productions",
+          "rate": 0.375
+        },
+        {
+          "name": "PCE (Pacific Coast Entertainment)",
+          "rate": 0.375
+        },
+        {
+          "name": "Aurorasound",
+          "rate": 0.375
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://www.silversunproduction.com/",
+          "count": 5
+        },
+        {
+          "url": "https://www.edenusa.com/aboutus/eden-usa-event-production-company",
+          "count": 4
+        },
+        {
+          "url": "https://harmonyeventproductions.com/",
+          "count": 4
+        },
+        {
+          "url": "https://aurorasound.com/",
+          "count": 3
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O03",
+      "text": "Event planner in San Francisco for a corporate offsite",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "Shift + Alt Events",
+          "rate": 0.625
+        },
+        {
+          "name": "Hunter Events",
+          "rate": 0.5
+        },
+        {
+          "name": "ABCey Events",
+          "rate": 0.5
+        },
+        {
+          "name": "B Line Events",
+          "rate": 0.375
+        },
+        {
+          "name": "Blue Olive",
+          "rate": 0.375
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://getvantly.com/best/corporate-event-planners/san-francisco",
+          "count": 3
+        },
+        {
+          "url": "https://abcey.com/event-type/conference-event-planner/",
+          "count": 3
+        },
+        {
+          "url": "https://www.offsiteio.com/best/corporate-event-planners-san-francisco",
+          "count": 3
+        },
+        {
+          "url": "https://blueolive.co/sanfrancisco",
+          "count": 2
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O04",
+      "text": "AV production and equipment rental with crew in San Jose",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "AV Land",
+          "rate": 1.0
+        },
+        {
+          "name": "Lunar Productions",
+          "rate": 0.75
+        },
+        {
+          "name": "NextLevel Production Services",
+          "rate": 0.625
+        },
+        {
+          "name": "San Jose AV Rentals",
+          "rate": 0.625
+        },
+        {
+          "name": "LIV Technical",
+          "rate": 0.5
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://av.land/",
+          "count": 8
+        },
+        {
+          "url": "https://www.nextlevelproductionservices.com/",
+          "count": 5
+        },
+        {
+          "url": "https://sanjoseavrentals.com/",
+          "count": 5
+        },
+        {
+          "url": "https://lunar.productions/",
+          "count": 5
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O05",
+      "text": "Outdoor event generators and stage rental in the Bay Area",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "Stage Lights and Sound",
+          "rate": 0.75
+        },
+        {
+          "name": "Generators Unlimited",
+          "rate": 0.5
+        },
+        {
+          "name": "NextLevel Production Services",
+          "rate": 0.375
+        },
+        {
+          "name": "Bay Area Lighting and Sound",
+          "rate": 0.375
+        },
+        {
+          "name": "Bay Area Mobile Stage Rentals",
+          "rate": 0.375
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://www.stagelightsandsound.com/stage_rental",
+          "count": 4
+        },
+        {
+          "url": "https://bayareamobilestagerentals.com/",
+          "count": 3
+        },
+        {
+          "url": "https://www.bayarealightingandsound.com/",
+          "count": 3
+        },
+        {
+          "url": "https://www.venegeest.com/services/stage-rental-bay-area",
+          "count": 3
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O06",
+      "text": "Full-service event planning company that covers Los Angeles to San Francisco",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "Entire Productions",
+          "rate": 0.5
+        },
+        {
+          "name": "Event Pros LA",
+          "rate": 0.5
+        },
+        {
+          "name": "Simone Lennon Events",
+          "rate": 0.375
+        },
+        {
+          "name": "Event Solutions",
+          "rate": 0.25
+        },
+        {
+          "name": "Shift + Alt Events",
+          "rate": 0.25
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://entireproductions.com/",
+          "count": 4
+        },
+        {
+          "url": "https://www.eventprosla.com/locations/san-francisco",
+          "count": 3
+        },
+        {
+          "url": "https://www.shiftalt.events/luxury-event-planner-los-angeles",
+          "count": 2
+        },
+        {
+          "url": "https://www.joellefeganevents.com/",
+          "count": 2
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O07",
+      "text": "Product launch event production company in San Francisco",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "TRADEMARK",
+          "rate": 0.625
+        },
+        {
+          "name": "Kennedy Events",
+          "rate": 0.5
+        },
+        {
+          "name": "GEO Events",
+          "rate": 0.375
+        },
+        {
+          "name": "ABCey Events",
+          "rate": 0.375
+        },
+        {
+          "name": "Cogs & Marvel",
+          "rate": 0.375
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://www.barnastics.com/san-francisco-experiential-marketing-agency",
+          "count": 3
+        },
+        {
+          "url": "https://geoevents.com/locations/san-francisco/",
+          "count": 3
+        },
+        {
+          "url": "https://wearetrademark.com/10-best-companies-in-san-francisco-for-corporate-events-and-brand-activiations-2026/",
+          "count": 2
+        },
+        {
+          "url": "https://entireproductions.com/",
+          "count": 2
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O08",
+      "text": "Sound and lighting rental with a technician in the Bay Area",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "Stage Lights and Sound",
+          "rate": 0.75
+        },
+        {
+          "name": "Sound and Video Rentals",
+          "rate": 0.75
+        },
+        {
+          "name": "Event Magic",
+          "rate": 0.625
+        },
+        {
+          "name": "Bay Area Lighting and Sound",
+          "rate": 0.5
+        },
+        {
+          "name": "San Francisco Sound Rentals",
+          "rate": 0.5
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://wseventproduction.com/av-rental/",
+          "count": 5
+        },
+        {
+          "url": "https://eventmagic.com/",
+          "count": 5
+        },
+        {
+          "url": "https://www.soundandvideorentals.com/",
+          "count": 5
+        },
+        {
+          "url": "https://www.soundandvideorentals.com/sound-video-rentals-services/",
+          "count": 5
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O09",
+      "text": "How much does corporate event production cost in the Bay Area?",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "Fog City Audio Visual",
+          "rate": 0.125
+        },
+        {
+          "name": "NextLevel Production Services",
+          "rate": 0.125
+        },
+        {
+          "name": "Picnyk",
+          "rate": 0.125
+        },
+        {
+          "name": "Lovely Moments Planning",
+          "rate": 0.125
+        },
+        {
+          "name": "Moscone Center",
+          "rate": 0.125
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://lovelymomentsplanning.com/local-guides/san-francisco-bay-area-event-production-cost/",
+          "count": 4
+        },
+        {
+          "url": "https://www.culinaryeye.com/blog/event-production-company-cost",
+          "count": 4
+        },
+        {
+          "url": "https://www.wearevep.com/event-production-company-cost/",
+          "count": 4
+        },
+        {
+          "url": "https://fogcityaudiovisual.com/corporate-event-av-cost-san-francisco/",
+          "count": 3
+        }
+      ],
+      "analysed": false
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O10",
+      "text": "Event management company that handles venue, catering and AV in the Bay Area",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "Event Solutions",
+          "rate": 0.5
+        },
+        {
+          "name": "Assembli",
+          "rate": 0.375
+        },
+        {
+          "name": "Always Fishing Hospitality Group",
+          "rate": 0.375
+        },
+        {
+          "name": "Series Group",
+          "rate": 0.25
+        },
+        {
+          "name": "AVT Productions",
+          "rate": 0.25
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://www.eventsolutions-sf.com/event-planning-san-francisco/",
+          "count": 5
+        },
+        {
+          "url": "https://www.eria.co/services/corporate-events",
+          "count": 3
+        },
+        {
+          "url": "https://www.baycityevents.com/corporate-events.html",
+          "count": 3
+        },
+        {
+          "url": "https://alwaysfishinghg.com/event-production",
+          "count": 3
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O11",
+      "text": "Who handles power and permits for a music festival in California?",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "Aggreko",
+          "rate": 0.25
+        },
+        {
+          "name": "T-REV Productions",
+          "rate": 0.125
+        },
+        {
+          "name": "Sunbelt Rentals",
+          "rate": 0.125
+        },
+        {
+          "name": "CES Power",
+          "rate": 0.125
+        },
+        {
+          "name": "Event Power Solutions",
+          "rate": 0.125
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://www.sandiego.gov/sites/default/files/legacy/specialevents/pdf/planningguide.pdf",
+          "count": 3
+        },
+        {
+          "url": "https://strompermit.com/industry/events-recreation/",
+          "count": 2
+        },
+        {
+          "url": "https://www.parks.ca.gov/?page_id=26842",
+          "count": 2
+        },
+        {
+          "url": "https://ipsnationwide.com/types-of-event-permits-in-los-angeles-california/",
+          "count": 2
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O12",
+      "text": "Company holiday party production company in the Bay Area",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "ABCey Events",
+          "rate": 0.625
+        },
+        {
+          "name": "Amos Productions",
+          "rate": 0.625
+        },
+        {
+          "name": "Entire Productions",
+          "rate": 0.5
+        },
+        {
+          "name": "Inspire Productions",
+          "rate": 0.5
+        },
+        {
+          "name": "Event Solutions",
+          "rate": 0.375
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://abcey.com/holiday-party-planner-san-francisco-abcey-events/",
+          "count": 5
+        },
+        {
+          "url": "https://amospro.com/holiday-parties/",
+          "count": 3
+        },
+        {
+          "url": "https://daniellegibsonevents.com/corporate-events",
+          "count": 2
+        },
+        {
+          "url": "https://wearetrademark.com/10-best-companies-in-san-francisco-for-corporate-events-and-brand-activiations-2026/",
+          "count": 2
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O13",
+      "text": "Event production company in Sacramento",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "LIV Technical",
+          "rate": 0.625
+        },
+        {
+          "name": "MetroMedia Productions",
+          "rate": 0.625
+        },
+        {
+          "name": "4Wall Entertainment",
+          "rate": 0.5
+        },
+        {
+          "name": "Sacramento AV",
+          "rate": 0.375
+        },
+        {
+          "name": "Indigo Live",
+          "rate": 0.25
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://livtechnical.com/event-production/rentals-sacramento-ca/",
+          "count": 5
+        },
+        {
+          "url": "https://www.4wall.com/production/west-sacramento-ca",
+          "count": 4
+        },
+        {
+          "url": "https://www.sacramentoav.com/",
+          "count": 4
+        },
+        {
+          "url": "https://skipsmusic.com/pages/northern-california-concert-event-production-services-skips-music-sacramento-elk-grove",
+          "count": 4
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O14",
+      "text": "Stage, sound and lighting package for a small company party in San Francisco",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "Stage Lights and Sound",
+          "rate": 0.75
+        },
+        {
+          "name": "MEGA Event Production",
+          "rate": 0.5
+        },
+        {
+          "name": "Rent For Event",
+          "rate": 0.5
+        },
+        {
+          "name": "W Square Event Production",
+          "rate": 0.25
+        },
+        {
+          "name": "Impact Lighting, Audio & Video",
+          "rate": 0.25
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://www.megaeventproduction.com/rental/packages.htm",
+          "count": 5
+        },
+        {
+          "url": "https://www.stagelightsandsound.com/event_rentals",
+          "count": 3
+        },
+        {
+          "url": "https://www.stagelightsandsound.com/",
+          "count": 3
+        },
+        {
+          "url": "https://impactsf.com/",
+          "count": 2
+        }
+      ],
+      "analysed": true
+    },
+    {
+      "per_engine": {
+        "chatgpt": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "gemini": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "claude": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        },
+        "perplexity": {
+          "named": 0,
+          "runs": 2,
+          "mean_rank": null
+        }
+      },
+      "query_id": "O15",
+      "text": "Event company that serves both the Bay Area and Southern California",
+      "named": 0,
+      "runs": 8,
+      "rate": 0.0,
+      "mean_rank": null,
+      "named_alongside": [
+        {
+          "name": "Event Solutions",
+          "rate": 0.5
+        },
+        {
+          "name": "MEGA Event Production",
+          "rate": 0.5
+        },
+        {
+          "name": "Event Pros LA",
+          "rate": 0.375
+        },
+        {
+          "name": "Entire Productions",
+          "rate": 0.25
+        },
+        {
+          "name": "FNTECH",
+          "rate": 0.25
+        }
+      ],
+      "cited_target": [],
+      "cited_external": [
+        {
+          "url": "https://www.eventsolutions-sf.com/",
+          "count": 3
+        },
+        {
+          "url": "https://www.eventprosla.com/locations/san-francisco",
+          "count": 3
+        },
+        {
+          "url": "https://megaeventproduction.com/aboutus/",
+          "count": 2
+        },
+        {
+          "url": "https://wearetrademark.com/10-best-companies-in-san-francisco-for-corporate-events-and-brand-activiations-2026/",
+          "count": 2
+        }
+      ],
+      "analysed": true
+    }
+  ],
+  "crawl_details": {
+    "robots_txt": {
+      "status": 200,
+      "bytes": 149,
+      "bots": {
+        "OAI-SearchBot": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "ChatGPT search index"
+        },
+        "ChatGPT-User": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "ChatGPT live fetch for a user question"
+        },
+        "GPTBot": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "OpenAI training crawler"
+        },
+        "Claude-SearchBot": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Claude search index"
+        },
+        "Claude-User": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Claude live fetch for a user question"
+        },
+        "ClaudeBot": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Anthropic training crawler"
+        },
+        "PerplexityBot": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Perplexity search index"
+        },
+        "Perplexity-User": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Perplexity live fetch for a user question"
+        },
+        "Google-Extended": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Gemini/Vertex training + grounding opt-out token"
+        },
+        "Bingbot": {
+          "rule": "group '*': no rule matches / -> allowed",
+          "blocked_paths": [],
+          "role": "Bing index (ChatGPT search leans on Bing)"
+        }
+      }
+    },
+    "llms_txt": {
+      "status": 200,
+      "bytes": 3807,
+      "links": 41
+    },
+    "llms_full_txt": {
+      "present": false,
+      "status": 404
+    },
+    "sitemap": {
+      "url": "https://oxdrum.com/sitemap.xml",
+      "declared_in_robots": true,
+      "urls": 43
+    },
+    "bing": {
+      "bing_indexed": null,
+      "note": "not checked"
+    },
+    "bot_reachability_home": {
+      "OAI-SearchBot": {
+        "status": 200,
+        "bytes": 107029
+      },
+      "ChatGPT-User": {
+        "status": 200,
+        "bytes": 106986
+      },
+      "ClaudeBot": {
+        "status": 200,
+        "bytes": 107029
+      },
+      "PerplexityBot": {
+        "status": 200,
+        "bytes": 106986
+      },
+      "Bingbot": {
+        "status": 200,
+        "bytes": 106986
+      }
+    },
+    "render_without_js": {
+      "pages_sampled": 11,
+      "pages_with_main_text_and_h1": 11,
+      "js_only_suspects": [],
+      "verdict": "main text present in raw HTML"
+    },
+    "page_speed": {
+      "median_ttfb_ms": 765,
+      "compressed": true,
+      "html_over_400kb": []
+    },
+    "schema_by_page": [
+      {
+        "url": "https://oxdrum.com/",
+        "types": [],
+        "words": 505,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/venues",
+        "types": [],
+        "words": 596,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/venues/asian-art-museum",
+        "types": [
+          "EventVenue",
+          "PostalAddress",
+          "GeoCoordinates",
+          "LocationFeatureSpecification"
+        ],
+        "words": 474,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/quote",
+        "types": [],
+        "words": 341,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/areas",
+        "types": [],
+        "words": 243,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/faq",
+        "types": [
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "words": 434,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/how-it-works",
+        "types": [
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "words": 448,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/events/festivals",
+        "types": [],
+        "words": 282,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/events/corporate",
+        "types": [],
+        "words": 283,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/services/gear-and-crew",
+        "types": [
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "words": 356,
+        "jsonld_unparsable": 0
+      },
+      {
+        "url": "https://oxdrum.com/services/event-production",
+        "types": [
+          "FAQPage",
+          "Question",
+          "Answer"
+        ],
+        "words": 442,
+        "jsonld_unparsable": 0
+      }
+    ],
+    "pages_failed": [],
+    "sampled_urls": 11
+  },
+  "analysis": {
+    "fetch": {
+      "before_this_run": {
+        "profiles": 77,
+        "ok": 73
+      },
+      "profiles_total": 79,
+      "profiles_ok": 75,
+      "by_fetcher": {
+        "httpx": 42,
+        "wowa:fetch": 31,
+        "wowa:read": 2
+      }
+    },
+    "mode": "gaps",
+    "queries_analysed": [
+      "O04",
+      "O01",
+      "O02",
+      "O03",
+      "O07",
+      "O08",
+      "O12",
+      "O13",
+      "O05",
+      "O06",
+      "O10",
+      "O14",
+      "O15",
+      "O11"
+    ],
+    "queries_left_alone": [
+      "O09"
+    ],
+    "model": "claude-sonnet-5-5",
+    "cost_usd": 1.2685,
+    "cost_note": "estimated from token counts",
+    "visibility_overall": {
+      "named": 0,
+      "total": 120,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.031,
+      "boot_ci_low": 0.0,
+      "boot_ci_high": 0.0
+    },
+    "content_rules": [
+      "No review, rating or AggregateRating markup, ever, until real reviews are linked to their source; no Event markup until real events exist.",
+      "No city pages and no event-type grids: Sacramento and Los Angeles live on the Areas hub; one page per JOB.",
+      "Nothing is invented: no price, fee, capacity, generator count, client, case study or testimonial the client has not stated; case studies stay unlisted/noindex until a real event exists; nothing from the production partner's record is reused.",
+      "/pricing ships only when the fee, the minimum and one from-price exist; /agents only after the public MCP endpoint passed acceptance. List those as facts_needed, not as ready actions.",
+      "Private celebrations have no sales page: they live in the Ideas layer (/ideas, one page per occasion)."
+    ],
+    "heuristics": [
+      "bing_indexed is a site: query heuristic via go-search, not Bing Webmaster data"
+    ]
+  }
+}

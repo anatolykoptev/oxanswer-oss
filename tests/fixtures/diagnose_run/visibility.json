@@ -1,0 +1,98 @@
+{
+ "per_engine": {
+  "chatgpt": {
+   "named": 4,
+   "total": 10,
+   "rate": 0.4,
+   "ci_low": 0.17,
+   "ci_high": 0.69
+  }
+ },
+ "overall": {
+  "named": 4,
+  "total": 10,
+  "rate": 0.4,
+  "ci_low": 0.17,
+  "ci_high": 0.69
+ },
+ "per_query": [
+  {
+   "query_id": "A01",
+   "rate": 1.0,
+   "top_competitors": [
+    {
+     "name": "Lakeside Coding Co",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "query_id": "A04",
+   "rate": 0.5,
+   "top_competitors": [
+    {
+     "name": "Fourth Street Auto Services",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "query_id": "A07",
+   "rate": 0.0,
+   "top_competitors": [
+    {
+     "name": "Lakeside Coding Co",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "query_id": "A11",
+   "rate": 0.5,
+   "top_competitors": [
+    {
+     "name": "Lakeside Coding Co",
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "query_id": "A12",
+   "rate": 0.0,
+   "top_competitors": [
+    {
+     "name": "Northgate Euro Garage",
+     "rate": 1.0
+    }
+   ]
+  }
+ ],
+ "competitors": [
+  {
+   "name": "Lakeside Coding Co",
+   "rate": 0.8,
+   "engines": [
+    "chatgpt"
+   ]
+  }
+ ],
+ "cited_domains": [
+  {
+   "domain": "riverside-coding.test",
+   "count": 4
+  },
+  {
+   "domain": "fourth-street-auto.test",
+   "count": 3
+  },
+  {
+   "domain": "northgate-euro.test",
+   "count": 3
+  },
+  {
+   "domain": "acme-garage.test",
+   "count": 3
+  }
+ ],
+ "cost_usd": 0.1
+}

@@ -1,0 +1,112 @@
+package main
+
+import (
+	"fmt"
+	"github.com/anatolykoptev/go-panel/components"
+)
+
+// Page is the shared frame of every company page: the page body comes from the registry.
+templ Page(vm VM) {
+	@Styles()
+	<script src="/admin/oxa-nav.js/"></script>
+	@LiveFrame(vm)
+	<div id="oxa-page">
+		@pageBody(vm)
+	</div>
+}
+
+templ pageBody(vm VM) {
+	if vm.Page == "overview" && !vm.Run.Baseline {
+		@Overview(vm)
+	} else {
+		<div class="oxa">
+			@Head(vm)
+			if vm.Page == "overview" {
+				// A manual app check: Overview carries its own Head, and its loop,
+				// competitors and stepper describe an API run this check is not.
+				@BaselineOverview(vm)
+			} else {
+				@pageFor(vm.Page)(vm)
+			}
+		</div>
+	}
+}
+
+templ Head(vm VM) {
+	<div class="oxa-head">
+		<h2>{ vm.Run.Brief.Business.Name }</h2>
+		@headTools(vm)
+	</div>
+}
+
+// headTools is the company and check pickers plus the run button; Head and the Overview header share it.
+templ headTools(vm VM) {
+	<div class="oxa-tools">
+		if len(vm.Companies) > 1 {
+			<form method="get" action={ templ.URL(vm.Base + "/" + vm.Page + "/") }>
+				<select name="company" data-nav class="pm7-input" aria-label="Company">
+					for _, c := range vm.Companies {
+						<option value={ slugOf(c.Name) } selected?={ c.Domain == vm.Run.Brief.Business.Domain }>{ c.Name }</option>
+					}
+				</select>
+			</form>
+		}
+		if len(vm.History) > 0 {
+			<form method="get" action={ templ.URL(pageURL(vm)) }>
+				<select name="run" data-nav class="pm7-input" aria-label="Check">
+					for _, h := range vm.History {
+						<option value={ h.RunID } selected?={ h.RunID == vm.Run.ID }>{ h.Label }</option>
+					}
+				</select>
+			</form>
+		}
+		@RunButton(vm)
+	</div>
+}
+
+templ CompanyList(items []CompanyItem) {
+	@Styles()
+	<script src="/admin/oxa-nav.js/"></script>
+	<div class="oxa">
+		<div class="oxa-head">
+			<h2>Companies</h2>
+		</div>
+		<div class="oxa-cos">
+			for _, c := range items {
+				<a class="oxa-co pm7-card" href={ templ.URL(c.Href) }>
+					<div>
+						<div class="oxa-co-name">{ c.Name }</div>
+						<div class="oxa-meta">{ c.Domain }</div>
+					</div>
+					if c.HasVis {
+						<div>
+							<div class="oxa-co-fig"><span class="oxa-co-num">{ fmt.Sprint(c.Named) }</span><span class="oxa-co-of">{ fmt.Sprintf("of %d answers name %s", c.Total, c.Name) }</span></div>
+							@components.FunnelView(components.Funnel{Bars: []components.FunnelBar{
+								{Label: "Named", Count: c.Named, Percent: c.Percent, Tone: components.ToneBlue},
+								{Label: "Answers", Count: c.Total, Percent: 100, Tone: components.ToneGray},
+							}})
+						</div>
+						@components.KPIStrip(engineCells(c.Engines))
+					} else {
+						<div class="oxa-meta">No measurement yet.</div>
+					}
+					@components.StepperView(components.Stepper{Label: "Loop", Steps: stepperSteps(c.Steps), Labels: components.StepperLabels{Done: "done", Current: "running", Next: "your move"}})
+					if c.Checked != "" {
+						<div class="oxa-meta oxa-iw">@Icon(IcClock, "latest check")<span>{ c.Checked }</span></div>
+					}
+				</a>
+			}
+			if len(items) == 0 {
+				<div class="oxa-meta">No runs found.</div>
+			}
+		</div>
+	</div>
+}
+
+func chipClass(on bool) string {
+	if on {
+		return "filter-chip active"
+	}
+	return "filter-chip"
+}
+

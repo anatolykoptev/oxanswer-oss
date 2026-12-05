@@ -1,0 +1,33 @@
+package main
+
+// BarChart draws a Chart as an inline SVG: bars, a labelled value axis, labelled bars and the value above
+// each bar. Hovering a bar shows its label, value and note. The surrounding page gives the title.
+templ BarChart(c Chart) {
+	{{ g := chartLayout(c) }}
+	if g.Empty {
+		<div class="oxa-meta">Nothing to draw yet.</div>
+	} else {
+		<figure class="oxa-chart-fig">
+			<figcaption class="oxa-meta">{ c.Title }</figcaption>
+			<svg class="oxa-chart" viewBox={ g.ViewBox } role="img" aria-label={ g.Aria }>
+				for _, t := range g.Ticks {
+					<line class="oxa-chart-grid" x1={ g.PlotLeft } x2={ g.PlotRight } y1={ t.Y } y2={ t.Y }></line>
+					<text class="oxa-chart-axis" x="30" y={ t.Y } dy="4" text-anchor="end">{ t.Label }</text>
+				}
+				for _, b := range g.Bars {
+					<g>
+						<title>{ b.Hover }</title>
+						<rect class="oxa-chart-bar" x={ b.X } y={ b.Y } width={ b.W } height={ b.H } rx="2"></rect>
+						<text class="oxa-chart-val" x={ b.CX } y={ b.Y } dy={ g.ValueDY } text-anchor="middle">{ b.Value }</text>
+						if b.ShowLabel {
+							<text class="oxa-chart-axis" x={ b.CX } y={ g.LabelY } text-anchor="middle">{ b.Label }</text>
+						}
+					</g>
+				}
+			</svg>
+			if c.Unit != "" {
+				<div class="oxa-meta">{ c.Unit }</div>
+			}
+		</figure>
+	}
+}

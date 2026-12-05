@@ -1,0 +1,138 @@
+package main
+
+import "github.com/anatolykoptev/go-panel/components"
+
+// PublishPanel is the publish block of one applied draft: the preflight checklist, the two-step publish and its
+// result. `where` is "row" (the Fixes list) or "draft" (the draft view); it keeps the two element ids apart.
+templ PublishPanel(vm VM, d Draft, where string) {
+	{{ ps := loadPub(vm, d) }}
+	if ps.Show && vm.Run != nil {
+		<section class="pub" id={ pubID(where, d.ActionID) } hx-indicator="this" hx-disabled-elt="find button" hx-target={ "#" + pubID(where, d.ActionID) } hx-swap="outerHTML">
+			if ps.Published {
+				<h4 class="pub-title">Published</h4>
+				<p class="pub-line">
+					{ "Published by " + ps.Rec.PublishedBy + ", " + stamp(ps.Rec.PublishAt) + "." }
+					if isWebURL(ps.Rec.LiveURL) {
+						<a href={ safeURL(ps.Rec.LiveURL) } target="_blank" rel="noopener noreferrer">Open the live page</a>
+					}
+				</p>
+				<p class="pub-line">{ "Digest " + shortDigest(ps.Rec.Digest) + ", based on: " + pubBasisWords[ps.Rec.Basis] + "." }</p>
+			} else {
+				<h4 class="pub-title">Check before publishing</h4>
+				if len(ps.Rows) == 0 {
+					<p class="pub-line">No checklist yet for this draft.</p>
+				} else {
+					<ul class="pub-rows">
+						for _, r := range ps.Rows {
+							<li class="pub-row">
+								<span class={ "pub-word", rowStateClass(r.OK) }>{ r.Word }</span>
+								<span class="pub-label">{ r.Label }</span>
+								<span class="pub-reason">{ r.Reason }</span>
+							</li>
+						}
+					</ul>
+					if ps.Checked != "" {
+						<p class="pub-line">{ "Checked " + ps.Checked + "." }</p>
+					}
+				}
+				{{ ok, why := pubButton(ps.Rows) }}
+				<div class="pub-actions">
+					<form class="pub-form" hx-post={ vm.Base + "/do/publish-check" }>
+						@pubHidden(vm, d, where)
+						<button type="submit" class="btn btn-secondary btn-sm">Check again</button>
+					</form>
+				</div>
+				<form class="pub-form pub-step" hx-post={ vm.Base + "/do/publish-dry" }>
+					@pubHidden(vm, d, where)
+					<label class="pub-field" for={ "basis-" + where + "-" + d.ActionID }>What is this based on?</label>
+					<select class="pm7-input" id={ "basis-" + where + "-" + d.ActionID } name="basis" required>
+						for _, b := range pubBases {
+							<option value={ b } selected?={ b == ps.Basis }>{ pubBasisWords[b] }</option>
+						}
+					</select>
+					<textarea class="pm7-input pub-note" name="note" rows="2" maxlength="600" aria-label="Source note">{ ps.Note }</textarea>
+					<div class="pub-actions">
+						if ok {
+							<button type="submit" class="btn btn-primary">Publish draft</button>
+							<span class="pub-line">Shows the change against the live page first. Nothing is published yet.</span>
+						} else {
+							<button type="submit" class="btn btn-primary" disabled aria-disabled="true">Publish draft</button>
+							<span class="pub-why" role="status">{ why }</span>
+						}
+					</div>
+				</form>
+				if ps.DryReady {
+					<div class="pub-diff">
+						<h4 class="pub-title">What publishing changes</h4>
+						if len(ps.Changes) == 0 {
+							<pre class="pub-raw">{ ps.RawDiff }</pre>
+						}
+						for _, c := range ps.Changes {
+							<div class="pub-change">
+								<div class="pub-field">{ c.Field }</div>
+								<div class="pub-cols">
+									<div><div class="pub-colh">Live now</div><pre class="pub-raw">{ c.Before }</pre></div>
+									<div><div class="pub-colh">After publishing</div><pre class="pub-raw">{ c.After }</pre></div>
+								</div>
+							</div>
+						}
+						<p class="pub-line">{ "Digest " + shortDigest(ps.Rec.Digest) + ", based on: " + pubBasisWords[ps.Rec.Basis] + "." }</p>
+						<form class="pub-form pub-step" hx-post={ vm.Base + "/do/publish-now" }>
+							@pubHidden(vm, d, where)
+							<input type="hidden" name="digest" value={ ps.Rec.Digest }/>
+							<input type="hidden" name="basis" value={ ps.Rec.Basis }/>
+							<input type="hidden" name="note" value={ ps.Rec.Note }/>
+							<label class="pub-field" for={ "typed-" + where + "-" + d.ActionID }>{ "Type your name to confirm: " + vm.By }</label>
+							<input class="pm7-input" id={ "typed-" + where + "-" + d.ActionID } name="typed" autocomplete="off" maxlength="60" required/>
+							<div class="pub-actions">
+								<button type="submit" class="btn btn-primary">Publish now</button>
+								<span class="pub-line">This puts the page live. Your name goes in the audit chain.</span>
+							</div>
+						</form>
+					</div>
+				}
+			}
+			if m := pubError(vm, d.ActionID); m != "" {
+				@components.NoticeView(components.Notice{Level: components.NoticeDanger, Text: m})
+			}
+			<div class="notice notice-info htmx-indicator" role="status">Working. The checks read the live site and the CMS; this can take up to a minute.</div>
+		</section>
+	}
+}
+
+templ pubHidden(vm VM, d Draft, where string) {
+	<input type="hidden" name="_csrf" value={ vm.Token }/>
+	<input type="hidden" name="run" value={ vm.Run.ID }/>
+	<input type="hidden" name="act" value={ d.ActionID }/>
+	<input type="hidden" name="where" value={ where }/>
+}
+
+templ pubStyles() {
+	<style>
+.pub{display:flex;flex-direction:column;gap:8px;margin:0 1rem 16px;padding:12px 0 0;border-top:1px solid var(--border-subtle);max-width:900px}
+.pub-title{font-size:14px;font-weight:600;margin:0;color:var(--text-primary)}
+.pub-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pub-row{display:grid;grid-template-columns:8.5rem minmax(0,15rem) minmax(0,1fr);gap:12px;padding:6px 0;border-top:1px solid var(--border-subtle);font-size:13px;align-items:baseline}
+.pub-row:first-child{border-top:0}
+.pub-word{font-weight:600}
+.pub-ok{color:var(--positive)}
+.pub-bad{color:var(--negative)}
+.pub-label{color:var(--text-primary)}
+.pub-reason,.pub-line{color:var(--text-secondary);font-size:13px;margin:0;overflow-wrap:anywhere}
+.pub-why{color:var(--negative);font-size:13px}
+.pub-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pub-form{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pub-step{margin-top:8px;max-width:640px;align-items:stretch}
+.pub-step .pub-actions{align-items:center}
+.pub-field{font-size:13px;font-weight:600;color:var(--text-primary)}
+.pub-note{min-height:56px;resize:vertical}
+.pub-diff{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding-top:12px;border-top:1px solid var(--border-subtle)}
+.pub-change{display:flex;flex-direction:column;gap:4px}
+.pub-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pub-colh{font-size:12px;color:var(--text-secondary);margin-bottom:2px}
+.pub-raw{margin:0;padding:8px;background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius);font:13px/1.5 inherit;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
+.pub .htmx-indicator{display:none}
+.pub.htmx-request .htmx-indicator{display:block}
+@media (max-width:900px){.pub-row{grid-template-columns:1fr}.pub-cols{grid-template-columns:1fr}}
+	</style>
+}

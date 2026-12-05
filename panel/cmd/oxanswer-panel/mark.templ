@@ -1,0 +1,37 @@
+package main
+
+// OxAnswer mark: a ring with a check cut through it. The geometry is the brand's mark.svg
+// (~/tmp/oxanswer-brand/mark.svg); the check takes the primary text colour so it stays visible on
+// the dark canvas (the brand's dark rule: a Steel check on Iron).
+// id must be unique per instance on a page: the cut is an SVG mask referenced by id.
+templ OxMark(id string, size int) {
+	<svg class="oxa-mark" width={ size } height={ size } viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+		<defs>
+			<mask id={ id } maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+				<rect width="400" height="400" fill="#fff"></rect>
+				<path d="M222 219 L322 100" fill="none" stroke="#000" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"></path>
+			</mask>
+		</defs>
+		<path mask={ "url(#" + id + ")" } fill="#0B5FD3" fill-rule="evenodd" d="M58 214a138 138 0 1 0 276 0a138 138 0 1 0 -276 0ZM110 214a86 86 0 1 0 172 0a86 86 0 1 0 -172 0Z"></path>
+		<path d="M142 218 L186 262 L322 100" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"></path>
+	</svg>
+}
+
+// brandMark is the sidebar-header and login mark (26 px).
+templ brandMark() {
+	@OxMark("oxa-brand-cut", 26)
+}
+
+// stepNode draws one step of the line from the mark: done = the mark itself, current = the blue ring
+// alone, upcoming = a grey ring.
+templ stepNode(key, state string) {
+	if state == stDone {
+		<span class="nd nd-done">
+			@OxMark("oxa-cut-"+key, 36)
+		</span>
+	} else {
+		<svg class={ "nd", templ.KV("nd-now", state != stUp) } width="36" height="36" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+			<path fill-rule="evenodd" d="M58 214a138 138 0 1 0 276 0a138 138 0 1 0 -276 0ZM110 214a86 86 0 1 0 172 0a86 86 0 1 0 -172 0Z"></path>
+		</svg>
+	}
+}

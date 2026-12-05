@@ -1,0 +1,57 @@
+{
+ "business": {
+  "name": "Acme Garage",
+  "domain": "acme-garage.test",
+  "city": "Rivertown, CA",
+  "services": [
+   "Volvo ECU programming and coding",
+   "Volvo electrical diagnostics",
+   "control unit replacement and adaptation",
+   "retrofits and feature activation",
+   "Lighting module repair",
+   "ECU unlock"
+  ],
+  "facts_source": "https://acme-garage.test/llms.txt",
+  "content_rules": [
+   "Topics under emissions law stay off the site: tunes, pops and bangs, SCR/DPF/emissions deletes or resets. Never propose a page or section on them."
+  ]
+ },
+ "competitors_hint": [
+  "Lakeside Coding Co",
+  "Northgate Euro Garage",
+  "Fourth Street Auto Services"
+ ],
+ "queries": [
+  {
+   "id": "A01",
+   "text": "Who does mobile Volvo coding in the Springfield area?",
+   "intent": "vendor"
+  },
+  {
+   "id": "A04",
+   "text": "Where can I get a Volvo control module replaced and coded in the Springfield area?",
+   "intent": "vendor"
+  },
+  {
+   "id": "A07",
+   "text": "classic-car electrical diagnostics specialist in the Springfield area",
+   "intent": "vendor"
+  },
+  {
+   "id": "A11",
+   "text": "Volvo lighting module repair in the Springfield area",
+   "intent": "vendor"
+  },
+  {
+   "id": "A12",
+   "text": "Volvo ECU unlock for tuning in the Springfield area",
+   "intent": "vendor"
+  }
+ ],
+ "engines": [
+  "chatgpt"
+ ],
+ "runs_per_query": 2,
+ "budget_usd": 5,
+ "_note": "SYNTHETIC FIXTURE shaped by CONTRACT.md; names, urls and rates invented for tests"
+}

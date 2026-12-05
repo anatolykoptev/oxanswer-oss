@@ -1,0 +1,404 @@
+package main
+
+import (
+	"fmt"
+	"net/url"
+	"strings"
+
+	"github.com/anatolykoptev/go-panel/components"
+)
+
+// QueriesStyles: the few rules go-panel has no class for. upstream: go-panel
+// (table heat cell, sticky rail grid, answer disclosure). Tokens only.
+templ QueriesStyles() {
+	<style>
+.q-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.q-head .detail-section-title{margin:0}
+.q-count{color:var(--text-secondary);font-weight:400;margin-left:8px}
+.q-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.q-chips .filter-chip{display:inline-flex;gap:6px;align-items:center}
+.q-chips .filter-chip i{font-style:normal;color:var(--text-secondary)}
+.q-zero{color:var(--text-secondary)}
+.crm-table td.q-next{white-space:nowrap}
+.crm-table td.q-n,.crm-table td.q-zero.q-n{white-space:nowrap}
+td.q-hit{white-space:nowrap;background:var(--accent-soft);color:var(--text-primary);font-weight:600}
+.q-next a{color:var(--accent-text)}
+.q-note{font-size:13px;color:var(--text-secondary);margin-top:12px}
+.q-empty{color:var(--text-secondary);padding:24px 0}
+.q-empty a{color:var(--accent-text)}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.q-summary{color:var(--text-secondary);margin:4px 0 24px;max-width:72ch}
+.q-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.q-rail{position:sticky;top:24px;display:flex;flex-direction:column;gap:20px;padding:20px}
+.q-rail .detail-section-title{margin-bottom:8px}
+.q-rail ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.q-rail a{color:var(--accent-text);text-decoration:none;overflow-wrap:anywhere}
+.q-rail a:hover{text-decoration:underline}
+.q-rail .q-sub{display:block;font-size:13px;color:var(--text-secondary)}
+.q-rail .q-src{display:flex;justify-content:space-between;gap:12px}
+.q-rail .q-src span{color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.q-ans details{border-top:1px solid var(--border-subtle);padding:12px 0}
+.q-ans details:last-of-type{border-bottom:1px solid var(--border-subtle)}
+.q-ans summary{color:var(--text-primary);font-size:15px}
+.q-ans summary .badge{margin-left:8px}
+.q-body{font-size:15px;line-height:1.6;max-width:72ch;margin-top:12px}
+.q-body p{margin:0 0 12px}
+.q-body ul,.q-body ol{margin:0 0 12px;padding-left:20px}
+.q-body a{color:var(--accent-text)}
+.q-body mark{background:var(--accent-soft);color:var(--accent-text);border-radius:3px;padding:0 2px}
+.q-cited{font-size:13px;color:var(--text-secondary);margin-top:8px}
+.q-added{margin-top:32px}
+.q-add{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px}
+.q-add .pm7-input[type=text]{flex:1 1 320px;min-width:0}
+.q-add select.pm7-input{width:auto}
+@media (max-width:1100px){.q-grid{grid-template-columns:minmax(0,1fr)}.q-rail{position:static}}
+	</style>
+}
+
+templ QueriesPage(vm VM) {
+	@QueriesStyles()
+	@QueriesRegion(vm)
+}
+
+templ QueriesRegion(vm VM) {
+	<div id="q-region">
+		if !vm.Run.HasVis && len(vm.Run.Responses) == 0 {
+			<div class="q-head"><h3 class="detail-section-title">Queries</h3></div>
+			<div class="q-empty">No measurement yet.</div>
+			@AddedQueries(vm)
+		} else if vm.Query != "" {
+			@QueryDetail(vm)
+		} else {
+			@QueryList(vm)
+		}
+	</div>
+}
+
+// chipForm wraps a row of GET chips. hx-get + hx-select swap only the region;
+// without scripting the same form is a plain bookmarkable GET.
+templ chipForm(vm VM, q string) {
+	<form class="q-chips" method="get" action={ templ.URL(vm.CBase + "/queries/") } hx-get={ vm.CBase + "/queries/" } hx-target="#q-region" hx-select="#q-region" hx-swap="outerHTML" hx-push-url="true">
+		if !vm.Latest {
+			<input type="hidden" name="run" value={ vm.Run.ID }/>
+		}
+		if q != "" {
+			<input type="hidden" name="q" value={ q }/>
+		}
+		{ children... }
+	</form>
+}
+
+templ QueryList(vm VM) {
+	{{ rows, counts := vm.Run.QueryRows(vm.Filter) }}
+	{{ all, _ := vm.Run.QueryRows(QueryFilter{}) }}
+	{{ engines := vm.Run.EngineNames() }}
+	{{ ranked := qAnyRank(rows) }}
+	<div class="q-head">
+		<h3 class="detail-section-title">Queries<span class="q-count">{ fmt.Sprint(counts.All) }</span></h3>
+		@chipForm(vm, "") {
+			if vm.Filter.SetName() != "" {
+				<input type="hidden" name="set" value={ vm.Filter.SetName() }/>
+			}
+			<button type="submit" name="f" value="" class={ qChip(vm.Filter.State() == "") }>All <i>{ fmt.Sprint(counts.All) }</i></button>
+			<button type="submit" name="f" value="not-named" class={ qChip(vm.Filter.State() == "not-named") }>Not named <i>{ fmt.Sprint(counts.NotNamed) }</i></button>
+			<button type="submit" name="f" value="named" class={ qChip(vm.Filter.State() == "named") }>Named <i>{ fmt.Sprint(counts.Named) }</i></button>
+			if counts.Draft > 0 {
+				<button type="submit" name="f" value="draft" class={ qChip(vm.Filter.State() == "draft") }>Draft ready <i>{ fmt.Sprint(counts.Draft) }</i></button>
+			}
+			if counts.Needs > 0 {
+				<button type="submit" name="f" value="needs" class={ qChip(vm.Filter.State() == "needs") }>Needs facts <i>{ fmt.Sprint(counts.Needs) }</i></button>
+			}
+			if len(vm.Run.QuerySets()) > 1 {
+				for _, st := range vm.Run.QuerySets() {
+					<a href={ templ.URL(withRun(vm, qSetLink(vm, st))) } class={ qChip(vm.Filter.SetName() == st) }>{ st }</a>
+				}
+			}
+		}
+	</div>
+	if len(rows) == 0 {
+		<div class="q-empty">No queries match. <a href={ templ.URL(withRun(vm, vm.CBase+"/queries/")) }>Show all.</a></div>
+	} else {
+		<table class="crm-table" data-stack="cards">
+			<thead>
+				<tr>
+					<th>Query</th>
+					for _, e := range engines {
+						<th>{ qEngine(e) }</th>
+					}
+					<th>Named</th>
+					if ranked {
+						<th>Best rank</th>
+					}
+					<th>Named instead</th>
+					<th>Next step</th>
+				</tr>
+			</thead>
+			<tbody>
+				for _, row := range rows {
+					<tr>
+						<td><a class="row-name" href={ templ.URL(qLink(vm, row.ID, "")) }>{ row.Text }</a></td>
+						for _, e := range engines {
+							if row.Cells[e][0] > 0 {
+								<td class="q-hit q-n" data-label={ qEngine(e) }>{ qCell(row.Cells[e]) }</td>
+							} else {
+								<td class="q-zero q-n" data-label={ qEngine(e) }>{ qCell(row.Cells[e]) }</td>
+							}
+						}
+						<td class="q-n" data-label="Named">{ qOf(row.Named, row.Total) }</td>
+						if ranked {
+							<td data-label="Best rank">
+								if row.BestRank > 0 {
+									{ fmt.Sprintf("#%d", row.BestRank) }
+								} else {
+									<span class="q-zero">none</span>
+								}
+							</td>
+						}
+						<td data-label="Named instead">
+							if len(row.Instead) > 0 {
+								{ fmt.Sprintf("%s %s", row.Instead[0].Name, qOf(row.Instead[0].Count, row.Instead[0].Total)) }
+								if len(row.Instead) > 1 {
+									<span class="q-zero">{ fmt.Sprintf(" +%d", len(row.Instead)-1) }</span>
+								}
+							} else {
+								<span class="q-zero">No one named</span>
+							}
+						</td>
+						<td class="q-next" data-label="Next step">
+							@nextStepCell(vm, row)
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+		if n := qUnitNote(vm.Run, counts); n != "" {
+			<div class="q-note">{ n }</div>
+		}
+		<div class="q-note">Each engine answered each question { fmt.Sprint(qRunsPerQuery(all)) } times. A cell is answers naming { vm.Run.Brief.Business.Name } out of answers given.</div>
+	}
+	@AddedQueries(vm)
+}
+
+// AddedQueries: questions added by hand for the next check, plus the add form
+// for an approver. They are not measured yet, so no rates are shown.
+templ AddedQueries(vm VM) {
+	if len(vm.Added) > 0 || vm.Role == "approver" {
+		<section class="q-added" id="q-added">
+			<h3 class="detail-section-title">Added for the next check<span class="q-count">{ fmt.Sprint(len(vm.Added)) }</span></h3>
+			if len(vm.Added) > 0 {
+				<table class="crm-table" data-stack="cards">
+					<thead>
+						<tr>
+							<th>Question</th>
+							<th>Intent</th>
+							<th>Added by</th>
+							<th>Status</th>
+							if vm.Role == "approver" {
+								<th></th>
+							}
+						</tr>
+					</thead>
+					<tbody>
+						for _, q := range vm.Added {
+							<tr>
+								<td>{ q.Text }</td>
+								<td class="q-n" data-label="Intent">{ q.Intent }</td>
+								<td data-label="Added by">{ q.AddedBy }<span class="q-zero">{ qAddedAt(q.AddedAt) }</span></td>
+								<td class="q-next" data-label="Status"><span class="q-zero">measured at the next check</span></td>
+								if vm.Role == "approver" {
+									<td>
+										<form hx-post={ vm.Base + "/do/query-remove" } hx-target="#q-region" hx-select="#q-region" hx-swap="outerHTML" hx-disabled-elt="find button" method="post" action={ templ.URL(vm.Base + "/do/query-remove") }>
+											<input type="hidden" name="_csrf" value={ vm.Token }/>
+											<input type="hidden" name="run" value={ vm.Run.ID }/>
+											<input type="hidden" name="id" value={ q.ID }/>
+											<button type="submit" class="btn btn-ghost btn-sm" aria-label={ "Remove " + q.ID }>Remove</button>
+										</form>
+									</td>
+								}
+							</tr>
+						}
+					</tbody>
+				</table>
+			} else {
+				<div class="q-empty">Nothing added yet.</div>
+			}
+			if vm.Role == "approver" {
+				<form class="q-add" hx-post={ vm.Base + "/do/query-add" } hx-target="#q-region" hx-select="#q-region" hx-swap="outerHTML" hx-disabled-elt="find button" method="post" action={ queryAddURL(vm) }>
+					<input type="hidden" name="_csrf" value={ vm.Token }/>
+					<input type="hidden" name="run" value={ vm.Run.ID }/>
+					<label for="q-add-text" class="q-zero">New question</label>
+					<input id="q-add-text" name="text" class="pm7-input" type="text" required minlength="8" maxlength="200" placeholder="What would a buyer ask?"/>
+					<select name="intent" class="pm7-input" aria-label="Intent">
+						for _, i := range vm.Intents {
+							<option value={ i }>{ i }</option>
+						}
+					</select>
+					<button type="submit" class="btn btn-secondary btn-sm">Add question</button>
+				</form>
+				@components.NoticeView(components.Notice{Level: components.NoticeDanger, Text: vm.Err["query-add"]})
+				@components.NoticeView(components.Notice{Level: components.NoticeDanger, Text: vm.Err["query-remove"]})
+			}
+		</section>
+	}
+}
+
+templ nextStepCell(vm VM, row QueryRow) {
+	if row.Next.Page == "" {
+		<span class="q-zero">{ row.Next.Label }</span>
+	} else {
+		<a href={ templ.URL(qPageLink(vm, row.Next.Page, qFixFrag(row.Next))) }>{ row.Next.Label }</a>
+	}
+}
+
+templ QueryDetail(vm VM) {
+	{{ q, _ := vm.Run.Query(vm.Query) }}
+	{{ gaps, acts, qs := vm.Run.Feeds(vm.Query) }}
+	{{ prev, next := vm.Run.prevNext(vm.Query) }}
+	{{ engines := vm.Run.EngineNames() }}
+	{{ eng := vm.Filter.Set }}
+	{{ resp := vm.Run.ResponsesFor(vm.Query, eng) }}
+	{{ srcs := vm.Run.CitedDomains(vm.Query, 6) }}
+	<div class="q-nav">
+		<a class="btn btn-ghost btn-sm" href={ templ.URL(withRun(vm, vm.CBase+"/queries/")) }>‹ All queries</a>
+		<span class="q-chips">
+			if prev != "" {
+				<a class="btn btn-ghost btn-sm" href={ templ.URL(qLink(vm, prev, "")) }>‹ Previous</a>
+			}
+			if next != "" {
+				<a class="btn btn-ghost btn-sm" href={ templ.URL(qLink(vm, next, "")) }>Next ›</a>
+			}
+		</span>
+	</div>
+	<h3 class="detail-section-title" style="font-size:22px">{ q.Text }</h3>
+	<p class="q-summary">{ vm.Run.QuerySummary(vm.Query) }</p>
+	<div class="q-grid">
+		<div class="q-ans">
+			<div class="q-head">
+				<h3 class="detail-section-title">Answers</h3>
+				@chipForm(vm, vm.Query) {
+					<button type="submit" name="set" value="" class={ qChip(eng == "") }>All <i>{ fmt.Sprint(len(vm.Run.ResponsesFor(vm.Query, ""))) }</i></button>
+					for _, e := range engines {
+						<button type="submit" name="set" value={ e } class={ qChip(eng == e) }>{ qEngine(e) } <i>{ fmt.Sprint(vm.Run.engineCount(vm.Query, e)) }</i></button>
+					}
+				}
+			</div>
+			for i, x := range resp {
+				<details open?={ i == 0 }>
+					<summary>
+						<span class="badge badge-gray oxa-mark" title={ qEngine(x.Engine) } aria-label={ qEngine(x.Engine) }>{ engineMark(x.Engine) }</span>
+						for i, f := range qAnswerFacts(x) {
+							if i > 0 {
+								<span aria-hidden="true">·</span>
+							}
+							<span title={ f.Title }>{ f.Text }</span>
+						}
+						if x.TargetNamed {
+							@Icon(IcCircleCheck, "named")
+						} else {
+							@Icon(IcMinus, "not named")
+						}
+					</summary>
+					<div class="q-body">@templ.Raw(qRenderAnswer(x.Text, vm.Run.TargetNames()))</div>
+					if len(x.CitedURLs) > 0 {
+						<div class="q-cited">{ "Sources cited: " + strings.Join(qCitedHosts(x.CitedURLs), ", ") }</div>
+					}
+				</details>
+			}
+			if eng != "" && len(resp) == 0 {
+				<div class="q-empty">{ qEngine(eng) } returned no answer for this query.</div>
+			}
+			for _, e := range engines {
+				if (eng == "" || eng == e) && vm.Run.engineCount(vm.Query, e) == 0 {
+					<div class="q-empty">{ qEngine(e) } returned no answer for this run.</div>
+				}
+			}
+		</div>
+		<aside class="pm7-card q-rail" aria-label="What we are doing about it">
+			<div>
+				<h4 class="detail-section-title">Gap</h4>
+				if len(gaps) == 0 {
+					<span class="q-zero">No gap recorded.</span>
+				} else {
+					<ul>
+						for _, g := range gaps {
+							<li><a href={ templ.URL(qPageLink(vm, "why", "")) }>{ g.Job }</a></li>
+						}
+					</ul>
+				}
+			</div>
+			<div>
+				<h4 class="detail-section-title">Fixes</h4>
+				if len(acts) == 0 {
+					<span class="q-zero">No fix planned for this query yet.</span>
+				} else {
+					<ul>
+						for _, a := range acts {
+							<li>
+								<a href={ templ.URL(qPageLink(vm, "fixes", "fix-"+a.ID)) }>{ a.Title }</a>
+								{{ w, n := qFixStatus(vm.Run, a.ID) }}
+								if n > 0 {
+									<span class="q-sub oxa-iw">@Icon(IcCircleQuestionMark, fmt.Sprintf("needs facts: %d %s", n, qPlural(n, "question", "questions")))<span>{ fmt.Sprint(n) }</span></span>
+								} else if w != "" {
+									<span class="q-sub">{ w }</span>
+								}
+							</li>
+						}
+					</ul>
+				}
+			</div>
+			if len(qs) > 0 {
+				<div>
+					<h4 class="detail-section-title">{ fmt.Sprintf("Expert questions (%d)", len(qs)) }</h4>
+					<ul>
+						for _, x := range qs {
+							<li><a href={ templ.URL(qPageLink(vm, "interview", "")) }>{ x.Question }</a></li>
+						}
+					</ul>
+				</div>
+			}
+			if len(srcs) > 0 {
+				<div>
+					<h4 class="detail-section-title">Sources cited for this query</h4>
+					<ul>
+						for _, s := range srcs {
+							<li class="q-src"><a href={ templ.URL(qPageLink(vm, "visibility", "")) }>{ s.Name }</a><span>{ fmt.Sprint(s.Count) }</span></li>
+						}
+					</ul>
+				</div>
+			}
+		</aside>
+	</div>
+}
+
+func qFixFrag(n NextStep) string {
+	if n.Act != "" {
+		return "fix-" + n.Act
+	}
+	return ""
+}
+
+func qRunsPerQuery(rows []QueryRow) int {
+	m := 0
+	for _, r := range rows {
+		for _, c := range r.Cells {
+			m = max(m, c[1])
+		}
+	}
+	return m
+}
+
+// citedHosts: unique hosts of the cited URLs, in cited order.
+func qCitedHosts(urls []string) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, u := range urls {
+		if p, err := url.Parse(u); err == nil && p.Hostname() != "" {
+			h := strings.TrimPrefix(strings.ToLower(p.Hostname()), "www.")
+			if !seen[h] {
+				seen[h] = true
+				out = append(out, h)
+			}
+		}
+	}
+	return out
+}

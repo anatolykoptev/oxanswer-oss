@@ -1,0 +1,632 @@
+{
+  "baseline": {
+    "overall": {
+      "named": 43,
+      "total": 120,
+      "boot_ci_low": 0.26,
+      "boot_ci_high": 0.46
+    },
+    "per_engine": {
+      "chatgpt": {
+        "named": 5,
+        "total": 30,
+        "boot_ci_low": 0.03,
+        "boot_ci_high": 0.3
+      },
+      "claude": {
+        "named": 2,
+        "total": 30,
+        "boot_ci_low": 0.0,
+        "boot_ci_high": 0.17
+      }
+    },
+    "per_query": [
+      {
+        "query_id": "A01",
+        "text": "Question A01",
+        "named": 4,
+        "total": 8
+      },
+      {
+        "query_id": "A02",
+        "text": "Question A02",
+        "named": 4,
+        "total": 8
+      },
+      {
+        "query_id": "A03",
+        "text": "Question A03",
+        "named": 3,
+        "total": 8
+      },
+      {
+        "query_id": "A04",
+        "text": "Question A04",
+        "named": 3,
+        "total": 8
+      },
+      {
+        "query_id": "A05",
+        "text": "Question A05",
+        "named": 3,
+        "total": 8
+      },
+      {
+        "query_id": "A06",
+        "text": "Question A06",
+        "named": 3,
+        "total": 8
+      },
+      {
+        "query_id": "A07",
+        "text": "Question A07",
+        "named": 6,
+        "total": 8
+      },
+      {
+        "query_id": "A08",
+        "text": "Question A08",
+        "named": 4,
+        "total": 8
+      },
+      {
+        "query_id": "A09",
+        "text": "Question A09",
+        "named": 2,
+        "total": 8
+      },
+      {
+        "query_id": "A10",
+        "text": "Question A10",
+        "named": 1,
+        "total": 8
+      },
+      {
+        "query_id": "A11",
+        "text": "Question A11",
+        "named": 1,
+        "total": 8
+      },
+      {
+        "query_id": "A12",
+        "text": "Question A12",
+        "named": 5,
+        "total": 8
+      },
+      {
+        "query_id": "A13",
+        "text": "Question A13",
+        "named": 0,
+        "total": 8
+      },
+      {
+        "query_id": "A14",
+        "text": "Question A14",
+        "named": 2,
+        "total": 8
+      },
+      {
+        "query_id": "A15",
+        "text": "Question A15",
+        "named": 2,
+        "total": 8
+      }
+    ]
+  },
+  "later": {
+    "overall": {
+      "named": 61,
+      "total": 120,
+      "boot_ci_low": 0.42,
+      "boot_ci_high": 0.6
+    },
+    "per_engine": {
+      "chatgpt": {
+        "named": 25,
+        "total": 30,
+        "boot_ci_low": 0.67,
+        "boot_ci_high": 0.93
+      },
+      "claude": {
+        "named": 3,
+        "total": 30,
+        "boot_ci_low": 0.0,
+        "boot_ci_high": 0.23
+      }
+    },
+    "per_query": [
+      {
+        "query_id": "A01",
+        "text": "Question A01",
+        "named": 5,
+        "total": 8
+      },
+      {
+        "query_id": "A02",
+        "text": "Question A02",
+        "named": 6,
+        "total": 8
+      },
+      {
+        "query_id": "A03",
+        "text": "Question A03",
+        "named": 4,
+        "total": 8
+      },
+      {
+        "query_id": "A04",
+        "text": "Question A04",
+        "named": 4,
+        "total": 8
+      },
+      {
+        "query_id": "A05",
+        "text": "Question A05",
+        "named": 4,
+        "total": 8
+      },
+      {
+        "query_id": "A06",
+        "text": "Question A06",
+        "named": 4,
+        "total": 8
+      },
+      {
+        "query_id": "A07",
+        "text": "Question A07",
+        "named": 7,
+        "total": 8
+      },
+      {
+        "query_id": "A08",
+        "text": "Question A08",
+        "named": 5,
+        "total": 8
+      },
+      {
+        "query_id": "A09",
+        "text": "Question A09",
+        "named": 3,
+        "total": 8
+      },
+      {
+        "query_id": "A10",
+        "text": "Question A10",
+        "named": 2,
+        "total": 8
+      },
+      {
+        "query_id": "A11",
+        "text": "Question A11",
+        "named": 2,
+        "total": 8
+      },
+      {
+        "query_id": "A12",
+        "text": "Question A12",
+        "named": 6,
+        "total": 8
+      },
+      {
+        "query_id": "A13",
+        "text": "Question A13",
+        "named": 1,
+        "total": 8
+      },
+      {
+        "query_id": "A14",
+        "text": "Question A14",
+        "named": 3,
+        "total": 8
+      },
+      {
+        "query_id": "A15",
+        "text": "Question A15",
+        "named": 3,
+        "total": 8
+      }
+    ]
+  },
+  "comparison": {
+    "method": "Wilson 95% interval at effective n = answers / design effect (design effect from the stored question-level cluster bootstrap, clamped to [1, answers per question]); a verdict needs both sides at effective n >= 11; outside_noise = the two intervals do not overlap. A single question is one cluster: plain Wilson on its answers.",
+    "min_effective_n": 11,
+    "overall": {
+      "verdict": "within_noise",
+      "baseline": {
+        "named": 43,
+        "total": 120,
+        "rate": 0.3583,
+        "ci_low": 0.265,
+        "ci_high": 0.4638,
+        "effective_n": 85.8
+      },
+      "later": {
+        "named": 61,
+        "total": 120,
+        "rate": 0.5083,
+        "ci_low": 0.4045,
+        "ci_high": 0.6115,
+        "effective_n": 85.8
+      },
+      "change": 0.15,
+      "design_effect": 1.4
+    },
+    "per_engine": {
+      "chatgpt": {
+        "verdict": "outside_noise_up",
+        "baseline": {
+          "named": 5,
+          "total": 30,
+          "rate": 0.1667,
+          "ci_low": 0.0717,
+          "ci_high": 0.3413,
+          "effective_n": 28.3
+        },
+        "later": {
+          "named": 25,
+          "total": 30,
+          "rate": 0.8333,
+          "ci_low": 0.6587,
+          "ci_high": 0.9283,
+          "effective_n": 28.3
+        },
+        "change": 0.6666,
+        "design_effect": 1.06
+      },
+      "claude": {
+        "verdict": "within_noise",
+        "baseline": {
+          "named": 2,
+          "total": 30,
+          "rate": 0.0667,
+          "ci_low": 0.0177,
+          "ci_high": 0.2207,
+          "effective_n": 27.9
+        },
+        "later": {
+          "named": 3,
+          "total": 30,
+          "rate": 0.1,
+          "ci_low": 0.0333,
+          "ci_high": 0.2636,
+          "effective_n": 27.9
+        },
+        "change": 0.0333,
+        "design_effect": 1.08
+      }
+    },
+    "engines_not_compared": [],
+    "per_query": [
+      {
+        "query_id": "A01",
+        "text": "Question A01",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 4,
+          "total": 8,
+          "rate": 0.5,
+          "ci_low": 0.2152,
+          "ci_high": 0.7848,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 5,
+          "total": 8,
+          "rate": 0.625,
+          "ci_low": 0.3057,
+          "ci_high": 0.8632,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A02",
+        "text": "Question A02",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 4,
+          "total": 8,
+          "rate": 0.5,
+          "ci_low": 0.2152,
+          "ci_high": 0.7848,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 6,
+          "total": 8,
+          "rate": 0.75,
+          "ci_low": 0.4093,
+          "ci_high": 0.9285,
+          "effective_n": 8.0
+        },
+        "change": 0.25
+      },
+      {
+        "query_id": "A03",
+        "text": "Question A03",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 3,
+          "total": 8,
+          "rate": 0.375,
+          "ci_low": 0.1368,
+          "ci_high": 0.6943,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 4,
+          "total": 8,
+          "rate": 0.5,
+          "ci_low": 0.2152,
+          "ci_high": 0.7848,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A04",
+        "text": "Question A04",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 3,
+          "total": 8,
+          "rate": 0.375,
+          "ci_low": 0.1368,
+          "ci_high": 0.6943,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 4,
+          "total": 8,
+          "rate": 0.5,
+          "ci_low": 0.2152,
+          "ci_high": 0.7848,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A05",
+        "text": "Question A05",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 3,
+          "total": 8,
+          "rate": 0.375,
+          "ci_low": 0.1368,
+          "ci_high": 0.6943,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 4,
+          "total": 8,
+          "rate": 0.5,
+          "ci_low": 0.2152,
+          "ci_high": 0.7848,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A06",
+        "text": "Question A06",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 3,
+          "total": 8,
+          "rate": 0.375,
+          "ci_low": 0.1368,
+          "ci_high": 0.6943,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 4,
+          "total": 8,
+          "rate": 0.5,
+          "ci_low": 0.2152,
+          "ci_high": 0.7848,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A07",
+        "text": "Question A07",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 6,
+          "total": 8,
+          "rate": 0.75,
+          "ci_low": 0.4093,
+          "ci_high": 0.9285,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 7,
+          "total": 8,
+          "rate": 0.875,
+          "ci_low": 0.5291,
+          "ci_high": 0.9776,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A08",
+        "text": "Question A08",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 4,
+          "total": 8,
+          "rate": 0.5,
+          "ci_low": 0.2152,
+          "ci_high": 0.7848,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 5,
+          "total": 8,
+          "rate": 0.625,
+          "ci_low": 0.3057,
+          "ci_high": 0.8632,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A09",
+        "text": "Question A09",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 2,
+          "total": 8,
+          "rate": 0.25,
+          "ci_low": 0.0715,
+          "ci_high": 0.5907,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 3,
+          "total": 8,
+          "rate": 0.375,
+          "ci_low": 0.1368,
+          "ci_high": 0.6943,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A10",
+        "text": "Question A10",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 1,
+          "total": 8,
+          "rate": 0.125,
+          "ci_low": 0.0224,
+          "ci_high": 0.4709,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 2,
+          "total": 8,
+          "rate": 0.25,
+          "ci_low": 0.0715,
+          "ci_high": 0.5907,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A11",
+        "text": "Question A11",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 1,
+          "total": 8,
+          "rate": 0.125,
+          "ci_low": 0.0224,
+          "ci_high": 0.4709,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 2,
+          "total": 8,
+          "rate": 0.25,
+          "ci_low": 0.0715,
+          "ci_high": 0.5907,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A12",
+        "text": "Question A12",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 5,
+          "total": 8,
+          "rate": 0.625,
+          "ci_low": 0.3057,
+          "ci_high": 0.8632,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 6,
+          "total": 8,
+          "rate": 0.75,
+          "ci_low": 0.4093,
+          "ci_high": 0.9285,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A13",
+        "text": "Question A13",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 0,
+          "total": 8,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.3244,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 1,
+          "total": 8,
+          "rate": 0.125,
+          "ci_low": 0.0224,
+          "ci_high": 0.4709,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A14",
+        "text": "Question A14",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 2,
+          "total": 8,
+          "rate": 0.25,
+          "ci_low": 0.0715,
+          "ci_high": 0.5907,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 3,
+          "total": 8,
+          "rate": 0.375,
+          "ci_low": 0.1368,
+          "ci_high": 0.6943,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      },
+      {
+        "query_id": "A15",
+        "text": "Question A15",
+        "verdict": "too_few_runs",
+        "baseline": {
+          "named": 2,
+          "total": 8,
+          "rate": 0.25,
+          "ci_low": 0.0715,
+          "ci_high": 0.5907,
+          "effective_n": 8.0
+        },
+        "later": {
+          "named": 3,
+          "total": 8,
+          "rate": 0.375,
+          "ci_low": 0.1368,
+          "ci_high": 0.6943,
+          "effective_n": 8.0
+        },
+        "change": 0.125
+      }
+    ]
+  }
+}
