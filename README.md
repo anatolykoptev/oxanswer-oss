@@ -22,6 +22,18 @@ Built by Anatoly Koptev. Python pipeline, Go workflow with an MCP server, Go ope
 
 First API check of OxDrum: 4 engines, 15 questions, 2 runs each, 120 answers. OxDrum is a new site and is named in 0 of 120 (95% interval 0% to 3.1%, `runs/20261204-1249-oxdrum/visibility.json`). The pipeline then produced 6 gaps, 14 planned fixes and 14 drafts, 6 ready for approval and 8 waiting on facts only the owner knows, with 403 claims verified against their sources (`diagnosis.json`, `fixes.json`). The run stopped at the approval gate, as designed.
 
+## A live client run
+
+The same panel on a real client run: Ki-Sol Performance, a San Francisco shop for electrical diagnostics and module programming, measured over 20 buyer questions asked twice to 4 assistants, 160 answers. The assistants name Ki-Sol Performance in 21 of them and name the rivals that win the rest; the panel lists those rivals, the pages and sources behind each one, and the 11 gaps where a rival's page says something the client's does not.
+
+![Overview: Ki-Sol Performance named in 21 of 160 AI answers, 11 gaps found and the next step waiting on the client's answers](docs/img/kisol-overview.png)
+
+![Competitors and sources: the businesses the assistants name, how often, and on which engines](docs/img/kisol-competitors.png)
+
+![Gaps: for each buyer question, who the assistants name instead, what that page says and what the client's page does not yet cover](docs/img/kisol-gaps.png)
+
+![Sources the assistants cite, with the community and media sites and the route to get listed on each](docs/img/kisol-sources.png)
+
 **Workflow.** Every step of a run and the point where it waits for a person.
 
 ![Workflow: the run stopped at the human approval gate](docs/img/oxdrum-workflow.png)
