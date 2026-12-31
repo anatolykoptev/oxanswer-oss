@@ -6,7 +6,7 @@
 ![Go](https://img.shields.io/badge/Go-workflow%2C%20MCP%20and%20panel-00ADD8?logo=go&logoColor=white)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
-Built by Anatoly Koptev. Python pipeline, Go workflow with an MCP server, Go operator panel. The repo ships one complete, real run (OxDrum, an event-production company) so every screen and number below can be opened and checked.
+Built by Anatoly Koptev for the super{set} "Making Agents Reliable in the Enterprise" hackathon ([submission](SUBMISSION.md)). Python pipeline, Go workflow with an MCP server, Go operator panel. The repo ships one complete, real run (OxDrum, an event-production company) so every screen and number below can be opened and checked.
 
 ![Overview: the first measurement for OxDrum, named in 0 of 120 AI answers, with the rivals that are named instead](docs/img/oxdrum-overview.png)
 
